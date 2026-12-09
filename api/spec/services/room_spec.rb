@@ -149,6 +149,19 @@ RSpec.describe Game::Room do
       expect(q.percent_correct).to eq 50.0
     end
 
+    it "shows per-question point deltas on reveal only, not on the final board" do
+      room_and_host # create
+      r, h = described_class.create!(city_slug: "buffalo", host_name: "Solo", settings: { count: 1 }, now: t0)
+      r.start!(h["id"], now: t0)
+      r.advance!(now: t0 + 3_000)
+      r.answer!(h["id"], correct_for(r), now: t0 + 4_000)
+      r.advance!(now: t0 + 13_000)
+      expect(Game::View.for_display(r.state)[:leaderboard].first[:delta]).to be > 0
+      r.advance!(now: t0 + 20_000)
+      expect(r.state["phase"]).to eq "final"
+      expect(Game::View.for_display(r.state)[:leaderboard].map { _1[:delta] }).to all(be_nil)
+    end
+
     it "reveals the correct answer and results only after close" do
       to_question(room, host, t0)
       room.answer!(host["id"], correct_for(room), now: t0 + 5_000)

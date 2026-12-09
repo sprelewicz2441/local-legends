@@ -68,7 +68,7 @@ module Game
       ranked = state["players"].values.sort_by { [-_1["score"], _1["total_ms"], _1["name"].downcase] }
       ranked.each_with_index.map do |p, i|
         { id: p["id"], name: p["name"], score: p["score"], total_ms: p["total_ms"], rank: i + 1,
-          delta: state["results"].dig(p["id"], "points") }
+          delta: state["phase"] == "reveal" ? state["results"].dig(p["id"], "points") : nil }
       end
     end
   end
