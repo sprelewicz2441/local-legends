@@ -38,3 +38,30 @@ describe('QuestionScreen', () => {
     expect(screen.getByText(/Time’s up/)).toBeInTheDocument()
   })
 })
+
+import { RevealScreen } from './screens'
+
+describe('RevealScreen blurb', () => {
+  const reveal = (over: Partial<View> = {}) => view({
+    phase: 'reveal', correct: 'Alpha', next_at: Date.now() + 8000, leaderboard: [], result: { choice: 'Alpha', correct: true, ms: 1000, base: 125, bonus: 40, points: 165 },
+    ...over,
+  })
+  const renderR = (v: View) => render(<CityProvider city={city}><RevealScreen view={v} offset={0} /></CityProvider>)
+
+  it('shows the explanation and a source link that opens in a new tab', () => {
+    renderR(reveal({ explanation: 'Because of history.', source_url: 'https://example.org/fact' }))
+    expect(screen.getByText('Because of history.')).toBeInTheDocument()
+    const link = screen.getByRole('link', { name: /Read the source/ })
+    expect(link).toHaveAttribute('href', 'https://example.org/fact')
+    expect(link).toHaveAttribute('target', '_blank')
+    expect(link).toHaveAttribute('rel', expect.stringContaining('noopener'))
+  })
+  it('shows just the blurb when there is no source, and nothing when there is neither', () => {
+    const { unmount } = renderR(reveal({ explanation: 'Only a blurb.' }))
+    expect(screen.getByText('Only a blurb.')).toBeInTheDocument()
+    expect(screen.queryByRole('link', { name: /source/ })).not.toBeInTheDocument()
+    unmount()
+    renderR(reveal())
+    expect(document.querySelector('.blurb')).toBeNull()
+  })
+})

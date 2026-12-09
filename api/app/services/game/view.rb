@@ -47,6 +47,7 @@ module Game
       q = state["questions"][state["index"]]
       options = pid ? Shuffler.for_player(q, state["players"][pid]["token"], state["index"]) : q["display_options"]
       data = { index: state["index"], total: state["questions"].size, prompt: q["prompt"], correct: q["correct"], options: options,
+               explanation: q["explanation"], source_url: q["source_url"],
                topics: q["topics"], leaderboard: leaderboard(state), next_at: state["phase_ends_at"],
                last: state["index"] + 1 >= state["questions"].size }
       if pid

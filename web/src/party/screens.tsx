@@ -101,6 +101,12 @@ export function RevealScreen({ view, offset }: { view: View; offset: number }) {
         })}
       </div>
       {r?.correct ? <ScorePop base={r.base} bonus={r.bonus} /> : <div className="pop miss">{r?.choice ? 'Not quite' : 'No answer'}</div>}
+      {(view.explanation || view.source_url) && (
+        <div className="card blurb">
+          {view.explanation && <p>{view.explanation}</p>}
+          {view.source_url && <a href={view.source_url} target="_blank" rel="noopener noreferrer">Read the source ↗</a>}
+        </div>
+      )}
       <Leaderboard entries={view.leaderboard ?? []} meId={view.me?.id} limit={5} />
     </div>
   )

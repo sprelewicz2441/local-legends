@@ -30,6 +30,8 @@ export interface View {
   player_count?: number
   locked?: string | null
   correct?: string
+  explanation?: string | null
+  source_url?: string | null
   leaderboard?: LeaderEntry[]
   next_at?: number
   last?: boolean

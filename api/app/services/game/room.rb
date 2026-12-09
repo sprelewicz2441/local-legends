@@ -5,7 +5,7 @@ module Game
   class Room
     CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789".chars.freeze # no 0/O/1/I
     MAX_PLAYERS = 30
-    DEFAULT_TIMING = { "intro_ms" => 3_000, "question_ms" => 10_000, "reveal_ms" => 6_000 }.freeze
+    DEFAULT_TIMING = { "intro_ms" => 3_000, "question_ms" => 10_000, "reveal_ms" => 8_000 }.freeze
     DIFFICULTY_LEVELS = { "easy" => [1], "medium" => [2], "hard" => [3], "mixed" => nil }.freeze
     BOT_NAMES = %w[Ripley Moxie Turbo Pixel Nova Blitz Echo Rogue Zephyr Comet Vortex Juno Kestrel Onyx Sprocket Tango].freeze
 
@@ -176,6 +176,7 @@ module Game
         options = q.options
         { "id" => q.id, "prompt" => q.prompt, "correct" => q.correct_answer, "options" => options,
           "display_options" => options.shuffle, "difficulty" => q.difficulty,
+          "explanation" => q.explanation.presence, "source_url" => q.source_url.to_s.match?(%r{\Ahttps?://}i) ? q.source_url : nil,
           "topics" => q.topics.map { { "slug" => _1.slug, "name" => _1.name, "icon" => _1.icon, "group" => _1.category_group } } }
       end
     end

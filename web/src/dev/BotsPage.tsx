@@ -18,7 +18,7 @@ export function BotsPage() {
   const create = async () => {
     setBusy(true); setError('')
     try {
-      const timing = fast ? { intro_ms: 1500, question_ms: 5000, reveal_ms: 3000 } : undefined
+      const timing = fast ? { intro_ms: 1500, question_ms: 5000, reveal_ms: 4000 } : undefined
       const s = await api<RoomSession>('/cities/buffalo/rooms', { name: 'You', settings: { count }, timing })
       await api(`/cities/buffalo/rooms/${s.code}/bots`, { count: bots })
       saveSession(s)

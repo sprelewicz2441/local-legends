@@ -63,6 +63,7 @@ export function TvReveal({ view, offset }: { view: View; offset: number }) {
         <div className="stack" style={{ gap: 24 }}>
           <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{view.prompt}</h1>
           <div className="answers">{view.options?.map((o) => <div key={o} className={`ans ${o === view.correct ? 'right' : 'dim'}`}>{o}</div>)}</div>
+          {view.explanation && <div className="card blurb tvblurb"><p>{view.explanation}</p></div>}
         </div>
         <Leaderboard entries={view.leaderboard ?? []} marks={marks} limit={8} />
       </div>

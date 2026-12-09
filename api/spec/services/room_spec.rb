@@ -56,13 +56,13 @@ RSpec.describe Game::Room do
       expect(room.state).to include("phase" => "question", "index" => 0, "deadline_at" => t0 + 13_000)
 
       3.times do |i|
-        now = t0 + 3_000 + i * 16_000
+        now = t0 + 3_000 + i * 18_000
         expect(room.state["phase"]).to eq "question"
         room.answer!(host["id"], correct_for(room), now: now + 2_000) # nobody else answers
         expect(room.advance!(now: now + 9_999)).to be false # dev hasn't answered, time remains
         room.advance!(now: now + 10_000) # deadline -> reveal
         expect(room.state["phase"]).to eq "reveal"
-        room.advance!(now: now + 16_000) # reveal over
+        room.advance!(now: now + 18_000) # reveal over
       end
 
       s = room.state
@@ -157,7 +157,7 @@ RSpec.describe Game::Room do
       r.answer!(h["id"], correct_for(r), now: t0 + 4_000)
       r.advance!(now: t0 + 13_000)
       expect(Game::View.for_display(r.state)[:leaderboard].first[:delta]).to be > 0
-      r.advance!(now: t0 + 20_000)
+      r.advance!(now: t0 + 22_000)
       expect(r.state["phase"]).to eq "final"
       expect(Game::View.for_display(r.state)[:leaderboard].map { _1[:delta] }).to all(be_nil)
     end
@@ -170,6 +170,28 @@ RSpec.describe Game::Room do
       room.state["players"].each_value { |p| room.answer!(p["id"], correct_for(room), now: t0 + 5_000) }
       room.advance!(now: t0 + 6_000)
       expect(Question.find(qid).times_served).to eq 1 # just the human host
+    end
+
+    it "keeps the blurb and source link out of question views, and shows them on reveal" do
+      q = Question.first
+      q.update!(explanation: "Because of reasons.", source_url: "https://example.org/fact")
+      r, h = described_class.create!(city_slug: "buffalo", host_name: "Solo", settings: { count: 12 }, now: t0)
+      r.start!(h["id"], now: t0); r.advance!(now: t0 + 3_000)
+      s = r.state
+      expect(Game::View.for_player(s, h["id"]).to_json).not_to include("Because of reasons", "example.org")
+      expect(Game::View.for_display(s).to_json).not_to include("Because of reasons", "example.org")
+      r.advance!(now: t0 + 13_000)
+      reveal = Game::View.for_player(r.state, h["id"])
+      expected = r.state["questions"][0]
+      expect(reveal[:explanation]).to eq expected["explanation"]
+      expect(reveal[:source_url]).to eq expected["source_url"]
+    end
+
+    it "only passes http(s) source links to clients" do
+      Question.update_all(source_url: "javascript:alert(1)", explanation: "x")
+      r, h = described_class.create!(city_slug: "buffalo", host_name: "Solo", settings: { count: 1 }, now: t0)
+      r.start!(h["id"], now: t0)
+      expect(r.state["questions"][0]["source_url"]).to be_nil
     end
 
     it "reveals the correct answer and results only after close" do
