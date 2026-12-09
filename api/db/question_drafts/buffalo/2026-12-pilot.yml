@@ -1,0 +1,123 @@
+# Pilot batch written in Claude Code on 2026-12-09, from web searches.
+# verified: true  = the source_url appeared in the search results that backed this fact.
+# verified: false = fact is well known but I could not tie it to that specific page. Check before approving.
+- prompt: "At which building on the Pan-American Exposition grounds was President McKinley shot in 1901?"
+  correct_answer: "Temple of Music"
+  wrong_answers: ["Electric Tower", "Court of Fountains", "Government Building"]
+  explanation: "McKinley was shot on September 6, 1901 in a receiving line at the Temple of Music."
+  source_url: "https://en.wikipedia.org/wiki/Temple_of_Music"
+  difficulty: 2
+  topics: [history, landmarks]
+  verified: true
+- prompt: "Which anarchist shot President William McKinley at the 1901 Pan-American Exposition in Buffalo?"
+  correct_answer: "Leon Czolgosz"
+  wrong_answers: ["John Wilkes Booth", "Charles Guiteau", "Lee Harvey Oswald"]
+  explanation: "Leon Czolgosz shot McKinley twice on September 6, 1901; McKinley died eight days later."
+  source_url: "https://en.wikipedia.org/wiki/Pan-American_Exposition"
+  difficulty: 1
+  topics: [history]
+  verified: true
+- prompt: "The Anchor Bar, birthplace of the Buffalo wing, was founded by Frank and Teressa who?"
+  correct_answer: "Bellissimo"
+  wrong_answers: ["Calandra", "Santoro", "Fiorella"]
+  explanation: "Frank and Teressa Bellissimo founded the Anchor Bar; the wing story is usually told around Teressa and son Dominic in 1964."
+  source_url: "https://en.wikipedia.org/wiki/Anchor_Bar"
+  difficulty: 2
+  topics: [food, history]
+  verified: true
+- prompt: "In 'kummelweck', the roll used for beef on weck, 'kummel' is the German word for which seed?"
+  correct_answer: "Caraway"
+  wrong_answers: ["Poppy", "Sesame", "Fennel"]
+  explanation: "A kummelweck is a roll topped with coarse pretzel salt and caraway seeds."
+  source_url: "https://en.wikipedia.org/wiki/Beef_on_weck"
+  difficulty: 2
+  topics: [food, culture]
+  verified: true
+- prompt: "On which floor of Buffalo City Hall is the public observation deck?"
+  correct_answer: "28th floor"
+  wrong_answers: ["15th floor", "20th floor", "32nd floor"]
+  explanation: "Elevators go to the 25th floor; the last three floors to the 28th-floor deck are by stairs."
+  source_url: "https://en.wikipedia.org/wiki/Buffalo_City_Hall"
+  difficulty: 3
+  topics: [landmarks]
+  verified: true
+- prompt: "How many stories tall is Buffalo City Hall?"
+  correct_answer: "32"
+  wrong_answers: ["24", "28", "40"]
+  explanation: "The Art Deco tower has 32 stories."
+  source_url: "https://en.wikipedia.org/wiki/Buffalo_City_Hall"
+  difficulty: 3
+  topics: [landmarks]
+  verified: false
+- prompt: "Frank Lloyd Wright's Larkin Administration Building in Buffalo was demolished in which year?"
+  correct_answer: "1950"
+  wrong_answers: ["1932", "1965", "1978"]
+  explanation: "The building was torn down in 1950 after the Larkin Company's decline; the site is now a parking lot."
+  source_url: "https://en.wikipedia.org/wiki/Larkin_Administration_Building"
+  difficulty: 3
+  topics: [history, landmarks]
+  verified: true
+- prompt: "Darwin D. Martin, who commissioned a Frank Lloyd Wright house in Buffalo, was an executive at which company?"
+  correct_answer: "Larkin Company"
+  wrong_answers: ["Pierce-Arrow", "Bethlehem Steel", "Rich Products"]
+  explanation: "Martin helped persuade the Larkin Company to hire Wright for its Administration Building."
+  source_url: "https://en.wikipedia.org/wiki/Larkin_Administration_Building"
+  difficulty: 3
+  topics: [history, landmarks]
+  verified: true
+- prompt: "The Bills lost Super Bowl XXV by a single point, 20-19. Which team beat them?"
+  correct_answer: "New York Giants"
+  wrong_answers: ["Washington", "Dallas Cowboys", "San Francisco 49ers"]
+  explanation: "The Giants won 20-19, the smallest margin of victory in a Super Bowl."
+  source_url: "https://sportsteamhistory.com/?p=36404"
+  difficulty: 2
+  topics: [bills]
+  verified: true
+- prompt: "Which team beat the Bills in both Super Bowl XXVII and Super Bowl XXVIII?"
+  correct_answer: "Dallas Cowboys"
+  wrong_answers: ["New York Giants", "Washington", "San Francisco 49ers"]
+  explanation: "Dallas won 52-17 and then 30-13."
+  source_url: "https://sportsteamhistory.com/?p=36404"
+  difficulty: 2
+  topics: [bills]
+  verified: false
+- prompt: "The Sabres joined the NHL in 1970 as an expansion team alongside which other club?"
+  correct_answer: "Vancouver Canucks"
+  wrong_answers: ["Atlanta Flames", "Minnesota North Stars", "Philadelphia Flyers"]
+  explanation: "The league grew to 14 teams in 1970 with Buffalo and Vancouver."
+  source_url: "https://www.britannica.com/topic/Buffalo-Sabres"
+  difficulty: 3
+  topics: [sabres]
+  verified: true
+- prompt: "Which team beat the Sabres in the 1975 Stanley Cup Final?"
+  correct_answer: "Philadelphia Flyers"
+  wrong_answers: ["Montreal Canadiens", "Boston Bruins", "New York Islanders"]
+  explanation: "The Flyers won the series in six games."
+  source_url: "https://www.nhl.com/sabres/news/buffalo-sabres-1974-75-retrospective-gilbert-perreault-rene-robert-rick-martin"
+  difficulty: 2
+  topics: [sabres]
+  verified: true
+- prompt: "What is the 1975 Stanley Cup Final game in Buffalo, played in heavy fog, remembered as?"
+  correct_answer: "The Fog Game"
+  wrong_answers: ["The Mist Game", "The Steam Game", "The Cloud Game"]
+  explanation: "The Fog Game was played in Buffalo during the 1975 Final."
+  source_url: "https://thehockeywriters.com/1975-sabres-first-taste-heartbreak/"
+  difficulty: 2
+  topics: [sabres, history]
+  verified: true
+- prompt: "Which Dallas Stars player scored the controversial triple-overtime Cup-winning goal against the Sabres in 1999?"
+  correct_answer: "Brett Hull"
+  wrong_answers: ["Mike Modano", "Joe Nieuwendyk", "Sergei Zubov"]
+  explanation: "Hull scored in Game 6 after a scramble in the crease; the goal remains one of the most controversial in NHL history."
+  source_url: "https://thehockeywriters.com/buffalo-sabres-4-greatest-seasons/"
+  difficulty: 2
+  topics: [sabres]
+  verified: false
+- prompt: "The Bandits won the 2023 NLL championship, their first since which year?"
+  correct_answer: "2008"
+  wrong_answers: ["1996", "2004", "2015"]
+  explanation: "The 2023 title ended a 15-year wait."
+  source_url: "https://nll.com/news/after-15-long-years-bandits-back-at-the-top-winning-the-2023-nll-cup"
+  difficulty: 3
+  topics: [bandits]
+  verified: true

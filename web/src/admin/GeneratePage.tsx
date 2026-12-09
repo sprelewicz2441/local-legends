@@ -38,7 +38,7 @@ export function GeneratePage() {
       <div className="card stack">
         <h2>Generate questions</h2>
         <p className="dim">Claude searches the web, writes the questions and attaches a source link to each. Everything lands as a <b>draft</b>; nothing goes live until you approve it. Model: {meta.model}.</p>
-        {!meta.generation_enabled && <p className="err">ANTHROPIC_API_KEY is not set on the server (add it to api/.env and restart Rails).</p>}
+        {!meta.generation_enabled && <p className="dim">Automatic generation is off (no ANTHROPIC_API_KEY on the server). Drafts written in Claude Code and loaded with <code>bin/rails questions:import</code> show up under Recent batches and in Review.</p>}
         <label className="stack">City
           <select className="input" value={city} onChange={(e) => setCity(e.target.value)}>{meta.cities.map((c) => <option key={c.slug} value={c.slug}>{c.name}</option>)}</select>
         </label>

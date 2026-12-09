@@ -91,7 +91,7 @@ describe('SourceBadge', () => {
     const { rerender } = render(<SourceBadge q={{ source_url: 'https://a.org/x', source_verified: true, generated_by: 'ai' }} />)
     expect(screen.getByText(/found in search/)).toBeInTheDocument()
     rerender(<SourceBadge q={{ source_url: 'https://a.org/x', source_verified: false, generated_by: 'ai' }} />)
-    expect(screen.getByText(/not seen in search/)).toBeInTheDocument()
+    expect(screen.getByText(/not checked/)).toBeInTheDocument()
     rerender(<SourceBadge q={{ source_url: null, source_verified: false, generated_by: 'ai' }} />)
     expect(screen.getByText('No source link')).toBeInTheDocument()
   })

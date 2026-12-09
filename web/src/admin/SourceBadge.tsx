@@ -8,9 +8,9 @@ export function SourceBadge({ q }: { q: Pick<AdminQuestion, 'source_url' | 'sour
   return (
     <span className="source">
       <a href={q.source_url} target="_blank" rel="noreferrer noopener">{host} ↗</a>
-      {q.generated_by === 'ai' && (q.source_verified
-        ? <span className="badge ok" title="This page was in the web search results Claude retrieved">✓ found in search</span>
-        : <span className="badge warn" title="Claude gave this link but it was not among the pages it retrieved. Check it by hand.">⚠ not seen in search</span>)}
+      {(q.generated_by === 'ai' || q.generated_by === 'claude_code') && (q.source_verified
+        ? <span className="badge ok" title="This page appeared in the web search that backed this question. Skim it to confirm.">✓ found in search</span>
+        : <span className="badge warn" title="This link was not confirmed against a retrieved page. Check it by hand.">⚠ not checked</span>)}
     </span>
   )
 }
