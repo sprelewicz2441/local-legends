@@ -10,3 +10,4 @@ api/storage/*
 api/.bundle/
 !api/log/.keep
 !api/tmp/.keep
+web/vite.out

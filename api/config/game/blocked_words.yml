@@ -1,0 +1,5 @@
+# Basic profanity list. Edit freely.
+# strong: blocked anywhere inside the name (after normalising l33t and punctuation).
+# words:  blocked only as a whole word, so "Hancock" and "class" stay legal.
+strong: [fuck, shit, bitch, nigger, nigga, faggot, whore, bastard, dickhead, asshole, bullshit, motherf]
+words: [cunt, cunts, ass, arse, dick, cock, piss, tit, tits, fag, slut, kkk, nazi, rape, rapist, porn, sex, cum, twat, wank]
