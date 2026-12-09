@@ -28,6 +28,19 @@ cd web && npm test
 
 With both servers running, open http://localhost:5173/dev/bots, create a room, play as host, and open the shared screen in a second tab. Tick "Fast timers" for 5-second questions. The bot endpoint only exists in development/test.
 
+## Admin: generating and reviewing questions
+
+Only **approved** questions are ever served to players. Claude writes drafts; you approve them.
+
+1. Put your key in `api/.env` (git-ignored; copy `api/.env.example`): `ANTHROPIC_API_KEY=...`, then restart Rails.
+2. Create your admin login: `cd api && EMAIL=you@example.com ADMIN_PASSWORD='10+ characters' bin/rails admin:create`
+3. Open http://localhost:5173/admin and sign in.
+   - **Generate**: pick city, topics, count (10-40) and difficulty. Claude searches the web and writes drafts, each with a source link. A batch takes 1-3 minutes.
+   - **Review**: one draft at a time. **A** approve, **R** reject, **E** edit, **U** undo, arrow keys to browse. Each card shows the source link with a badge: *found in search* (the page was among the results Claude retrieved) or *not seen in search* (check by hand).
+   - **Library**: every question with times served, % correct and average answer time. "Flagged only" shows questions that almost nobody (or everybody) gets right, or whose Easy/Hard label disagrees with results (needs 20+ plays). Bot answers are not counted.
+
+Override the model with `QUESTION_MODEL` / `QUESTION_EFFORT` (defaults: `claude-opus-5-5`, `medium`). On Render, set `ANTHROPIC_API_KEY` as a secret env var and run the `admin:create` task from the service shell.
+
 ## Deploy (Render)
 
 `render.yaml` defines everything: one web service (Rails serves the API, Action Cable and the built React app), Postgres, and a Redis-compatible key-value store.

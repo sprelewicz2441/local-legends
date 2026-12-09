@@ -162,6 +162,16 @@ RSpec.describe Game::Room do
       expect(Game::View.for_display(r.state)[:leaderboard].map { _1[:delta] }).to all(be_nil)
     end
 
+    it "does not count bot answers in question stats" do
+      room.add_bots!(2, accuracy: 1.0..1.0)
+      room.start!(host["id"], now: t0)
+      room.advance!(now: t0 + 3_000)
+      qid = room.state["questions"][0]["id"]
+      room.state["players"].each_value { |p| room.answer!(p["id"], correct_for(room), now: t0 + 5_000) }
+      room.advance!(now: t0 + 6_000)
+      expect(Question.find(qid).times_served).to eq 1 # just the human host
+    end
+
     it "reveals the correct answer and results only after close" do
       to_question(room, host, t0)
       room.answer!(host["id"], correct_for(room), now: t0 + 5_000)

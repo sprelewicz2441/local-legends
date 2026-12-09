@@ -209,7 +209,7 @@ module Game
         p["total_ms"] += ms
         s["results"][p["id"]] = { "choice" => a&.fetch("choice"), "correct" => correct, "ms" => ms,
                                   "base" => pts[:base], "bonus" => pts[:bonus], "points" => pts[:points] }
-        stats << [q["id"], correct, ms]
+        stats << [q["id"], correct, ms] unless p["bot"] # bots would skew the per-question stats
       end
       s["phase"] = "reveal"
       s["phase_ends_at"] = now + s["timing"]["reveal_ms"]

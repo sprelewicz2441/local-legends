@@ -20,6 +20,8 @@ services:
         value: "1"
       - key: RAILS_LOG_TO_STDOUT
         value: "1"
+      - key: ANTHROPIC_API_KEY
+        sync: false   # set in the Render dashboard; used by the admin question generator
       - key: SECRET_KEY_BASE
         generateValue: true
       - key: DATABASE_URL
