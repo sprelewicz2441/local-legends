@@ -10,9 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_040655) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_210157) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
+
+  create_table "admin_users", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "password_digest", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_admin_users_on_email", unique: true
+  end
 
   create_table "cities", force: :cascade do |t|
     t.string "name", null: false
@@ -22,6 +30,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_040655) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["slug"], name: "index_cities_on_slug", unique: true
+  end
+
+  create_table "generation_batches", force: :cascade do |t|
+    t.bigint "city_id", null: false
+    t.jsonb "topic_slugs", default: [], null: false
+    t.integer "requested_count", default: 20, null: false
+    t.string "difficulty"
+    t.string "model"
+    t.string "status", default: "running", null: false
+    t.text "error"
+    t.integer "created_count", default: 0, null: false
+    t.integer "skipped_count", default: 0, null: false
+    t.text "notes"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["city_id"], name: "index_generation_batches_on_city_id"
   end
 
   create_table "question_topics", force: :cascade do |t|
@@ -50,6 +74,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_040655) do
     t.bigint "total_answer_ms", default: 0, null: false
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.boolean "source_verified", default: false, null: false
+    t.datetime "reviewed_at"
+    t.index ["batch_id"], name: "index_questions_on_batch_id"
     t.index ["city_id", "status"], name: "index_questions_on_city_id_and_status"
     t.index ["city_id"], name: "index_questions_on_city_id"
   end
@@ -64,7 +91,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_040655) do
     t.index ["slug"], name: "index_topics_on_slug", unique: true
   end
 
+  add_foreign_key "generation_batches", "cities"
   add_foreign_key "question_topics", "questions"
   add_foreign_key "question_topics", "topics"
   add_foreign_key "questions", "cities"
+  add_foreign_key "questions", "generation_batches", column: "batch_id"
 end

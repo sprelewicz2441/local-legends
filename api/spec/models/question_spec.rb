@@ -35,3 +35,23 @@ RSpec.describe Question do
     expect(q.percent_correct).to eq 50.0
   end
 end
+
+RSpec.describe Question, "flags" do
+  def q(served, correct, difficulty = 2) = build(:question, times_served: served, times_correct: correct, difficulty: difficulty)
+
+  it "stays quiet until enough players have seen the question" do
+    expect(q(19, 0).flags).to eq []
+  end
+  it "flags questions almost nobody or everybody gets right" do
+    expect(q(20, 4).flags).to include("too_hard")
+    expect(q(20, 20).flags).to include("too_easy")
+    expect(q(20, 12).flags).to eq []
+  end
+  it "flags difficulty labels that disagree with results" do
+    expect(q(20, 19, 3).flags).to include("easier_than_labelled")
+    expect(q(20, 8, 1).flags).to include("harder_than_labelled")
+  end
+  it "computes average answer time" do
+    expect(build(:question, times_served: 4, total_answer_ms: 10_000).avg_answer_ms).to eq 2500
+  end
+end

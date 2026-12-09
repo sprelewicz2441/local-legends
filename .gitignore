@@ -15,3 +15,5 @@ web/vite.out
 # Built frontend copied into Rails by api/bin/render-build.sh
 api/public/assets/
 api/spa/
+
+!.env.example

@@ -3,6 +3,7 @@ class Question < ApplicationRecord
   DIFFICULTIES = { 1 => "easy", 2 => "medium", 3 => "hard" }.freeze
 
   belongs_to :city
+  belongs_to :batch, class_name: "GenerationBatch", optional: true
   has_many :question_topics, dependent: :destroy
   has_many :topics, through: :question_topics
 
@@ -15,6 +16,24 @@ class Question < ApplicationRecord
   scope :for_city, ->(city) { where(city: city) }
   scope :with_any_topic, ->(topics) { topics.blank? ? all : where(id: QuestionTopic.where(topic: topics).select(:question_id)) }
   scope :with_difficulty, ->(levels) { levels.blank? ? all : where(difficulty: levels) }
+
+  FLAG_MIN_SERVED = 20
+
+  # Spots questions worth a second look once enough players have seen them.
+  def flags
+    return [] if times_served < FLAG_MIN_SERVED
+    pct = percent_correct
+    f = []
+    f << "too_hard" if pct < 25
+    f << "too_easy" if pct > 95
+    f << "easier_than_labelled" if difficulty == 3 && pct > 85
+    f << "harder_than_labelled" if difficulty == 1 && pct < 50
+    f
+  end
+
+  def avg_answer_ms
+    times_served.zero? ? nil : (total_answer_ms.to_f / times_served).round
+  end
 
   def percent_correct
     return nil if times_served.zero?

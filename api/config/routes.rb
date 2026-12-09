@@ -5,6 +5,15 @@ Rails.application.routes.draw do
   namespace :api do
     namespace :v1 do
       get "cities/:slug", to: "cities#show"
+
+      namespace :admin do
+        resource :session, only: %i[create show]
+        get "meta", to: "meta#show"
+        resources :questions, only: %i[index show update] do
+          member { post :approve; post :reject; post :reset }
+        end
+        resources :batches, only: %i[index show create]
+      end
       scope "cities/:city_slug" do
         post "rooms", to: "rooms#create"
         get "rooms/:code", to: "rooms#show"
