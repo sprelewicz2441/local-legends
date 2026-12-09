@@ -1,0 +1,118 @@
+import { useState } from 'react'
+import type { View } from '../lib/types'
+import { useRemaining } from '../lib/useRemaining'
+import { useCity } from '../lib/city'
+import { Button } from '../ui/Button'
+import { Chip } from '../ui/Chip'
+import { CategoryIcon } from '../ui/CategoryIcon'
+import { CountdownRing } from '../ui/CountdownRing'
+import { Leaderboard } from '../ui/Leaderboard'
+import { Podium } from '../ui/Podium'
+import { ScorePop } from '../ui/ScorePop'
+
+const LETTERS = ['A', 'B', 'C', 'D']
+
+function SettingsChips({ view }: { view: View }) {
+  const { topics } = useCity()
+  const chosen = view.settings.topics
+  const shown = chosen.length ? topics.filter((t) => chosen.includes(t.slug)) : topics
+  return (
+    <div className="wrap">
+      {shown.map((t) => <Chip key={t.slug} on><CategoryIcon name={t.icon} size={16} />{t.name}</Chip>)}
+      <Chip>{view.settings.count} questions</Chip>
+      <Chip>{view.settings.difficulty}</Chip>
+    </div>
+  )
+}
+
+export function LobbyScreen({ view, onStart, error }: { view: View; onStart: () => void; error: string | null }) {
+  const link = `${window.location.origin}/${view.city_slug}/join/${view.code}`
+  const tv = `/${view.city_slug}/tv/${view.code}`
+  return (
+    <div className="screen">
+      <div className="hud"><span>Room</span><span>{view.players?.length} players</span></div>
+      <div className="code-big" aria-label={`Room code ${view.code.split('').join(' ')}`}>{view.code}</div>
+      <p className="dim" style={{ textAlign: 'center', wordBreak: 'break-all' }}>{link}</p>
+      <SettingsChips view={view} />
+      <div className="card"><ol className="lb-list">
+        {view.players?.map((p) => (
+          <li key={p.id} className="lb"><span className="n">{p.id === view.host_id ? '★' : '•'}</span><span className="name">{p.name}</span>
+            {!p.connected && <span className="dim" style={{ marginLeft: 'auto' }}>away</span>}</li>
+        ))}
+      </ol></div>
+      <div className="grow" />
+      <p className="err" role="alert">{error}</p>
+      {view.is_host
+        ? <Button variant="hot" onClick={onStart}>Start · {view.settings.count} questions</Button>
+        : <p className="dim" style={{ textAlign: 'center' }}>Waiting for the host to start…</p>}
+      <a className="dim" style={{ textAlign: 'center' }} href={tv} target="_blank" rel="noreferrer">Open shared-screen view ↗</a>
+    </div>
+  )
+}
+
+export function IntroScreen({ view }: { view: View }) {
+  return (
+    <div className="screen center">
+      <div className="hud" style={{ gap: 12 }}>Get ready</div>
+      <div className="intro-title">Ready?</div>
+      <div className="hud">{view.total} questions · {view.timing.question_ms / 1000} seconds each</div>
+    </div>
+  )
+}
+
+export function QuestionScreen({ view, offset, onAnswer }: { view: View; offset: number; onAnswer: (choice: string) => void }) {
+  const [picked, setPicked] = useState<string | null>(view.locked ?? null)
+  const remaining = useRemaining(view.deadline_at, offset)
+  const open = !picked && remaining > 0
+  const icon = view.topics?.[0]?.icon ?? 'pin'
+  const choose = (o: string) => { if (!open) return; setPicked(o); onAnswer(o) }
+  return (
+    <div className="screen">
+      <div className="hud"><span><CategoryIcon name={icon} size={16} /> Q {(view.index ?? 0) + 1}/{view.total}</span><span>{view.me?.score ?? 0} pts</span></div>
+      <CountdownRing remainingMs={remaining} totalMs={view.timing.question_ms} />
+      <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{view.prompt}</h1>
+      <div className="answers">
+        {view.options?.map((o, i) => (
+          <button key={o} className={`ans${picked === o ? ' lock' : ''}`} disabled={!open} onClick={() => choose(o)}>
+            <i>{LETTERS[i]}</i>{o}
+          </button>
+        ))}
+      </div>
+      <p className="dim" style={{ textAlign: 'center' }} aria-live="polite">
+        {picked ? `Locked in · ${view.answered_count ?? 0}/${view.player_count ?? 0} answered` : remaining === 0 ? 'Time’s up' : ' '}
+      </p>
+    </div>
+  )
+}
+
+export function RevealScreen({ view, offset }: { view: View; offset: number }) {
+  const remaining = useRemaining(view.next_at, offset)
+  const r = view.result
+  return (
+    <div className="screen">
+      <div className="hud"><span>Q {(view.index ?? 0) + 1}/{view.total}</span><span>{view.last ? 'Final results next' : `Next in ${Math.ceil(remaining / 1000)}`}</span></div>
+      <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{view.prompt}</h1>
+      <div className="answers">
+        {view.options?.map((o) => {
+          const cls = o === view.correct ? 'right' : o === r?.choice ? 'wrong' : 'dim'
+          return <div key={o} className={`ans ${cls}`} style={{ cursor: 'default' }}>{o}{o === r?.choice && <span style={{ marginLeft: 'auto' }}>YOU</span>}</div>
+        })}
+      </div>
+      {r?.correct ? <ScorePop base={r.base} bonus={r.bonus} /> : <div className="pop miss">{r?.choice ? 'Not quite' : 'No answer'}</div>}
+      <Leaderboard entries={view.leaderboard ?? []} meId={view.me?.id} limit={5} />
+    </div>
+  )
+}
+
+export function FinalScreen({ view, onHome }: { view: View; onHome: () => void }) {
+  const board = view.leaderboard ?? []
+  return (
+    <div className="screen">
+      <div className="hud" style={{ justifyContent: 'center' }}>Final results</div>
+      <Podium entries={board} />
+      {view.me && <p style={{ textAlign: 'center' }}>You finished <b>#{view.me.rank}</b> with <b>{view.me.score}</b> points</p>}
+      <Leaderboard entries={board} meId={view.me?.id} />
+      <Button variant="alt" onClick={onHome}>Back to start</Button>
+    </div>
+  )
+}

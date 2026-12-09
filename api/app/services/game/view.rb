@@ -45,7 +45,8 @@ module Game
 
     def reveal_data(state, pid)
       q = state["questions"][state["index"]]
-      data = { index: state["index"], total: state["questions"].size, prompt: q["prompt"], correct: q["correct"],
+      options = pid ? Shuffler.for_player(q, state["players"][pid]["token"], state["index"]) : q["display_options"]
+      data = { index: state["index"], total: state["questions"].size, prompt: q["prompt"], correct: q["correct"], options: options,
                topics: q["topics"], leaderboard: leaderboard(state), next_at: state["phase_ends_at"],
                last: state["index"] + 1 >= state["questions"].size }
       if pid

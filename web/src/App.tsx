@@ -1,24 +1,23 @@
-import { useEffect, useState } from 'react'
-import { applyCityTheme, type CityTheme } from './theme/applyCityTheme'
-
-interface City { slug: string; name: string; theme: CityTheme }
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
+import { CityLayout } from './lib/city'
+import { HomePage } from './party/HomePage'
+import { PlayPage } from './party/PlayPage'
+import { TvPage } from './party/TvPage'
+import { BotsPage } from './dev/BotsPage'
 
 export default function App() {
-  const [city, setCity] = useState<City | null>(null)
-
-  useEffect(() => {
-    fetch('/api/v1/cities/buffalo')
-      .then((r) => r.json())
-      .then((c: City) => { applyCityTheme(c.theme); setCity(c) })
-      .catch(() => setCity(null))
-  }, [])
-
   return (
-    <main style={{ display: 'grid', placeItems: 'center', minHeight: '100dvh', textAlign: 'center' }}>
-      <div>
-        <h1 style={{ fontSize: 36 }}>Local <span style={{ color: 'var(--c-highlight)' }}>Legends</span></h1>
-        <p style={{ color: 'var(--text-dim)' }}>{city ? city.name : 'Connecting…'}</p>
-      </div>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Navigate to="/buffalo" replace />} />
+        <Route path="/:citySlug" element={<CityLayout />}>
+          <Route index element={<HomePage />} />
+          <Route path="join/:code" element={<HomePage />} />
+          <Route path="play/:code" element={<PlayPage />} />
+          <Route path="tv/:code" element={<TvPage />} />
+        </Route>
+        {import.meta.env.DEV && <Route path="/dev/bots" element={<BotsPage />} />}
+      </Routes>
+    </BrowserRouter>
   )
 }

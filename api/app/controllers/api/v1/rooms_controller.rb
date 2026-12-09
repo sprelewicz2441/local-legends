@@ -9,7 +9,8 @@ module Api
       # POST /api/v1/cities/:city_slug/rooms
       def create
         room, host = Game::Room.create!(city_slug: params[:city_slug], host_name: params[:name],
-                                        settings: params.fetch(:settings, {}).permit(:count, :difficulty, topics: []))
+                                        settings: params.fetch(:settings, {}).permit(:count, :difficulty, topics: []),
+                                        timing: dev_timing)
         render json: session_json(room, host), status: :created
       end
 
@@ -42,6 +43,12 @@ module Api
       end
 
       private
+
+      # Short timers for the local bot test page; ignored outside dev/test.
+      def dev_timing
+        return {} unless Rails.configuration.x.dev_tools
+        params.fetch(:timing, {}).permit(:intro_ms, :question_ms, :reveal_ms).to_h
+      end
 
       def session_json(room, player)
         { code: room.code, player_id: player["id"], token: player["token"], name: player["name"], is_host: room.state["host_id"] == player["id"] }
