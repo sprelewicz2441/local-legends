@@ -11,3 +11,7 @@ api/.bundle/
 !api/log/.keep
 !api/tmp/.keep
 web/vite.out
+
+# Built frontend copied into Rails by api/bin/render-build.sh
+api/public/assets/
+api/spa/

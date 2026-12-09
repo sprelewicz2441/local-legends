@@ -94,3 +94,7 @@ button.chip { cursor: pointer; }
 .tv .podium .r1 { height: 38vh; } .tv .podium .r2 { height: 28vh; } .tv .podium .r3 { height: 20vh; }
 @media (max-width: 800px) { .tv .answers { grid-template-columns: 1fr; } .tv .split { grid-template-columns: 1fr; } .tv .head { flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { .podium .step { animation: none; } }
+
+/* QR */
+.qr { background: #fff; border-radius: var(--r-md); padding: 6px; margin: 0 auto; line-height: 0; }
+.qr svg { width: 100%; height: 100%; }

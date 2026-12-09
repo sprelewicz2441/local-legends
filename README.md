@@ -24,6 +24,19 @@ cd api && bundle exec rspec
 cd web && npm test
 ```
 
+## Play-test alone with bots
+
+With both servers running, open http://localhost:5173/dev/bots, create a room, play as host, and open the shared screen in a second tab. Tick "Fast timers" for 5-second questions. The bot endpoint only exists in development/test.
+
 ## Deploy (Render)
 
-Added with the first deployable build (render.yaml).
+`render.yaml` defines everything: one web service (Rails serves the API, Action Cable and the built React app), Postgres, and a Redis-compatible key-value store.
+
+1. Push this repo to GitHub.
+2. Render dashboard -> New -> Blueprint -> pick the repo. Render reads `render.yaml`, creates the three resources and generates `SECRET_KEY_BASE`.
+3. First deploy runs `api/bin/render-build.sh`: builds the React app, copies it into Rails (`api/public/assets`, `api/spa/index.html`), installs gems, migrates and seeds Buffalo + topics. Production does **not** get the dev placeholder questions; approve real ones in the admin area.
+4. Open the `onrender.com` URL. For `locallegends.me`: add it under the service's Custom Domains, then add the DNS records Render shows. Wildcard subdomains (`buffalo.locallegends.me`) can be added the same way later.
+
+Important constraints:
+- **Keep a single web instance** (`numInstances: 1`, `WEB_CONCURRENCY=1`). Each live game's clock runs in a thread inside the web process. If the process restarts mid-game, play resumes when a player or the shared screen reconnects.
+- The build script and Node/Ruby versions on Render have not been exercised yet: expect to fix small things on the first deploy.

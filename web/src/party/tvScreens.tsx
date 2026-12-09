@@ -6,6 +6,7 @@ import { CountdownRing } from '../ui/CountdownRing'
 import { Leaderboard } from '../ui/Leaderboard'
 import { Podium } from '../ui/Podium'
 import { Chip } from '../ui/Chip'
+import { QrCode } from '../ui/QrCode'
 
 export function TvLobby({ view }: { view: View }) {
   const { name } = useCity()
@@ -14,8 +15,11 @@ export function TvLobby({ view }: { view: View }) {
     <div className="tv" style={{ textAlign: 'center', justifyContent: 'center' }}>
       <div className="logo">Local <span>Legends</span></div>
       <div className="hud" style={{ justifyContent: 'center' }}>{name}</div>
-      <p className="dim">Join at <b style={{ color: 'var(--text)' }}>{link}</b> or enter the code</p>
-      <div className="code-big">{view.code}</div>
+      <p className="dim">Join at <b style={{ color: 'var(--text)' }}>{link}</b> or scan</p>
+      <div style={{ display: 'flex', gap: '4vw', alignItems: 'center', justifyContent: 'center' }}>
+        <div className="code-big">{view.code}</div>
+        <QrCode value={`${window.location.origin}/${view.city_slug}/join/${view.code}`} size={Math.max(120, Math.min(300, window.innerWidth * 0.16))} />
+      </div>
       <div className="wrap" style={{ justifyContent: 'center' }}>
         {view.players?.map((p) => <Chip key={p.id} on={p.connected}>{p.name}</Chip>)}
       </div>

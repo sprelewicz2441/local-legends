@@ -8,6 +8,7 @@ import { CategoryIcon } from '../ui/CategoryIcon'
 import { CountdownRing } from '../ui/CountdownRing'
 import { Leaderboard } from '../ui/Leaderboard'
 import { Podium } from '../ui/Podium'
+import { QrCode } from '../ui/QrCode'
 import { ScorePop } from '../ui/ScorePop'
 
 const LETTERS = ['A', 'B', 'C', 'D']
@@ -32,6 +33,7 @@ export function LobbyScreen({ view, onStart, error }: { view: View; onStart: () 
     <div className="screen">
       <div className="hud"><span>Room</span><span>{view.players?.length} players</span></div>
       <div className="code-big" aria-label={`Room code ${view.code.split('').join(' ')}`}>{view.code}</div>
+      <QrCode value={link} size={132} />
       <p className="dim" style={{ textAlign: 'center', wordBreak: 'break-all' }}>{link}</p>
       <SettingsChips view={view} />
       <div className="card"><ol className="lb-list">
