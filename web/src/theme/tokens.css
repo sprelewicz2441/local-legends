@@ -1,0 +1,19 @@
+:root {
+  /* City theme (overridden at runtime by applyCityTheme) */
+  --c-primary: #2f6bff; --c-accent: #ff3b4e; --c-deep: #0a1230; --c-highlight: #ffc83d;
+  /* Neutrals + feedback */
+  --bg-0: #060a1a; --bg-1: #0c1330; --bg-2: #141d45;
+  --text: #eef2ff; --text-dim: #98a3cf; --good: #2de08a; --bad: #ff5468;
+  /* Shape + spacing */
+  --r-sm: 10px; --r-md: 16px; --r-lg: 24px;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --tap: 56px;
+  --font-display: 'Orbitron', 'Rajdhani', 'Arial Black', system-ui, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg-0); color: var(--text); font-family: var(--font-body); font-size: 16px; line-height: 1.45; min-height: 100dvh; }
+h1, h2, h3 { font-family: var(--font-display); letter-spacing: .04em; text-transform: uppercase; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
