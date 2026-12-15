@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /api/
+Disallow: /cable
+
+Sitemap: https://locallegends.fun/sitemap.xml

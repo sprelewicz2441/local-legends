@@ -41,5 +41,6 @@ Rails.application.routes.draw do
   end
 
   root "static#index"
+  get "sitemap.xml", to: "static#sitemap"
   get "*path", to: "static#index", constraints: ->(req) { !req.path.include?(".") && !req.path.start_with?("/api", "/cable", "/up", "/rails") }
 end
