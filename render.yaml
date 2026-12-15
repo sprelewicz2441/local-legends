@@ -36,8 +36,8 @@ services:
           name: local-legends-redis
           property: connectionString
 
-keyValueStores:
-  - name: local-legends-redis
+  - type: keyvalue
+    name: local-legends-redis
     plan: free
     maxmemoryPolicy: noeviction
     ipAllowList: []   # internal connections only
