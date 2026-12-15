@@ -59,9 +59,10 @@ Rails.application.configure do
   # Email (sign-in codes, challenge invites and turn alerts) goes through any SMTP provider, e.g. Resend:
   # SMTP_ADDRESS=smtp.resend.com, SMTP_USERNAME=resend, SMTP_PASSWORD=<API key>, MAIL_FROM="Local Legends <no-reply@locallegends.fun>".
   # Without SMTP_PASSWORD, email sign-in reports itself unavailable rather than failing silently.
+  # Render's free tier blocks outbound SMTP on ports 25/465/587; Resend also listens on 2587 (set SMTP_PORT=2587).
   config.x.email_enabled = ENV["SMTP_PASSWORD"].present?
   config.action_mailer.delivery_method = :smtp
-  config.action_mailer.raise_delivery_errors = false # delivery runs in a background job; failures are logged
+  config.action_mailer.raise_delivery_errors = true # delivery runs in a background job, so a failure is logged by ActiveJob instead of being swallowed
   config.action_mailer.smtp_settings = {
     address: ENV.fetch("SMTP_ADDRESS", "smtp.resend.com"), port: ENV.fetch("SMTP_PORT", "587").to_i,
     user_name: ENV.fetch("SMTP_USERNAME", "resend"), password: ENV["SMTP_PASSWORD"],
