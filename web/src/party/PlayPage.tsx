@@ -28,7 +28,7 @@ function Player({ code, token, citySlug }: { code: string; token: string; citySl
       {view.phase === 'intro' && <IntroScreen view={view} />}
       {view.phase === 'question' && <QuestionScreen key={view.index} view={view} offset={offset} onAnswer={(choice) => send('answer', { choice })} />}
       {view.phase === 'reveal' && <RevealScreen view={view} offset={offset} />}
-      {view.phase === 'final' && <FinalScreen view={view} onHome={() => nav(`/${citySlug}`)} />}
+      {view.phase === 'final' && <FinalScreen view={view} error={error} onRematch={() => send('rematch')} onHome={() => nav(`/${citySlug}`)} />}
     </>
   )
 }

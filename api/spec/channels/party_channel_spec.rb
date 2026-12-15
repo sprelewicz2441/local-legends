@@ -39,6 +39,15 @@ RSpec.describe PartyChannel, type: :channel do
     expect(room.state["answers"]).to have_key(host["id"])
   end
 
+  it "lets the host play again after the final, and says no before it" do
+    subscribe(code: room.code, token: host["token"])
+    perform :rematch
+    expect(transmissions.last).to include("type" => "error", "code" => "wrong_phase")
+    Game::Store.update(room.code) { _1["phase"] = "final" }
+    perform :rematch
+    expect(room.state["phase"]).to eq "lobby"
+  end
+
   it "sends a player their own state-change broadcasts" do
     expect { room.join!("Dev") }.to have_broadcasted_to(Game::Broadcaster.display_stream(room.code))
   end

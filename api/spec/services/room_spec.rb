@@ -203,4 +203,58 @@ RSpec.describe Game::Room do
       expect(view[:result]).to include(correct: true)
     end
   end
+
+  describe "rematch" do
+    def play_through(room, host, t)
+      room.start!(host["id"], now: t)
+      room.advance!(now: t + 3_000)
+      3.times do |i|
+        now = t + 3_000 + i * 18_000
+        room.answer!(host["id"], correct_for(room), now: now + 2_000)
+        room.advance!(now: now + 10_000)
+        room.advance!(now: now + 18_000)
+      end
+    end
+
+    it "returns the same room, players and tokens to the lobby with scores wiped" do
+      dev = room.join!("Dev")
+      play_through(room, host, t0)
+      expect(room.state["phase"]).to eq "final"
+      expect(room.state["players"][host["id"]]["score"]).to be > 0
+
+      room.rematch!(host["id"])
+      s = room.state
+      expect(s["phase"]).to eq "lobby"
+      expect(s["players"].keys).to match_array [host["id"], dev["id"]]
+      expect(s["players"][host["id"]]).to include("score" => 0, "correct" => 0, "streak" => 0, "token" => host["token"])
+      expect(s).to include("index" => -1, "questions" => [], "answers" => {}, "rounds_played" => 1)
+      expect(Game::View.for_player(s, host["id"])).to include(phase: "lobby", is_host: true)
+    end
+
+    it "is host-only and only after the final" do
+      dev = room.join!("Dev")
+      expect { room.rematch!(host["id"]) }.to raise_error(Game::Error) { expect(_1.code).to eq :wrong_phase }
+      play_through(room, host, t0)
+      expect { room.rematch!(dev["id"]) }.to raise_error(Game::Error) { expect(_1.code).to eq :not_host }
+    end
+
+    it "does not repeat questions while fresh ones remain, and records a new game session" do
+      play_through(room, host, t0)
+      first = room.state["questions"].map { _1["id"] }
+      sessions = GameSession.count
+      room.rematch!(host["id"])
+      expect(GameSession.count).to eq sessions + 1
+      expect(room.state["session_id"]).not_to eq GameSession.where(code: room.code).order(:id).first.id
+      play_through(room, host, t0 + 100_000)
+      expect(room.state["questions"].map { _1["id"] } & first).to be_empty
+    end
+
+    it "tops up with played questions when the pool is nearly spent" do
+      Question.where.not(id: Question.limit(4).pluck(:id)).update_all(status: "draft")
+      play_through(room, host, t0)
+      room.rematch!(host["id"])
+      room.start!(host["id"], now: t0 + 100_000)
+      expect(room.state["questions"].size).to eq 3
+    end
+  end
 end

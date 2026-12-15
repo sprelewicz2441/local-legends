@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { CityProvider } from '../lib/city'
 import type { View } from '../lib/types'
-import { Awards, QuestionScreen } from './screens'
+import { Awards, FinalScreen, QuestionScreen } from './screens'
 import { ScorePop } from '../ui/ScorePop'
 import { Leaderboard } from '../ui/Leaderboard'
 
@@ -94,5 +94,23 @@ describe('scoring feedback', () => {
     expect(screen.getByText('Quick draw')).toBeInTheDocument()
     rerender(<Awards awards={[]} />)
     expect(container).toBeEmptyDOMElement()
+  })
+})
+
+describe('FinalScreen play again', () => {
+  const final = (over: Partial<View> = {}) => view({ phase: 'final', leaderboard: [{ id: 'p', name: 'Dev', score: 100, rank: 1 }] as View['leaderboard'], ...over })
+  const renderF = (v: View, onRematch = vi.fn()) =>
+    render(<CityProvider city={city}><FinalScreen view={v} onHome={vi.fn()} onRematch={onRematch} /></CityProvider>)
+
+  it('gives the host a Play again button', async () => {
+    const onRematch = vi.fn()
+    renderF(final({ is_host: true }), onRematch)
+    await userEvent.click(screen.getByRole('button', { name: 'Play again' }))
+    expect(onRematch).toHaveBeenCalledTimes(1)
+  })
+  it('tells other players the host decides', () => {
+    renderF(final({ is_host: false }))
+    expect(screen.queryByRole('button', { name: 'Play again' })).toBeNull()
+    expect(screen.getByText(/host can start another game/i)).toBeInTheDocument()
   })
 })

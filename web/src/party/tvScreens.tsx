@@ -83,6 +83,7 @@ export function TvFinal({ view }: { view: View }) {
       <Podium entries={board} />
       <Awards awards={view.awards} />
       <Leaderboard entries={board.slice(3)} />
+      <p className="dim" style={{ textAlign: 'center' }}>Host: tap “Play again” on your phone to go straight back to the lobby.</p>
     </div>
   )
 }

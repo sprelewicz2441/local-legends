@@ -31,6 +31,10 @@ class PartyChannel < ApplicationCable::Channel
     guard { @room.start!(@player_id) }
   end
 
+  def rematch(_data = nil)
+    guard { @room.rematch!(@player_id) }
+  end
+
   private
 
   def guard

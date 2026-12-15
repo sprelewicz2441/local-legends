@@ -9,7 +9,7 @@ export interface RoomConn {
   error: string | null
   /** serverTime - clientTime; add to Date.now() to get server time. */
   offset: number
-  send: (action: 'answer' | 'start', data?: Record<string, unknown>) => void
+  send: (action: 'answer' | 'start' | 'rematch', data?: Record<string, unknown>) => void
 }
 
 /** Subscribes to a room. Pass a token for a player, or none for the shared-screen view. */
@@ -43,7 +43,7 @@ export function useRoom(code: string, token?: string): RoomConn {
     return () => { consumer.disconnect(); sub.current = null }
   }, [code, token])
 
-  const send = useCallback((action: 'answer' | 'start', data?: Record<string, unknown>) => {
+  const send = useCallback((action: 'answer' | 'start' | 'rematch', data?: Record<string, unknown>) => {
     sub.current?.perform(action, data ?? {})
   }, [])
 

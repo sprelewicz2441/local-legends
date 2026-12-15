@@ -132,6 +132,30 @@ module Game
       Runner.ensure_running(code)
     end
 
+    # Host-only. Sends everyone in a finished game back to the lobby of the same room: same players and
+    # tokens, scores wiped, a fresh metrics record, and the questions just played set aside so the next
+    # game doesn't repeat them (until the pool runs low).
+    def rematch!(player_id)
+      fresh = nil
+      Store.update(code) do |s|
+        raise Error.new(:not_host, "Only the host can start another game") unless s["host_id"] == player_id
+        raise Error.new(:wrong_phase, "The game isn't over yet") unless s["phase"] == "final"
+        s["used_question_ids"] = (Array(s["used_question_ids"]) + s["questions"].map { _1["id"] }).uniq
+        s["players"].each_value do |p|
+          p.merge!("score" => 0, "total_ms" => 0, "correct" => 0, "answered" => 0, "streak" => 0, "best_streak" => 0)
+        end
+        s.merge!("phase" => "lobby", "questions" => [], "index" => -1, "phase_ends_at" => nil, "question_started_at" => nil,
+                 "deadline_at" => nil, "answers" => {}, "results" => {}, "rounds_played" => s["rounds_played"].to_i + 1)
+        fresh = s.deep_dup
+      end
+      session_id = Metrics::GameRecorder.created(fresh, fresh["players"][fresh["host_id"]], {})
+      if session_id
+        Store.update(code) { _1["session_id"] = session_id }
+        fresh["players"].each_value { Metrics::GameRecorder.joined(session_id, _1, {}) unless _1["id"] == fresh["host_id"] }
+      end
+      broadcast!
+    end
+
     # Records a player's answer if the question is open and the deadline hasn't passed.
     def answer!(player_id, choice, now: Clock.now_ms)
       Store.update(code) do |s|
@@ -188,7 +212,12 @@ module Game
       city = City.find_by!(slug: s["city_slug"])
       topics = Topic.where(slug: s["settings"]["topics"])
       scope = Question.approved.for_city(city).with_any_topic(topics.presence).with_difficulty(DIFFICULTY_LEVELS[s["settings"]["difficulty"]])
-      scope.includes(:topics).order(Arel.sql("RANDOM()")).limit(s["settings"]["count"]).map do |q|
+      count = s["settings"]["count"]
+      used = Array(s["used_question_ids"])
+      picked = used.empty? ? [] : scope.where.not(id: used).includes(:topics).order(Arel.sql("RANDOM()")).limit(count).to_a
+      # Fresh questions first; if the pool is nearly spent, top up with ones already played.
+      picked += scope.where.not(id: picked.map(&:id)).includes(:topics).order(Arel.sql("RANDOM()")).limit(count - picked.size).to_a if picked.size < count
+      picked.map do |q|
         options = q.options
         { "id" => q.id, "prompt" => q.prompt, "correct" => q.correct_answer, "options" => options,
           "display_options" => options.shuffle, "difficulty" => q.difficulty,

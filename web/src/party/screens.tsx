@@ -128,7 +128,7 @@ export function RevealScreen({ view, offset }: { view: View; offset: number }) {
   )
 }
 
-export function FinalScreen({ view, onHome }: { view: View; onHome: () => void }) {
+export function FinalScreen({ view, onHome, onRematch, error }: { view: View; onHome: () => void; onRematch?: () => void; error?: string | null }) {
   const board = view.leaderboard ?? []
   return (
     <div className="screen">
@@ -138,6 +138,10 @@ export function FinalScreen({ view, onHome }: { view: View; onHome: () => void }
       {view.me && <p style={{ textAlign: 'center' }}>You finished <b>#{view.me.rank}</b> with <b>{view.me.score}</b> points</p>}
       <Awards awards={view.awards} />
       <Leaderboard entries={board} meId={view.me?.id} />
+      <p className="err" role="alert">{error}</p>
+      {view.is_host
+        ? <Button variant="hot" onClick={onRematch}>Play again</Button>
+        : <p className="dim" style={{ textAlign: 'center' }}>The host can start another game with the same group.</p>}
       <Button variant="alt" onClick={onHome}>Back to start</Button>
     </div>
   )
