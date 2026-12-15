@@ -8,6 +8,7 @@ import type { Challenge, ChallengeRound, RunView } from '../lib/types'
 import { visitorInfo } from '../lib/visitor'
 import { Button } from '../ui/Button'
 import { AccountBar } from './AccountBar'
+import { fmtTime } from './options'
 
 const POLL_MS = 15_000
 
@@ -19,6 +20,12 @@ function timeLeft(iso: string | null): string {
   return h >= 1 ? `${h}h ${Math.floor((ms % 3_600_000) / 60_000)}m left` : `${Math.max(1, Math.floor(ms / 60_000))}m left`
 }
 
+/** "Best of 3 · 5 questions" or "Single round · 2:00 timed" */
+export function rulesLine(c: Pick<Challenge, 'rounds_total' | 'format' | 'time_limit_seconds' | 'questions_per_round'>): string {
+  const match = c.rounds_total === 1 ? 'Single round' : `Best of ${c.rounds_total}`
+  return c.format === 'timed' ? `${match} · ${fmtTime(c.time_limit_seconds ?? 0)} timed` : `${match} · ${c.questions_per_round} questions`
+}
+
 function RoundRow({ r, c }: { r: ChallengeRound; c: Challenge }) {
   const them = (c.you === 'creator' ? c.opponent : c.creator)?.name ?? 'Friend'
   const done = r.status === 'done'
@@ -27,7 +34,10 @@ function RoundRow({ r, c }: { r: ChallengeRound; c: Challenge }) {
     <li className="round card">
       <b>Round {r.number}</b>
       {done ? (
-        <span>{r.your_score ?? 0} – {r.their_score ?? 0} · {r.winner_id == null ? 'Draw' : youWon ? 'You won' : `${them} won`}</span>
+        <span>
+          {r.your_score ?? 0} – {r.their_score ?? 0} · {r.winner_id == null ? 'Draw' : youWon ? 'You won' : `${them} won`}
+          {c.format === 'timed' && <span className="dim"> ({r.your_correct ?? 0} vs {r.their_correct ?? 0} right)</span>}
+        </span>
       ) : (
         <span className="dim">
           {r.you_done ? 'You played' : r.you_started ? 'In progress' : 'Not played'}{r.they_done ? ` · ${them} played` : ''} · {timeLeft(r.deadline_at) || 'no deadline yet'}
@@ -80,7 +90,11 @@ export function ChallengePage() {
     const r = await shareLink(link, `${c.creator.name} challenged you to a trivia match on Local Legends`)
     if (r === 'copied') setNote('Link copied. Paste it in a text or message.')
   })
-  const accept = () => act(async () => { setC(await api<Challenge>(`/challenges/${token}/accept`, { visitor: visitorInfo() })) })
+  const accept = () => act(async () => {
+    const accepted = await api<Challenge>(`/challenges/${token}/accept`, { visitor: visitorInfo() })
+    setC(accepted)
+    setNote(`${accepted.creator.name} is now in your friends, so you can challenge them again any time.`)
+  })
   const nudge = () => act(async () => { await api(`/challenges/${token}/nudge`, {}); setNote(`Reminder sent to ${them}.`); load() })
   const cancel = () => act(async () => { setC(await api<Challenge>(`/challenges/${token}/cancel`, {})) })
 
@@ -92,12 +106,13 @@ export function ChallengePage() {
         <AccountBar />
         <div className="logo" style={{ marginTop: 8 }}>Challenge<br /><span>from {name}</span></div>
         <div className="card stack" style={{ textAlign: 'center' }}>
-          <p><b>{name}</b> wants to play you head-to-head.</p>
-          <p className="dim">{c.rounds_total === 1 ? 'One round' : `Best of ${c.rounds_total}`} · {c.questions_per_round} questions each round · play whenever you like</p>
+          <p><b>{name}</b> {c.invited_you ? 'challenged you' : 'wants to play you head-to-head'}.</p>
+          <p className="dim">{rulesLine(c)} · play whenever you like</p>
         </div>
         <div className="grow" />
         <p className="err" role="alert">{error}</p>
         {closed && <p className="dim" style={{ textAlign: 'center' }}>{c.status === 'active' ? 'Someone has already accepted this challenge.' : `This challenge is ${c.status}.`}</p>}
+        {!closed && user && !c.can_accept && <p className="dim" style={{ textAlign: 'center' }}>This challenge was sent to someone else.</p>}
         {!closed && !user && (
           <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city.slug}/signin?next=${encodeURIComponent(here)}`}>Sign in to accept</Link>
         )}
@@ -114,7 +129,7 @@ export function ChallengePage() {
   return (
     <div className="screen">
       <AccountBar />
-      <div className="hud"><span>vs {them}</span><span>{c.rounds_total === 1 ? 'Single round' : `Best of ${c.rounds_total}`} · {c.questions_per_round} Qs</span></div>
+      <div className="hud"><span>vs {them}</span><span>{rulesLine(c)}</span></div>
       <div className="scoreboard card">
         <div><b>{c.your_wins ?? 0}</b><span>You</span></div>
         <div className="dash">–</div>
@@ -127,7 +142,13 @@ export function ChallengePage() {
       <div className="grow" />
       <p className="err" role="alert">{error}</p>
       {note && <p className="dim" style={{ textAlign: 'center' }} role="status">{note}</p>}
-      {c.status === 'open' && c.you === 'creator' && (
+      {c.status === 'open' && c.you === 'creator' && c.invited_name && (
+        <div className="card stack" style={{ textAlign: 'center' }}>
+          <p>Waiting for <b>{c.invited_name}</b> to accept.</p>
+          <p className="dim">We emailed them, and it's waiting in their games. You can play your round now.</p>
+        </div>
+      )}
+      {c.status === 'open' && c.you === 'creator' && !c.invited_name && (
         <div className="card stack" style={{ textAlign: 'center' }}>
           <p>Send this link to a friend:</p>
           <p className="dim" style={{ wordBreak: 'break-all' }}>{link}</p>
@@ -139,7 +160,7 @@ export function ChallengePage() {
       {!c.my_turn && c.status === 'active' && <p className="dim" style={{ textAlign: 'center' }}>Waiting for {them} to play round {open?.number}.</p>}
       {c.status === 'active' && !c.my_turn && c.can_nudge && <Button variant="alt" onClick={nudge} disabled={busy}>Remind {them}</Button>}
       {c.status === 'open' && c.you === 'creator' && <button className="link" onClick={cancel}>Cancel this challenge</button>}
-      {finished && <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city.slug}/challenge/new`}>New challenge</Link>}
+      {finished && <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city.slug}/challenge/new`}>New game</Link>}
       <Link className="dim" style={{ textAlign: 'center' }} to={`/${city.slug}/challenge`}>My games</Link>
     </div>
   )

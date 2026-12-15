@@ -4,11 +4,18 @@ import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useCity } from '../lib/city'
 import type { ChallengeSummary, MyGames } from '../lib/types'
+import { GamepadIcon } from '../ui/menuIcons'
 import { AccountBar } from './AccountBar'
+import { fmtTime } from './options'
+
+function rules(c: ChallengeSummary): string {
+  const match = c.rounds_total === 1 ? 'Single round' : `Best of ${c.rounds_total}`
+  return c.format === 'timed' ? `${match} · ${fmtTime(c.time_limit_seconds ?? 0)} timed` : `${match} · ${c.questions_per_round} questions`
+}
 
 function line(c: ChallengeSummary): string {
-  const other = c.you === 'creator' ? c.opponent?.name : c.creator.name
-  if (c.status === 'open') return 'Waiting for a friend to accept'
+  const other = c.you === 'creator' ? c.opponent?.name ?? c.invited_name : c.creator.name
+  if (c.status === 'open') return c.invited_name ? `Waiting for ${c.invited_name} to accept` : 'Waiting for a friend to accept'
   if (c.status === 'cancelled' || c.status === 'expired') return c.status
   const score = `${c.your_wins ?? 0}–${c.their_wins ?? 0}`
   if (c.status === 'finished') {
@@ -19,7 +26,7 @@ function line(c: ChallengeSummary): string {
   return c.my_turn ? `Your turn · ${score}` : `Waiting for ${other} · ${score}`
 }
 
-/** "My games": matches (your turn first) with a button to start a new one. */
+/** My games: invites and matches (your turn first), with a big New Game button. */
 export function ChallengeHome() {
   const city = useCity()
   const { user } = useAuth()
@@ -32,37 +39,48 @@ export function ChallengeHome() {
   }, [user])
 
   if (user === undefined) return <div className="screen center"><p className="dim">Loading…</p></div>
+  const base = `/${city.slug}`
+  const newGame = (
+    <Link className="c-row c-hero" to={user ? `${base}/challenge/new` : `${base}/signin?next=${encodeURIComponent(`${base}/challenge/new`)}`}>
+      <span className="c-menu-icon"><GamepadIcon /></span>
+      <span className="c-menu-text"><b>New game</b><span>Challenge a friend: rounds or timed</span></span>
+      <span className="c-menu-go" aria-hidden>›</span>
+    </Link>
+  )
   if (!user) {
     return (
-      <div className="screen">
+      <div className="screen console">
         <AccountBar />
-        <div className="logo" style={{ marginTop: 8 }}>Challenge<br /><span>a friend</span></div>
-        <p className="dim" style={{ textAlign: 'center' }}>Play head-to-head, a few rounds, whenever you each have a minute. Sign in so the game can find you again.</p>
+        <header className="c-head"><span className="c-eyebrow">Challenge · {city.name}</span><h1 className="c-title">Play a friend</h1></header>
+        <p className="dim" style={{ textAlign: 'center' }}>Head-to-head, a few rounds or against the clock, whenever you each have a minute. Sign in so the game can find you again.</p>
+        {newGame}
         <div className="grow" />
-        <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city.slug}/signin?next=${encodeURIComponent(`/${city.slug}/challenge`)}`}>Sign in with email</Link>
-        <Link className="dim" style={{ textAlign: 'center' }} to={`/${city.slug}`}>Back</Link>
+        <footer className="c-prompts"><Link className="c-prompt back" to={base}><span className="c-glyph" aria-hidden>B</span>Back</Link><span /></footer>
       </div>
     )
   }
+  const invites = games?.invites ?? []
   const mine = (games?.challenges ?? []).filter((c) => c.status === 'open' || c.status === 'active')
   const past = (games?.challenges ?? []).filter((c) => !(c.status === 'open' || c.status === 'active'))
-  const Row = ({ c }: { c: ChallengeSummary }) => (
-    <Link to={`/${city.slug}/c/${c.token}`} className={`row-link card${c.my_turn ? ' turn' : ''}`}>
-      <b>vs {c.you === 'creator' ? c.opponent?.name ?? 'a friend' : c.creator.name}</b>
-      <span className="dim">{line(c)}</span>
+  const Row = ({ c, invite }: { c: ChallengeSummary; invite?: boolean }) => (
+    <Link to={`${base}/c/${c.token}`} className={`c-row c-game${c.my_turn || invite ? ' turn' : ''}`}>
+      <span className="c-label">{invite ? `${c.creator.name} challenged you` : `vs ${c.you === 'creator' ? c.opponent?.name ?? c.invited_name ?? 'a friend' : c.creator.name}`}</span>
+      <span className="c-control dim">{invite ? 'Accept ›' : '›'}</span>
+      <span className="c-sub">{invite ? rules(c) : line(c)}{!invite && ` · ${rules(c)}`}</span>
     </Link>
   )
   return (
-    <div className="screen">
+    <div className="screen console">
       <AccountBar />
-      <div className="logo" style={{ marginTop: 8 }}>My<br /><span>games</span></div>
-      <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city.slug}/challenge/new`}>New challenge</Link>
+      <header className="c-head"><span className="c-eyebrow">Challenge · {city.name}</span><h1 className="c-title">My games</h1></header>
+      {newGame}
       <p className="err" role="alert">{error}</p>
-      {games && mine.length === 0 && past.length === 0 && <p className="dim" style={{ textAlign: 'center' }}>No matches yet. Start one and send the link to a friend.</p>}
-      {mine.length > 0 && <div className="stack"><div className="hud">In progress</div>{mine.map((c) => <Row key={c.token} c={c} />)}</div>}
-      {past.length > 0 && <div className="stack"><div className="hud">Finished</div>{past.map((c) => <Row key={c.token} c={c} />)}</div>}
+      {invites.length > 0 && <section className="c-section"><h2 className="c-section-title">Invites</h2><div className="c-list">{invites.map((c) => <Row key={c.token} c={c} invite />)}</div></section>}
+      {mine.length > 0 && <section className="c-section"><h2 className="c-section-title">In progress</h2><div className="c-list">{mine.map((c) => <Row key={c.token} c={c} />)}</div></section>}
+      {past.length > 0 && <section className="c-section"><h2 className="c-section-title">Finished</h2><div className="c-list">{past.map((c) => <Row key={c.token} c={c} />)}</div></section>}
+      {games && invites.length + mine.length + past.length === 0 && <p className="dim" style={{ textAlign: 'center' }}>No games yet. Start one and send it to a friend.</p>}
       <div className="grow" />
-      <Link className="dim" style={{ textAlign: 'center' }} to={`/${city.slug}`}>Back</Link>
+      <footer className="c-prompts"><Link className="c-prompt back" to={base}><span className="c-glyph" aria-hidden>B</span>Back</Link><span /></footer>
     </div>
   )
 }

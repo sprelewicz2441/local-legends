@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_100002) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_200000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -61,8 +61,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_100002) do
     t.bigint "game_session_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.integer "time_limit_seconds"
+    t.bigint "invited_user_id"
     t.index ["city_id"], name: "index_challenges_on_city_id"
     t.index ["creator_id"], name: "index_challenges_on_creator_id"
+    t.index ["invited_user_id"], name: "index_challenges_on_invited_user_id"
     t.index ["opponent_id"], name: "index_challenges_on_opponent_id"
     t.index ["status"], name: "index_challenges_on_status"
     t.index ["token"], name: "index_challenges_on_token", unique: true
@@ -77,6 +80,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_100002) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["slug"], name: "index_cities_on_slug", unique: true
+  end
+
+  create_table "friendships", force: :cascade do |t|
+    t.bigint "user_id", null: false
+    t.bigint "friend_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["friend_id"], name: "index_friendships_on_friend_id"
+    t.index ["user_id", "friend_id"], name: "index_friendships_on_user_id_and_friend_id", unique: true
+    t.index ["user_id"], name: "index_friendships_on_user_id"
   end
 
   create_table "game_players", force: :cascade do |t|
@@ -219,6 +232,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_100002) do
     t.bigint "game_session_id"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
+    t.datetime "ends_at"
     t.index ["challenge_round_id", "user_id"], name: "index_runs_on_challenge_round_id_and_user_id", unique: true, where: "(challenge_round_id IS NOT NULL)"
     t.index ["challenge_round_id"], name: "index_runs_on_challenge_round_id"
     t.index ["city_id"], name: "index_runs_on_city_id"
@@ -250,8 +264,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_100002) do
   add_foreign_key "challenge_rounds", "users", column: "winner_id"
   add_foreign_key "challenges", "cities"
   add_foreign_key "challenges", "users", column: "creator_id"
+  add_foreign_key "challenges", "users", column: "invited_user_id"
   add_foreign_key "challenges", "users", column: "opponent_id"
   add_foreign_key "challenges", "users", column: "winner_id"
+  add_foreign_key "friendships", "users"
+  add_foreign_key "friendships", "users", column: "friend_id"
   add_foreign_key "game_players", "game_sessions", on_delete: :cascade
   add_foreign_key "game_sessions", "cities"
   add_foreign_key "generation_batches", "cities"

@@ -42,9 +42,10 @@ class ChallengeRound < ApplicationRecord
 
   private
 
-  # Higher score wins; a tie goes to whoever answered faster overall; still level is a drawn round.
+  # Higher score wins. A tie goes to whoever answered faster overall (or, in a timed round, got more right); still level is a drawn round.
   def pick_winner(a, b)
-    order = [a.score, -a.total_ms] <=> [b.score, -b.total_ms]
+    key = ->(r) { challenge.timed? ? [ r.score, r.correct_count ] : [ r.score, -r.total_ms ] }
+    order = key.(a) <=> key.(b)
     return a.user if order == 1
     return b.user if order == -1
     nil

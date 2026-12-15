@@ -8,10 +8,15 @@ module Api
       # POST /cities/:city_slug/solo { settings: {topic_slugs, difficulty, count}, visitor }
       def create_solo
         city = city!
-        s = params.fetch(:settings, {}).permit(:difficulty, :count, topic_slugs: [])
+        s = params.fetch(:settings, {}).permit(:difficulty, :count, :format, :time_limit_s, topic_slugs: [])
         settings = { "topic_slugs" => Array(s[:topic_slugs]).map(&:to_s) & Topic.pluck(:slug),
                      "difficulty" => Game::Room::DIFFICULTY_LEVELS.key?(s[:difficulty].to_s) ? s[:difficulty].to_s : "mixed",
                      "count" => (s[:count].presence || 10).to_i.clamp(3, 30) }
+        if s[:format].to_s == "timed"
+          seconds = s[:time_limit_s].to_i
+          raise Game::Error.new(:invalid_settings, "Pick a time limit") unless Run::TIME_CHOICES.include?(seconds)
+          settings.merge!("format" => "timed", "time_limit_s" => seconds, "count" => Run::TIMED_POOL)
+        end
         run = Run.begin!(city: city, kind: "solo", settings: settings, user: current_user, visitor: visitor)
         render json: run.view, status: :created
       end

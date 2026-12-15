@@ -2,6 +2,9 @@ class User < ApplicationRecord
   has_many :runs, dependent: :nullify
   has_many :created_challenges, class_name: "Challenge", foreign_key: :creator_id, inverse_of: :creator, dependent: :restrict_with_error
 
+  has_many :friendships, dependent: :delete_all
+  has_many :friends, through: :friendships
+
   # Signed, expiring API token (sent as Authorization: Bearer ...).
   generates_token_for :session, expires_in: 90.days
 

@@ -51,6 +51,16 @@ The home screen offers three modes:
   3 to 15 questions per round, 24 hours per turn. Both players get the same questions each round and scores stay hidden until
   both have played. Level after the planned rounds means a tiebreak round (up to 2). Missing a deadline forfeits the round.
 
+**Timed format** (Solo and Challenge): pick a time (1:00–5:00). One server-held clock for the whole run; answering goes
+straight to the next question, wrong answers cost nothing, and each right answer scores 100 + a small difficulty bonus
+(easy 0 / medium +5 / hard +10), with no speed bonus. Most points wins (then most correct).
+
+**Friends**: accepting a challenge saves both players as friends (`friendships`, two rows). New Game lists friends first
+and challenges them directly (`friend_id`): the invite is emailed and shows under *Invites* in My games, and only they can
+accept it. Friend emails are never sent to clients, only names.
+
+Setup screens use the console-style kit in `web/src/ui/console.tsx` (↑↓ move, ←→ change, Enter = A, Esc = B).
+
 Accounts are passwordless: enter an email, get a 6-digit code (or tap the link in the email). Solo and Challenge turns run on
 `Run` (the server holds the clock); Challenge state is in Postgres (`challenges`, `challenge_rounds`, `runs`), never Redis.
 Every mode feeds the admin Metrics page.

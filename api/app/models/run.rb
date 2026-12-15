@@ -5,6 +5,13 @@ class Run < ApplicationRecord
   GRACE_MS = 2_000 # network allowance on top of the 10 seconds; scoring still caps elapsed time at the limit
   KINDS = %w[solo challenge].freeze
 
+  # Timed play: one clock for the whole run; answer as many as you can. A wrong answer costs nothing (you just move
+  # on), a right one scores 100, plus a small bonus for harder questions. No speed bonus: the clock is the pressure.
+  TIME_CHOICES = [ 60, 90, 120, 180, 300 ].freeze
+  TIMED_POOL = 120 # questions dealt up front, far more than anyone can answer
+  TIMED_BASE = 100
+  TIMED_BONUS = { 1 => 0, 2 => 5, 3 => 10 }.freeze
+
   belongs_to :user, optional: true
   belongs_to :city
   belongs_to :challenge_round, optional: true
@@ -19,9 +26,10 @@ class Run < ApplicationRecord
   def self.begin!(city:, kind:, settings:, user: nil, challenge_round: nil, question_ids: nil, visitor: {}, now: Time.current)
     ids = question_ids || Run.draw_questions(city, settings)
     raise Game::Error.new(:no_questions, "No approved questions match those settings") if ids.empty?
-    run = create!(city: city, kind: kind, user: user, challenge_round: challenge_round, question_ids: ids, settings: settings,
-                  visitor: visitor.to_h, question_started_at: now)
-    run
+    timed = settings.to_h.stringify_keys["format"] == "timed"
+    create!(city: city, kind: kind, user: user, challenge_round: challenge_round, question_ids: ids, settings: settings,
+            visitor: visitor.to_h, question_started_at: now,
+            ends_at: timed ? now + settings.to_h.stringify_keys["time_limit_s"].to_i.seconds : nil)
   end
 
   # Random approved questions for a city, optionally excluding ones already used.
@@ -31,10 +39,14 @@ class Run < ApplicationRecord
     levels = Game::Room::DIFFICULTY_LEVELS[s["difficulty"].to_s]
     scope = Question.approved.for_city(city).with_any_topic(topics.presence).with_difficulty(levels)
     scope = scope.where.not(id: exclude) if exclude.any?
-    scope.order(Arel.sql("RANDOM()")).limit(s["count"].to_i.clamp(1, 30)).pluck(:id)
+    limit = s["format"] == "timed" ? TIMED_POOL : s["count"].to_i.clamp(1, 30)
+    scope.order(Arel.sql("RANDOM()")).limit(limit).pluck(:id)
   end
 
   def finished? = phase == "finished"
+  def timed? = settings.to_h["format"] == "timed"
+  def ends_at_ms = ends_at && (ends_at.to_f * 1000).to_i
+  def time_limit_ms = settings.to_h["time_limit_s"].to_i * 1000
   def total = question_ids.size
   def current_question = questions_by_id[question_ids[position]]
   def questions_by_id = (@questions_by_id ||= Question.where(id: question_ids).includes(:topics).index_by(&:id))
@@ -43,6 +55,10 @@ class Run < ApplicationRecord
   # Applies a missed deadline: an unanswered question scores nothing and moves to its reveal.
   def sync!(now: Time.current)
     return self unless phase == "question"
+    if timed?
+      finish_timed!(ends_at) if now > ends_at + (GRACE_MS / 1000.0).seconds
+      return self
+    end
     return self if elapsed_ms(now) <= QUESTION_MS + GRACE_MS
     record_answer!(nil, now)
     self
@@ -53,7 +69,7 @@ class Run < ApplicationRecord
       sync!(now: now)
       raise Game::Error.new(:wrong_phase, "No question is open") unless phase == "question"
       raise Game::Error.new(:invalid_choice, "Not one of the options") unless current_question.options.include?(choice)
-      record_answer!(choice, now)
+      timed? ? record_timed_answer!(choice, now) : record_answer!(choice, now)
     end
     self
   end
@@ -77,7 +93,7 @@ class Run < ApplicationRecord
   def view(now: Time.current)
     with_lock { sync!(now: now) } if phase == "question" && persisted?
     base = { id: id, token: token, kind: kind, phase: phase, server_now: (now.to_f * 1000).to_i, index: position, total: total,
-             score: score, correct_count: correct_count, question_ms: QUESTION_MS }
+             score: score, correct_count: correct_count, question_ms: timed? ? time_limit_ms : QUESTION_MS, timed: timed? }
     case phase
     when "question" then base.merge(question_view)
     when "reveal" then base.merge(reveal_view)
@@ -86,7 +102,8 @@ class Run < ApplicationRecord
   end
 
   def summary
-    { score: score, correct_count: correct_count, total: total, total_ms: total_ms,
+    { score: score, correct_count: correct_count, total: timed? ? answers.size : total, total_ms: total_ms, timed: timed?,
+      time_limit_s: timed? ? settings["time_limit_s"].to_i : nil,
       answers: answers.map { |a| q = questions_by_id[a["qid"]]; a.merge("prompt" => q.prompt, "correct_answer" => q.correct_answer) } }
   end
 
@@ -107,7 +124,16 @@ class Run < ApplicationRecord
 
   def question_view
     q = current_question
-    { prompt: q.prompt, options: shuffled(q), topics: topics_of(q), difficulty: q.difficulty, deadline_at: deadline_ms }
+    view = { prompt: q.prompt, options: shuffled(q), topics: topics_of(q), difficulty: q.difficulty, deadline_at: timed? ? ends_at_ms : deadline_ms }
+    # Timed play has no reveal screen, so the previous answer comes back with the next question.
+    view[:previous] = previous_view if timed? && answers.any?
+    view
+  end
+
+  def previous_view
+    a = answers.last
+    q = questions_by_id[a["qid"]]
+    { correct: a["correct"], choice: a["choice"], correct_answer: q.correct_answer, points: a["points"] }
   end
 
   def reveal_view
@@ -119,6 +145,28 @@ class Run < ApplicationRecord
   end
 
   def summary_view = { summary: summary }
+
+  def record_timed_answer!(choice, now)
+    q = current_question
+    ms = [ elapsed_ms(now), time_limit_ms ].min
+    correct = choice == q.correct_answer
+    bonus = correct ? TIMED_BONUS.fetch(q.difficulty, 0) : 0
+    points = correct ? TIMED_BASE + bonus : 0
+    answer = { "qid" => q.id, "choice" => choice, "correct" => correct, "ms" => ms, "points" => points, "base" => correct ? TIMED_BASE : 0, "bonus" => bonus }
+    attrs = { answers: answers + [ answer ], score: score + points, correct_count: correct_count + (correct ? 1 : 0), total_ms: total_ms + ms }
+    q.record_result!(correct: correct, answer_ms: ms)
+    if now >= ends_at || position + 1 >= total
+      update!(attrs)
+      finish_timed!([ now, ends_at ].min)
+    else
+      update!(attrs.merge(position: position + 1, question_started_at: now))
+    end
+  end
+
+  def finish_timed!(at)
+    update!(phase: "finished", finished_at: at)
+    after_finish!
+  end
 
   def shuffled(q) = Game::Shuffler.for_player({ "options" => q.options, "id" => q.id }, token, position)
   def topics_of(q) = q.topics.map { { slug: _1.slug, name: _1.name, icon: _1.icon, group: _1.category_group } }

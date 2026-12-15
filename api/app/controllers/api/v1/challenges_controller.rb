@@ -7,7 +7,7 @@ module Api
       # POST /cities/:city_slug/challenges
       def create
         city = city!
-        p = params.permit(:rounds_total, :questions_per_round, :difficulty, :invite_email, topic_slugs: [])
+        p = params.permit(:rounds_total, :questions_per_round, :difficulty, :invite_email, :friend_id, :format, :time_limit_seconds, topic_slugs: [])
         challenge = Challenge.build_for(creator: current_user, city: city, params: p, visitor: visitor)
         raise Game::Error.new(:invalid_settings, challenge.errors.full_messages.to_sentence) unless challenge.valid?
         challenge.open!

@@ -6,7 +6,7 @@ const SECTION_TITLES: Record<string, (city: string) => string> = {
   party: (c) => `${c} Trivia Party Game for Groups | Local Legends`,
   solo: (c) => `Solo ${c} Trivia: Beat Your Best Score | Local Legends`,
   challenge: (c) => `Challenge a Friend to ${c} Trivia | Local Legends`,
-  'challenge/new': (c) => `New Challenge | ${c} | Local Legends`,
+  'challenge/new': (c) => `New Game | ${c} | Local Legends`,
   signin: () => 'Sign in | Local Legends',
 }
 

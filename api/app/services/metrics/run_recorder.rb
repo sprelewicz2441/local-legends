@@ -10,8 +10,8 @@ module Metrics
       return unless run.kind == "solo"
       session = GameSession.create!(
         { city: run.city, code: "SOLO", mode: "solo", status: "finished", settings: run.settings, started_at: run.created_at,
-          finished_at: run.finished_at, question_count: run.total, human_count: 1, top_score: run.score, avg_score: run.score,
-          accuracy: run.total.positive? ? (run.correct_count.to_f / run.total).round(3) : nil }.merge(visitor_attrs(run.visitor))
+          finished_at: run.finished_at, question_count: run.timed? ? run.answers.size : run.total, human_count: 1, top_score: run.score, avg_score: run.score,
+          accuracy: run.answers.any? ? (run.correct_count.to_f / (run.timed? ? run.answers.size : run.total)).round(3) : nil }.merge(visitor_attrs(run.visitor))
       )
       GamePlayer.create!({ game_session: session, player_id: "run#{run.id}", name: run.user&.display_name || "Guest", host: true, score: run.score, rank: 1,
                            correct_count: run.correct_count, answered_count: run.answers.size, total_ms: run.total_ms }.merge(visitor_attrs(run.visitor)))
@@ -24,7 +24,7 @@ module Metrics
       session = GameSession.create!(
         { city: challenge.city, code: challenge.token.first(8), mode: "challenge", status: "lobby",
           settings: challenge.settings.merge("rounds_total" => challenge.rounds_total), human_count: 1,
-          question_count: challenge.rounds_total * challenge.questions_per_round }.merge(visitor_attrs(challenge.creator_visitor))
+          question_count: challenge.timed? ? 0 : challenge.rounds_total * challenge.questions_per_round }.merge(visitor_attrs(challenge.creator_visitor))
       )
       add_player(session, challenge.creator, challenge.creator_visitor, host: true)
       challenge.update_columns(game_session_id: session.id)

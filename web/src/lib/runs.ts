@@ -9,19 +9,22 @@ export function loadRun(id: number | string): SavedRun | null {
   try { return JSON.parse(localStorage.getItem(key(id)) ?? 'null') } catch { return null }
 }
 
-// Personal best for Solo games, kept on the device (and shown for signed-in people from the server too).
+// Personal best for Solo games, kept on the device (and shown for signed-in people from the server too). Classic and
+// timed runs are scored on different scales, so each has its own best (timed: one per time limit).
 export interface Best { score: number; correct: number; total: number }
-const bestKey = (city: string) => `ll:solo-best:${city}`
-export function loadBest(city: string): Best | null {
-  try { return JSON.parse(localStorage.getItem(bestKey(city)) ?? 'null') } catch { return null }
+/** `limit` is the time limit in seconds for timed runs, or null/undefined for a classic run. */
+const bestKey = (city: string, limit?: number | null) => `ll:solo-best:${city}${limit ? `:timed:${limit}` : ''}`
+export function loadBest(city: string, limit?: number | null): Best | null {
+  try { return JSON.parse(localStorage.getItem(bestKey(city, limit)) ?? 'null') } catch { return null }
 }
 /** Saves the result if it beats the stored best. Returns whether it did. */
 export function recordBest(city: string, run: RunView): boolean {
   const s = run.summary
   if (!s) return false
-  const best = loadBest(city)
+  const limit = s.timed ? s.time_limit_s : null
+  const best = loadBest(city, limit)
   if (best && best.score >= s.score) return false
-  try { localStorage.setItem(bestKey(city), JSON.stringify({ score: s.score, correct: s.correct_count, total: s.total } satisfies Best)) } catch { /* ignore */ }
+  try { localStorage.setItem(bestKey(city, limit), JSON.stringify({ score: s.score, correct: s.correct_count, total: s.total } satisfies Best)) } catch { /* ignore */ }
   return true
 }
 

@@ -2,6 +2,7 @@
 # time, round by round. Best-of-N rounds (first to a majority wins), with a tiebreak round if it ends level.
 class Challenge < ApplicationRecord
   STATUSES = %w[open active finished cancelled expired].freeze
+  FORMATS = %w[rounds timed].freeze
   ROUND_CHOICES = [1, 3, 5].freeze
   QUESTION_CHOICES = (3..15)
   OPEN_EXPIRY = 7.days
@@ -12,21 +13,32 @@ class Challenge < ApplicationRecord
   belongs_to :creator, class_name: "User"
   belongs_to :opponent, class_name: "User", optional: true
   belongs_to :winner, class_name: "User", optional: true
+  belongs_to :invited_user, class_name: "User", optional: true
   has_many :rounds, -> { order(:number) }, class_name: "ChallengeRound", dependent: :destroy
 
   has_secure_token :token
   validates :status, inclusion: { in: STATUSES }
   validates :rounds_total, inclusion: { in: ROUND_CHOICES }
-  validates :questions_per_round, inclusion: { in: QUESTION_CHOICES }
+  validates :format, inclusion: { in: FORMATS }
+  validates :questions_per_round, inclusion: { in: QUESTION_CHOICES }, unless: :timed?
+  validates :time_limit_seconds, inclusion: { in: Run::TIME_CHOICES }, if: :timed?
 
   scope :open_or_active, -> { where(status: %w[open active]) }
 
+  # `params`: rounds_total, questions_per_round, difficulty, topic_slugs, format ("rounds"|"timed"), time_limit_seconds,
+  # and either friend_id (someone in the creator's friends) or invite_email.
   def self.build_for(creator:, city:, params:, visitor: {})
     topics = Array(params[:topic_slugs]).map(&:to_s) & Topic.pluck(:slug)
     difficulty = Game::Room::DIFFICULTY_LEVELS.key?(params[:difficulty].to_s) ? params[:difficulty].to_s : "mixed"
+    friend = nil
+    if params[:friend_id].present?
+      friend = creator.friends.find_by(id: params[:friend_id]) or raise Game::Error.new(:not_friend, "That person isn't in your friends list")
+    end
+    timed = params[:format].to_s == "timed"
     new(creator: creator, city: city, topic_slugs: topics, difficulty: difficulty, creator_visitor: visitor.to_h,
+        format: timed ? "timed" : "rounds", time_limit_seconds: timed ? params[:time_limit_seconds].to_i : nil,
         rounds_total: params[:rounds_total].to_i.nonzero? || 3, questions_per_round: params[:questions_per_round].to_i.nonzero? || 5,
-        invited_email: params[:invite_email].to_s.strip.downcase.presence)
+        invited_user: friend, invited_email: friend ? friend.email : params[:invite_email].to_s.strip.downcase.presence)
   end
 
   # Saves the match and deals round 1 (the creator can start playing immediately).
@@ -43,7 +55,12 @@ class Challenge < ApplicationRecord
   def participant?(user) = user && (creator_id == user.id || opponent_id == user.id)
   def other_player(user) = user.id == creator_id ? opponent : creator
   def wins_needed = rounds_total / 2 + 1
-  def settings = { "topic_slugs" => topic_slugs, "difficulty" => difficulty, "count" => questions_per_round }
+  def timed? = format == "timed"
+  def pool_size = timed? ? Run::TIMED_POOL : questions_per_round
+  def settings
+    base = { "topic_slugs" => topic_slugs, "difficulty" => difficulty, "count" => pool_size }
+    timed? ? base.merge("format" => "timed", "time_limit_s" => time_limit_seconds) : base
+  end
   def wins_for(user) = user.id == creator_id ? creator_wins : opponent_wins
   def current_round = rounds.where(status: "open").order(:number).first || rounds.last
 
@@ -51,12 +68,14 @@ class Challenge < ApplicationRecord
     with_lock do
       sync!(now: now)
       raise Game::Error.new(:own_challenge, "You can't accept your own challenge") if user.id == creator_id
+      raise Game::Error.new(:not_invited, "This challenge was sent to someone else") if invited_user_id && invited_user_id != user.id
       raise Game::Error.new(:already_taken, "Someone already accepted this challenge") if opponent_id && opponent_id != user.id
       raise Game::Error.new(:not_open, "This challenge is no longer open") unless status == "open" || opponent_id == user.id
       return self if opponent_id == user.id
       update!(opponent: user, status: "active", accepted_at: now, opponent_visitor: visitor.to_h)
       rounds.each { _1.update!(deadline_at: now + turn_hours.hours) }
     end
+    Friendship.link!(creator, opponent) # playing together makes you friends
     Metrics::RunRecorder.challenge_accepted(self)
     ChallengeMailer.accepted(self).deliver_later
     self
@@ -125,7 +144,7 @@ class Challenge < ApplicationRecord
   def deal_round!(number, now: nil)
     used = rounds.flat_map(&:question_ids)
     ids = Run.draw_questions(city, settings, exclude: used)
-    ids = Run.draw_questions(city, settings) if ids.size < questions_per_round # ran out of fresh ones: allow repeats
+    ids = Run.draw_questions(city, settings) if ids.size < [ pool_size, 20 ].min # ran out of fresh ones: allow repeats
     raise Game::Error.new(:no_questions, "No approved questions match those settings") if ids.empty?
     deadline = opponent_id ? (now || Time.current) + turn_hours.hours : nil
     rounds.create!(number: number, question_ids: ids, deadline_at: deadline)

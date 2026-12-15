@@ -39,6 +39,7 @@ export function RunPlayer({ runId, token, initial, onFinished }: { runId: number
 
   if (!run) return <div className="screen center">{error ? <p className="err" role="alert">{error}</p> : <p className="dim">Loading…</p>}</div>
   if (run.phase === 'finished') return <>{onFinished(run)}</>
+  if (run.timed) return <TimedView key={run.index} run={run} offset={offset} busy={busy} error={error} onAnswer={answer} onResync={resync} />
   return run.phase === 'question'
     ? <QuestionView key={run.index} run={run} offset={offset} busy={busy} error={error} onAnswer={answer} onResync={resync} />
     : <RevealView run={run} busy={busy} error={error} onNext={next} />
@@ -77,6 +78,52 @@ function QuestionView({ run, offset, busy, error, onAnswer, onResync }: { run: R
   )
 }
 
+const clock = (ms: number) => { const s = Math.ceil(ms / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` }
+
+/** Timed play: one clock for the whole run, straight on to the next question after each answer, no penalty for a miss. */
+function TimedView({ run, offset, busy, error, onAnswer, onResync }: { run: RunView; offset: number; busy: boolean; error: string; onAnswer: (c: string) => void; onResync: () => void }) {
+  const [picked, setPicked] = useState<string | null>(null)
+  const remaining = useRemaining(run.deadline_at, offset)
+  const asked = useRef(false)
+  const over = remaining <= 0
+  const open = !picked && !over && !busy
+
+  // The clock ran out: after the server's grace period (for an answer still in flight), ask it to finish the run.
+  useEffect(() => {
+    if (!over || asked.current) return
+    asked.current = true
+    const t = setTimeout(onResync, GRACE_MS)
+    return () => clearTimeout(t)
+  }, [over, onResync])
+
+  const prev = run.previous
+  const low = remaining > 0 && remaining <= 10_000
+  return (
+    <div className="screen">
+      <div className={`t-clock${low ? ' low' : ''}`} role="timer" aria-label={`${clock(remaining)} left`}>
+        <b>{clock(remaining)}</b>
+        <span className="t-bar"><i style={{ width: `${Math.min(100, (remaining / run.question_ms) * 100)}%` }} /></span>
+      </div>
+      <div className="hud"><span>{run.correct_count} right</span><span>{run.score} pts</span></div>
+      <div className="t-toast" aria-live="polite" key={run.index}>
+        {prev && (prev.correct
+          ? <span className="ok">✓ +{prev.points}</span>
+          : <span className="miss">✗ It was {prev.correct_answer}</span>)}
+      </div>
+      <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{run.prompt}</h1>
+      <div className="answers">
+        {run.options?.map((o, i) => (
+          <button key={o} className={`ans${picked === o ? ' lock' : ''}`} disabled={!open} onClick={() => { setPicked(o); onAnswer(o) }}>
+            <i>{LETTERS[i]}</i>{o}
+          </button>
+        ))}
+      </div>
+      <p className="err" role="alert">{error}</p>
+      <p className="dim" style={{ textAlign: 'center' }} aria-live="polite">{over ? 'Time’s up!' : ' '}</p>
+    </div>
+  )
+}
+
 function RevealView({ run, busy, error, onNext }: { run: RunView; busy: boolean; error: string; onNext: () => void }) {
   const r = run.result
   return (
@@ -109,7 +156,7 @@ export function RunRecap({ run }: { run: RunView }) {
   if (!s) return null
   return (
     <div className="card stack">
-      <div className="hud"><span>Your answers</span><span>{s.correct_count}/{s.total} right</span></div>
+      <div className="hud"><span>Your answers</span><span>{s.timed ? `${s.correct_count} right of ${s.total} answered` : `${s.correct_count}/${s.total} right`}</span></div>
       <ol className="recap">
         {s.answers.map((a, i) => (
           <li key={i} className={a.correct ? 'ok' : 'miss'}>

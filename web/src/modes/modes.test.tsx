@@ -45,7 +45,7 @@ describe('ModeHome', () => {
     renderAt('/buffalo', <Route path="/:citySlug" element={<ModeHome />} />)
     expect(screen.getByRole('link', { name: /Party/ })).toHaveAttribute('href', '/buffalo/party')
     expect(screen.getByRole('link', { name: /Solo/ })).toHaveAttribute('href', '/buffalo/solo')
-    expect(screen.getByRole('link', { name: /Challenge a friend/ })).toHaveAttribute('href', '/buffalo/challenge')
+    expect(screen.getByRole('link', { name: /Challenge/ })).toHaveAttribute('href', '/buffalo/challenge')
   })
 })
 
@@ -133,7 +133,7 @@ describe('RunPage (solo)', () => {
 describe('ChallengePage', () => {
   const routes = <><Route path="/:citySlug/c/:token" element={<ChallengePage />} /><Route path="/:citySlug/run/:id" element={<p>playing</p>} /></>
   const base: Challenge = {
-    token: 'tok', status: 'open', city_slug: 'buffalo', format: 'rounds', rounds_total: 3, questions_per_round: 5, difficulty: 'mixed', topic_slugs: [],
+    token: 'tok', status: 'open', city_slug: 'buffalo', format: 'rounds', time_limit_seconds: null, rounds_total: 3, questions_per_round: 5, difficulty: 'mixed', topic_slugs: [],
     turn_hours: 24, wins_needed: 2, creator: { id: 1, name: 'Ann' }, opponent: null, winner: null, created_at: '2026-12-14T00:00:00Z', finished_at: null,
     you: null, can_accept: false,
   }

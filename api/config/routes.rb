@@ -19,6 +19,8 @@ Rails.application.routes.draw do
       post "auth/verify", to: "auth#verify"
       resource :me, only: %i[show update], controller: "me" do
         get :games
+        get :friends
+        delete "friends/:id", action: :unfriend
       end
       get "challenges/:token", to: "challenges#show"
       post "challenges/:token/accept", to: "challenges#accept"

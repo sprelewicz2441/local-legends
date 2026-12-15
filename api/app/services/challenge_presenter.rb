@@ -8,29 +8,33 @@ module ChallengePresenter
     base = {
       token: c.token, status: c.status, city_slug: c.city.slug, format: c.format, rounds_total: c.rounds_total,
       questions_per_round: c.questions_per_round, difficulty: c.difficulty, topic_slugs: c.topic_slugs, turn_hours: c.turn_hours,
-      wins_needed: c.wins_needed, creator: person(c.creator), opponent: c.opponent && person(c.opponent),
+      time_limit_seconds: c.time_limit_seconds, wins_needed: c.wins_needed, creator: person(c.creator), opponent: c.opponent && person(c.opponent),
       winner: c.winner && person(c.winner), created_at: c.created_at, finished_at: c.finished_at,
-      you: role(c, viewer), can_accept: can_accept?(c, viewer)
+      you: role(c, viewer), can_accept: can_accept?(c, viewer), invited_you: !!(viewer && c.invited_user_id == viewer.id)
     }
     return base unless participant
     me = viewer
     them = c.other_player(me)
     base.merge(
       your_wins: c.wins_for(me), their_wins: them ? c.wins_for(them) : 0,
-      invited_email: c.creator_id == me.id ? c.invited_email : nil,
+      invited_email: c.creator_id == me.id && c.invited_user_id.nil? ? c.invited_email : nil,
+      invited_name: c.creator_id == me.id ? c.invited_user&.display_name : nil,
       can_nudge: c.status == "active" && (c.last_nudged_at.nil? || c.last_nudged_at < Challenge::NUDGE_EVERY.ago),
       my_turn: my_turn?(c, me), rounds: rounds(c, me, them)
     )
   end
 
   def summary(challenge, viewer)
-    full(challenge, viewer).slice(:token, :status, :city_slug, :rounds_total, :questions_per_round, :creator, :opponent, :winner,
-                                  :you, :your_wins, :their_wins, :my_turn, :created_at, :finished_at)
+    full(challenge, viewer).slice(:token, :status, :city_slug, :format, :time_limit_seconds, :rounds_total, :questions_per_round,
+                                  :creator, :opponent, :winner, :you, :your_wins, :their_wins, :my_turn, :invited_you, :invited_name,
+                                  :created_at, :finished_at)
   end
 
   def person(u) = { id: u.id, name: u.display_name }
   def role(c, viewer) = viewer.nil? ? nil : (c.creator_id == viewer.id ? "creator" : (c.opponent_id == viewer.id ? "opponent" : nil))
-  def can_accept?(c, viewer) = c.status == "open" && viewer.present? && viewer.id != c.creator_id
+  def can_accept?(c, viewer)
+    c.status == "open" && viewer.present? && viewer.id != c.creator_id && (c.invited_user_id.nil? || c.invited_user_id == viewer.id)
+  end
 
   def my_turn?(c, me)
     return false unless %w[open active].include?(c.status)

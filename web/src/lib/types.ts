@@ -44,7 +44,7 @@ export interface RoomSession { code: string; player_id: string; token: string; n
 // ---- Solo and Challenge runs ----
 export interface RunResult { choice: string | null; correct: boolean; ms: number; points: number; base: number; bonus: number }
 export interface RunSummary {
-  score: number; correct_count: number; total: number; total_ms: number
+  score: number; correct_count: number; total: number; total_ms: number; timed?: boolean; time_limit_s?: number | null
   answers: { prompt: string; correct_answer: string; choice: string | null; correct: boolean; points: number }[]
 }
 /** One person's progress through a fixed list of questions. Question-phase views never carry the answer. */
@@ -54,6 +54,9 @@ export interface RunView {
   prompt?: string; options?: string[]; topics?: QuestionTopic[]; difficulty?: number; deadline_at?: number
   correct?: string; explanation?: string | null; source_url?: string | null; last?: boolean; result?: RunResult
   summary?: RunSummary
+  // Timed runs: one clock for the whole run, no reveal screen; how the previous answer went comes with the next question.
+  timed?: boolean
+  previous?: { correct: boolean; choice: string | null; correct_answer: string; points: number }
 }
 
 export interface Person { id: number; name: string }
@@ -63,15 +66,18 @@ export interface ChallengeRound {
   your_score: number | null; their_score: number | null; your_correct: number | null; their_correct: number | null; total: number
 }
 export interface Challenge {
-  token: string; status: 'open' | 'active' | 'finished' | 'cancelled' | 'expired'; city_slug: string; format: string
+  token: string; status: 'open' | 'active' | 'finished' | 'cancelled' | 'expired'; city_slug: string; format: 'rounds' | 'timed'; time_limit_seconds: number | null
   rounds_total: number; questions_per_round: number; difficulty: string; topic_slugs: string[]; turn_hours: number; wins_needed: number
   creator: Person; opponent: Person | null; winner: Person | null; created_at: string; finished_at: string | null
-  you: 'creator' | 'opponent' | null; can_accept: boolean
+  you: 'creator' | 'opponent' | null; can_accept: boolean; invited_you?: boolean
   // Players only:
-  your_wins?: number; their_wins?: number; invited_email?: string | null; can_nudge?: boolean; my_turn?: boolean; rounds?: ChallengeRound[]
+  your_wins?: number; their_wins?: number; invited_email?: string | null; invited_name?: string | null; can_nudge?: boolean; my_turn?: boolean; rounds?: ChallengeRound[]
 }
-export type ChallengeSummary = Pick<Challenge, 'token' | 'status' | 'city_slug' | 'rounds_total' | 'questions_per_round' | 'creator' | 'opponent' | 'winner' | 'you' | 'your_wins' | 'their_wins' | 'my_turn' | 'created_at' | 'finished_at'>
+export type ChallengeSummary = Pick<Challenge, 'token' | 'status' | 'city_slug' | 'format' | 'time_limit_seconds' | 'invited_you' | 'invited_name' | 'rounds_total' | 'questions_per_round' | 'creator' | 'opponent' | 'winner' | 'you' | 'your_wins' | 'their_wins' | 'my_turn' | 'created_at' | 'finished_at'>
+export interface SoloBest { score: number; correct: number; total: number }
+export interface Friend { id: number; name: string }
 export interface MyGames {
+  invites: ChallengeSummary[]
   challenges: ChallengeSummary[]
-  solo: { recent: { id: number; score: number; correct: number; total: number; finished_at: string }[]; best: { score: number; correct: number; total: number } | null; played: number }
+  solo: { recent: (SoloBest & { id: number; finished_at: string; timed: boolean; time_limit_s: number | null })[]; best: SoloBest | null; timed_best: Record<string, SoloBest>; played: number }
 }
