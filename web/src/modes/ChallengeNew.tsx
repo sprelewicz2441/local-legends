@@ -4,23 +4,15 @@ import { api, ApiError } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useCity } from '../lib/city'
 import type { Challenge, Friend } from '../lib/types'
+import { copyLink, mailLink, shareLink, smsLink } from '../lib/runs'
 import { visitorInfo } from '../lib/visitor'
-import { ConsoleChoice, ConsoleLink, ConsoleList, ConsoleScreen, ConsoleSection, ConsoleStepper, ConsoleText, type Option } from '../ui/console'
+import { Button } from '../ui/Button'
+import { ConsoleChoice, ConsoleLink, ConsoleList, ConsoleScreen, ConsoleSection, ConsoleStepper, type Option } from '../ui/console'
 import { CategoryScreen } from './CategoryScreen'
 import { categorySummary, DIFFICULTY_OPTIONS, FORMAT_HINT, FORMAT_OPTIONS, fmtTime, TIME_OPTIONS, type Format, type InviteMethod } from './options'
 
 const MATCH_OPTIONS: Option<number>[] = [{ value: 1, label: 'Single round' }, { value: 3, label: 'Best of 3' }, { value: 5, label: 'Best of 5' }]
 const QUESTION_OPTIONS: Option<number>[] = [3, 5, 7, 10, 15].map((n) => ({ value: n, label: `${n} questions` }))
-
-const INVITE_OPTIONS: Option<InviteMethod>[] = [
-  { value: 'text', label: 'Text message' }, { value: 'share', label: 'Share…' }, { value: 'copy', label: 'Copy link' }, { value: 'email', label: 'Email' },
-]
-const INVITE_HINT: Record<InviteMethod, string> = {
-  text: 'Opens your Messages app with the invite already written.',
-  share: 'Opens your phone’s share sheet: WhatsApp, Messenger, anything.',
-  copy: 'Copies a link you can paste anywhere.',
-  email: 'We email them the invite.',
-}
 
 type Opponent = { kind: 'friend'; id: number } | { kind: 'new' }
 
@@ -32,8 +24,6 @@ export function ChallengeNew() {
   const [view, setView] = useState<'setup' | 'categories'>('setup')
   const [friends, setFriends] = useState<Friend[] | null>(null)
   const [opponent, setOpponent] = useState<Opponent | null>(null)
-  const [email, setEmail] = useState('')
-  const [method, setMethod] = useState<InviteMethod>('text')
   const [format, setFormat] = useState<Format>('rounds')
   const [rounds, setRounds] = useState(3)
   const [perRound, setPerRound] = useState(5)
@@ -57,22 +47,31 @@ export function ChallengeNew() {
 
   const timed = format === 'timed'
   const picked = opponent?.kind === 'friend' ? friends?.find((f) => f.id === opponent.id) : undefined
-  const create = async () => {
+  /** Creates the game, then (for someone new) sends the invite the way the player tapped. */
+  const create = async (method?: InviteMethod) => {
     setBusy(true); setError('')
     try {
       const body = {
         format, rounds_total: rounds, topic_slugs: topics, difficulty, visitor: visitorInfo(),
         ...(timed ? { time_limit_seconds: seconds } : { questions_per_round: perRound }),
-        ...(picked ? { friend_id: picked.id } : { invite_email: method === 'email' ? email.trim() || undefined : undefined }),
+        ...(picked ? { friend_id: picked.id } : {}),
       }
       const c = await api<Challenge>(`/cities/${city.slug}/challenges`, body)
-      nav(`/${city.slug}/c/${c.token}`, { state: picked ? undefined : { invite: method } })
+      const here = `/${city.slug}/c/${c.token}`
+      if (method) {
+        const link = `${window.location.origin}${here}`
+        const text = `${user?.name ?? 'A friend'} challenged you to a trivia match on Local Legends`
+        if (method === 'copy') await copyLink(link)
+        else if (method === 'share') await shareLink(link, text)
+        else window.location.href = method === 'text' ? smsLink(text, link) : mailLink(text, link)
+      }
+      nav(here, { state: method ? { invite: method } : undefined })
     } catch (e) { setError(e instanceof ApiError ? e.message : 'Could not create the game.'); setBusy(false) }
   }
 
   return (
     <ConsoleScreen eyebrow={`Challenge · ${city.name}`} title="New game" onBack={() => nav(`/${city.slug}/challenge`)} error={error}
-      primary={{ label: busy ? 'Creating…' : picked ? `Challenge ${picked.name}` : 'Create game', onClick: create, disabled: busy || !opponent || (!picked && method === 'email' && !email.includes('@')) }}>
+      primary={picked ? { label: busy ? 'Creating…' : `Challenge ${picked.name}`, onClick: () => create(), disabled: busy } : undefined}>
       <ConsoleSection title="Who are you playing?">
         <ConsoleList label="Opponent" autoFocus={false}>
           {(friends ?? []).map((f) => (
@@ -83,16 +82,10 @@ export function ChallengeNew() {
             </ConsoleChoice>
           ))}
           <ConsoleChoice selected={opponent?.kind === 'new'} onSelect={() => setOpponent({ kind: 'new' })}
-            hint="Invite someone new by text, share sheet, link or email. They become a friend when they accept.">
+            hint="Invite someone new by text, share sheet, link or email (buttons at the bottom). They become a friend when they accept.">
             <span className="c-avatar plain" aria-hidden>+</span>
             <span>{friends && friends.length ? 'Someone new' : 'Invite a friend'}<small>Text, link or email</small></span>
           </ConsoleChoice>
-          {opponent?.kind === 'new' && (
-            <>
-              <ConsoleStepper label="Send invite by" hint={INVITE_HINT[method]} options={INVITE_OPTIONS} value={method} onChange={setMethod} />
-              {method === 'email' && <ConsoleText label="Their email" type="email" value={email} onChange={setEmail} placeholder="friend@email.com" autoComplete="email" hint="We email them the invite." />}
-            </>
-          )}
         </ConsoleList>
       </ConsoleSection>
 
@@ -107,6 +100,17 @@ export function ChallengeNew() {
           <ConsoleStepper label="Difficulty" hint="Mixed uses every level." options={DIFFICULTY_OPTIONS} value={difficulty} onChange={setDifficulty} />
         </ConsoleList>
       </ConsoleSection>
+
+      {opponent?.kind === 'new' && (
+        <ConsoleSection title="Create the game and send the invite">
+          <div className="invite-actions">
+            <Button onClick={() => create('text')} disabled={busy}>Text</Button>
+            <Button variant="alt" onClick={() => create('share')} disabled={busy}>Share…</Button>
+            <Button variant="alt" onClick={() => create('copy')} disabled={busy}>Copy link</Button>
+            <Button variant="alt" onClick={() => create('email')} disabled={busy}>Email</Button>
+          </div>
+        </ConsoleSection>
+      )}
     </ConsoleScreen>
   )
 }

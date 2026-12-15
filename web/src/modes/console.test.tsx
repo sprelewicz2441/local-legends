@@ -115,28 +115,19 @@ describe('ChallengeNew', () => {
     expect(JSON.parse(calls.find((c) => c.url.endsWith('/challenges'))!.body!)).toMatchObject({ friend_id: 9, format: 'rounds' })
   })
 
-  it('defaults a new invite to a text message and carries that choice to the match page', async () => {
+  it('shows the invite buttons on the setup screen for someone new, and creates the game when one is tapped', async () => {
     mockApi(handler([]))
     renderAt('/buffalo/challenge/new', <><Route path="/:citySlug/challenge/new" element={<ChallengeNew />} /><Route path="/:citySlug/c/:token" element={<p>match</p>} /></>)
-    expect(await screen.findByRole('group', { name: /Send invite by: Text message/ })).toBeInTheDocument()
-    await userEvent.click(screen.getByRole('button', { name: /Create game/ }))
-    await waitFor(() => expect(screen.getByText('match')).toBeInTheDocument())
-    expect(JSON.parse(calls.find((c) => c.url.endsWith('/challenges'))!.body!).invite_email).toBeUndefined()
-  })
-
-  it('invites someone new by email, as a timed game', async () => {
-    mockApi(handler([]))
-    renderAt('/buffalo/challenge/new', <><Route path="/:citySlug/challenge/new" element={<ChallengeNew />} /><Route path="/:citySlug/c/:token" element={<p>match</p>} /></>)
-    await screen.findByRole('radio', { name: /Invite a friend/ })
-    await screen.findByRole('group', { name: /Send invite by/ })
-    expect(screen.queryByRole('textbox', { name: 'Their email' })).toBeNull() // only when inviting by email
-    for (let i = 0; i < 3; i++) await userEvent.click(screen.getByRole('button', { name: 'Next Send invite by' }))
-    await userEvent.type(await screen.findByRole('textbox', { name: 'Their email' }), 'x@y.co')
-    await userEvent.click(screen.getByRole('button', { name: 'Next Mode' }))
-    await userEvent.click(screen.getByRole('button', { name: /Create game/ }))
+    await screen.findByRole('button', { name: 'Text' })
+    for (const n of ['Share…', 'Copy link', 'Email']) expect(screen.getByRole('button', { name: n })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /^Create game/ })).toBeNull()
+    await userEvent.click(screen.getByRole('button', { name: 'Next Mode' })) // timed
+    Object.assign(navigator, { clipboard: { writeText: vi.fn(async () => undefined) } })
+    await userEvent.click(screen.getByRole('button', { name: 'Copy link' }))
     await waitFor(() => expect(screen.getByText('match')).toBeInTheDocument())
     const body = JSON.parse(calls.find((c) => c.url.endsWith('/challenges'))!.body!)
-    expect(body).toMatchObject({ format: 'timed', time_limit_seconds: 120, invite_email: 'x@y.co' })
+    expect(body).toMatchObject({ format: 'timed', time_limit_seconds: 120 })
     expect(body.friend_id).toBeUndefined()
+    expect(navigator.clipboard.writeText).toHaveBeenCalledWith(expect.stringContaining('/buffalo/c/ct'))
   })
 })
