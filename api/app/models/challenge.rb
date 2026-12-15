@@ -107,11 +107,20 @@ class Challenge < ApplicationRecord
     if status == "open" && created_at < now - OPEN_EXPIRY
       update!(status: "expired")
     elsif status == "active"
+      settle_timed_runs!(now)
       overdue = rounds.where(status: "open").where("deadline_at < ?", now).to_a
       overdue.each { |r| r.resolve!(now: now, forfeit: true) }
       reload if overdue.any? # rounds changed this record's win tally and status behind our back
     end
     self
+  end
+
+  # A timed run whose clock has run out is over even if its player never came back to the page, so finish it now
+  # (that settles the round) rather than leaving the other player waiting on someone who can't play any more.
+  def settle_timed_runs!(now)
+    stale = Run.where(challenge_round_id: rounds.select(:id), phase: "question").where("ends_at < ?", now - (Run::GRACE_MS / 1000.0).seconds).to_a
+    stale.each { |run| run.with_lock { run.sync!(now: now) } }
+    reload if stale.any?
   end
 
   def nudge!(user, now: Time.current)

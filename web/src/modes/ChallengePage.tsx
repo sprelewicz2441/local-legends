@@ -51,7 +51,8 @@ function RoundRow({ r, c }: { r: ChallengeRound; c: Challenge }) {
 export function ChallengePage() {
   const { token = '' } = useParams()
   const city = useCity()
-  const chosen: InviteMethod = (useLocation().state as { invite?: InviteMethod } | null)?.invite ?? 'share'
+  const navState = useLocation().state as { invite?: InviteMethod; copied?: boolean } | null
+  const chosen: InviteMethod = navState?.invite ?? 'share'
   const nav = useNavigate()
   const { user } = useAuth()
   const [c, setC] = useState<Challenge | null>(null)
@@ -80,7 +81,7 @@ export function ChallengePage() {
   if (!c || user === undefined) return <div className="screen center"><p className="dim">Loading…</p></div>
 
   const name = c.creator.name
-  const them = (c.you === 'creator' ? c.opponent?.name : c.creator.name) ?? 'your friend'
+  const them = (c.you === 'creator' ? c.opponent?.name ?? c.invited_name : c.creator.name) ?? 'your friend'
 
   const play = (n: number) => act(async () => {
     const run = await api<RunView>(`/challenges/${token}/rounds/${n}/start`, { visitor: visitorInfo() })
@@ -144,7 +145,7 @@ export function ChallengePage() {
       <ul className="rounds">{rounds.map((r) => <RoundRow key={r.number} r={r} c={c} />)}</ul>
       <div className="grow" />
       <p className="err" role="alert">{error}</p>
-      {note && <p className="dim" style={{ textAlign: 'center' }} role="status">{note}</p>}
+      {(note || (navState?.copied)) && <p className="dim" style={{ textAlign: 'center' }} role="status">{note || 'Link copied. Paste it in a text or message.'}</p>}
       {c.status === 'open' && c.you === 'creator' && c.invited_name && (
         <div className="card stack" style={{ textAlign: 'center' }}>
           <p>Waiting for <b>{c.invited_name}</b> to accept.</p>

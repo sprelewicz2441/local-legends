@@ -13,7 +13,7 @@ body { background: radial-gradient(120% 70% at 50% -10%, color-mix(in srgb, var(
 @keyframes screen-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* Buttons */
-.btn { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; border: 0; color: #fff; min-height: var(--tap); padding: 0 var(--s5); border-radius: var(--r-md); font-size: 16px; cursor: pointer; transition: transform .12s, filter .12s; }
+.btn { display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; font-family: var(--font-display); text-transform: uppercase; letter-spacing: .06em; font-weight: 700; border: 0; color: #fff; min-height: var(--tap); padding: 0 var(--s5); border-radius: var(--r-md); font-size: 16px; cursor: pointer; transition: transform .12s, filter .12s; }
 .btn.primary { background: linear-gradient(135deg, var(--c-primary), color-mix(in srgb, var(--c-primary) 65%, #fff)); box-shadow: 0 0 24px color-mix(in srgb, var(--c-primary) 55%, transparent); }
 .btn.hot { background: linear-gradient(135deg, var(--c-accent), color-mix(in srgb, var(--c-accent) 70%, #ffb36b)); box-shadow: 0 0 24px color-mix(in srgb, var(--c-accent) 55%, transparent); }
 .btn.alt { background: transparent; border: 2px solid var(--c-primary); }
@@ -195,3 +195,6 @@ select.input { appearance: auto; }
 /* Invite options */
 .invite-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
 .invite-actions .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }
+
+/* On a big screen, don't push content to opposite edges of a tall window. */
+@media (min-width: 700px) and (min-height: 800px) { .screen > .grow { max-height: 96px; } }

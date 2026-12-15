@@ -23,7 +23,7 @@ export function RunPage() {
           <div className="hud" style={{ justifyContent: 'center' }}>{run.summary?.timed ? 'Time’s up!' : 'Turn complete'}</div>
           <div className="intro-title">{run.summary?.score}</div>
           <Result run={run} />
-          <p className="dim" style={{ textAlign: 'center' }}>Your opponent's score appears once they've played this round too.</p>
+          <p className="dim" style={{ textAlign: 'center' }}>The match page shows how you did against your opponent once you've both played this round.</p>
           <RunRecap run={run} />
           <div className="grow" />
           <Button onClick={() => nav(saved.back)}>Back to the match</Button>

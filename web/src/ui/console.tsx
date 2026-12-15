@@ -13,7 +13,10 @@ export interface Prompt { label: string; onClick: () => void; disabled?: boolean
 export function ConsoleScreen({ eyebrow, title, onBack, backLabel = 'Back', primary, error, aside, children }: {
   eyebrow?: string; title: string; onBack?: () => void; backLabel?: string; primary?: Prompt; error?: string; aside?: ReactNode; children: ReactNode
 }) {
-  const [hint, setHint] = useState('')
+  // The help line belongs to the screen it was set on; a different screen starts blank.
+  const [hinted, setHinted] = useState({ title, text: '' })
+  const hint = hinted.title === title ? hinted.text : ''
+  const setHint = (text: string) => setHinted({ title, text })
   const goBack = onBack
   const press = primary && !primary.disabled ? primary.onClick : undefined
 
@@ -121,15 +124,15 @@ export function ConsoleLink({ label, value, hint, onClick }: { label: string; va
 }
 
 /** A text entry row. */
-export function ConsoleText({ label, hint, value, onChange, placeholder, maxLength, type = 'text', autoComplete, upper }: {
+export function ConsoleText({ label, hint, value, onChange, placeholder, maxLength, type = 'text', autoComplete, upper, autoFocus }: {
   label: string; hint?: string; value: string; onChange: (v: string) => void; placeholder?: string; maxLength?: number
-  type?: 'text' | 'email'; autoComplete?: string; upper?: boolean
+  type?: 'text' | 'email'; autoComplete?: string; upper?: boolean; autoFocus?: boolean
 }) {
   const onFocus = useFocusHint(hint)
   return (
     <label className="c-row c-text">
       <span className="c-label">{label}</span>
-      <input data-console-row aria-label={label} className={upper ? 'c-input upper' : 'c-input'} type={type} value={value} placeholder={placeholder}
+      <input data-console-row autoFocus={autoFocus} aria-label={label} className={upper ? 'c-input upper' : 'c-input'} type={type} value={value} placeholder={placeholder}
         maxLength={maxLength} autoComplete={autoComplete ?? 'off'} autoCapitalize={upper ? 'characters' : undefined}
         onFocus={onFocus} onChange={(e) => onChange(upper ? e.target.value.toUpperCase() : e.target.value)} />
     </label>

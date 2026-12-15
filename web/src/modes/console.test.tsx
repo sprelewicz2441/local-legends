@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { AuthProvider } from '../lib/auth'
 import { CityProvider, type City } from '../lib/city'
+import { ConsoleList, ConsoleScreen, ConsoleStepper } from '../ui/console'
 import { CategoryScreen } from './CategoryScreen'
 import { ChallengeNew } from './ChallengeNew'
 import { SoloPage } from './SoloPage'
@@ -36,6 +37,18 @@ describe('helpers', () => {
     expect(categorySummary(topics, ['food'])).toBe('Food')
     expect(categorySummary(topics, ['food', 'arts'])).toBe('Food, Arts')
     expect(categorySummary(topics, ['food', 'sports', 'arts'])).toBe('All')
+  })
+})
+
+describe('ConsoleScreen', () => {
+  it('does not carry one screen\'s help line onto the next', async () => {
+    const Row = ({ title, hint }: { title: string; hint: string }) => (
+      <ConsoleScreen title={title}><ConsoleList><ConsoleStepper label="X" hint={hint} options={[{ value: 1, label: 'one' }]} value={1} onChange={() => undefined} /></ConsoleList></ConsoleScreen>
+    )
+    const { rerender } = render(<Row title="First" hint="first help" />)
+    expect(await screen.findByText('first help')).toBeInTheDocument()
+    rerender(<Row title="Second" hint="second help" />)
+    expect(screen.queryByText('first help')).toBeNull()
   })
 })
 

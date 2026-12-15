@@ -65,7 +65,7 @@ export function ChallengeNew() {
         else if (method === 'share') await shareLink(link, text)
         else window.location.href = method === 'text' ? smsLink(text, link) : mailLink(text, link)
       }
-      nav(here, { state: method ? { invite: method } : undefined })
+      nav(here, { state: method ? { invite: method, copied: method === 'copy' } : undefined })
     } catch (e) { setError(e instanceof ApiError ? e.message : 'Could not create the game.'); setBusy(false) }
   }
 

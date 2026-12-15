@@ -158,5 +158,21 @@ RSpec.describe "Timed mode" do
       expect(ch.status).to eq "active"
       expect(ch.rounds.count).to eq 2
     end
+
+    it "settles the round when a player walks away and their clock runs out, so the other player isn't left waiting" do
+      c = create_timed(ann)
+      post "/api/v1/challenges/#{c['token']}/accept", headers: auth(ben), as: :json
+      play_timed(ann, c["token"], right: 1)
+
+      post "/api/v1/challenges/#{c['token']}/rounds/1/start", headers: auth(ben), as: :json
+      run = response.parsed_body
+      2.times { run = answer(run, correct: true) }
+      expect(Challenge.find_by!(token: c["token"]).status).to eq "active" # Ben is still playing
+
+      travel 125.seconds # his clock ends; he never opens the app again
+      get "/api/v1/challenges/#{c['token']}", headers: auth(ann)
+      expect(response.parsed_body).to include("status" => "finished")
+      expect(Challenge.find_by!(token: c["token"]).winner).to eq ben # 2 right beats 1
+    end
   end
 end

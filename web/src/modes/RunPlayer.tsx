@@ -67,7 +67,7 @@ function QuestionView({ run, offset, busy, error, onAnswer, onResync }: { run: R
       <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{run.prompt}</h1>
       <div className="answers">
         {run.options?.map((o, i) => (
-          <button key={o} className={`ans${picked === o ? ' lock' : ''}`} disabled={!open} onClick={() => { setPicked(o); onAnswer(o) }}>
+          <button key={o} className={`ans${picked === o ? ' lock' : ''}`} aria-disabled={!open} onClick={() => { if (open) { setPicked(o); onAnswer(o) } }}>
             <i>{LETTERS[i]}</i>{o}
           </button>
         ))}
@@ -113,7 +113,7 @@ function TimedView({ run, offset, busy, error, onAnswer, onResync }: { run: RunV
       <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{run.prompt}</h1>
       <div className="answers">
         {run.options?.map((o, i) => (
-          <button key={o} className={`ans${picked === o ? ' lock' : ''}`} disabled={!open} onClick={() => { setPicked(o); onAnswer(o) }}>
+          <button key={o} className={`ans${picked === o ? ' lock' : ''}`} aria-disabled={!open} onClick={() => { if (open) { setPicked(o); onAnswer(o) } }}>
             <i>{LETTERS[i]}</i>{o}
           </button>
         ))}

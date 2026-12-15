@@ -55,7 +55,7 @@ export function HomePage() {
       <ConsoleScreen eyebrow={`Party · ${city.name}`} title="Host a game" onBack={leave} error={error}
         primary={{ label: busy ? 'Creating…' : 'Create room', onClick: host, disabled: busy || !name.trim() }}>
         <ConsoleList label="Room settings">
-          <ConsoleText label="Your name" value={name} onChange={setName} maxLength={16} placeholder="Display name" autoComplete="nickname" hint="This is what everyone sees on the leaderboard." />
+          <ConsoleText label="Your name" value={name} onChange={setName} maxLength={16} placeholder="Display name" autoComplete="nickname" autoFocus hint="This is what everyone sees on the leaderboard." />
           <ConsoleLink label="Categories" value={categorySummary(city.topics, topics)} hint="Choose which topics the room is asked about." onClick={() => setView('categories')} />
           <ConsoleStepper label="Difficulty" hint="Mixed uses every level." options={DIFFICULTY_OPTIONS} value={difficulty} onChange={setDifficulty} />
           <ConsoleStepper label="Questions" hint="How many questions in the game." options={COUNT_OPTIONS} value={count} onChange={setCount} />
@@ -68,7 +68,7 @@ export function HomePage() {
       primary={{ label: busy ? 'Joining…' : 'Join game', onClick: join, disabled: busy || !name.trim() || code.length < 4 }}>
       <ConsoleList label="Join">
         <ConsoleText label="Room code" value={code} onChange={setCode} maxLength={4} placeholder="ABCD" upper hint="The four letters on the host's screen." />
-        <ConsoleText label="Your name" value={name} onChange={setName} maxLength={16} placeholder="Display name" autoComplete="nickname" hint="This is what everyone sees on the leaderboard." />
+        <ConsoleText label="Your name" value={name} onChange={setName} maxLength={16} placeholder="Display name" autoComplete="nickname" autoFocus={!!urlCode} hint="This is what everyone sees on the leaderboard." />
       </ConsoleList>
     </ConsoleScreen>
   )
