@@ -95,3 +95,10 @@ live game state in Redis disappears. No IP addresses are stored.
 Important constraints:
 - **Keep a single web instance** (`numInstances: 1`, `WEB_CONCURRENCY=1`). Each live game's clock runs in a thread inside the web process. If the process restarts mid-game, play resumes when a player or the shared screen reconnects.
 - The build script and Node/Ruby versions on Render have not been exercised yet: expect to fix small things on the first deploy.
+
+## Scoring (Party, Solo rounds, Challenge rounds)
+
+A right answer scores its difficulty base (100 / 125 / 150) plus a speed bonus (up to 50), plus a **streak bonus** of 10 for each answer
+already in a row (capped at +40). In games of five or more questions the **last question counts double**, so whoever is behind can
+still win. The reveal shows who moved up or down the leaderboard, and the Party final screen hands out awards (Sharpshooter, On fire,
+Quick draw). Timed mode keeps its own rules (see above): no streaks, no double.

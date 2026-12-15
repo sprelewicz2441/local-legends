@@ -32,14 +32,14 @@ RSpec.describe "Game metrics" do
 
     play_through(room, host, answers_by: { host => true, dev => false })
     session.reload
-    expect(session).to have_attributes(status: "finished", question_count: 3, human_count: 2, winner_name: "Maria", tied: false, top_score: 3 * 165)
-    expect(session.winner_score).to eq 495
-    expect(session.avg_score).to eq 247.5
+    expect(session).to have_attributes(status: "finished", question_count: 3, human_count: 2, winner_name: "Maria", tied: false, top_score: 165 + 175 + 185)
+    expect(session.winner_score).to eq 525
+    expect(session.avg_score).to eq 262.5
     expect(session.accuracy).to eq 0.5
     expect(session.started_at).to be_present
     expect(session.duration_seconds).to be > 0
     maria = session.game_players.find_by(name: "Maria")
-    expect(maria).to have_attributes(rank: 1, score: 495, correct_count: 3, answered_count: 3, winner: true)
+    expect(maria).to have_attributes(rank: 1, score: 525, correct_count: 3, answered_count: 3, winner: true)
     expect(session.game_players.find_by(name: "Dev")).to have_attributes(rank: 2, correct_count: 0, answered_count: 3, winner: false)
   end
 

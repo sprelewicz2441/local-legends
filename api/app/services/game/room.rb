@@ -221,13 +221,17 @@ module Game
         a = s["answers"][p["id"]]
         correct = !a.nil? && a["choice"] == q["correct"]
         ms = a ? a["ms"] : limit
-        pts = Scoring.score(correct: correct, difficulty: q["difficulty"], elapsed_ms: ms, limit_ms: limit)
+        pts = Scoring.score(correct: correct, difficulty: q["difficulty"], elapsed_ms: ms, limit_ms: limit,
+                            streak_before: p["streak"].to_i, double: Scoring.double?(s["index"], s["questions"].size))
+        p["streak"] = correct ? p["streak"].to_i + 1 : 0
+        p["best_streak"] = [ p["best_streak"].to_i, p["streak"] ].max
         p["score"] += pts[:points]
         p["total_ms"] += ms
         p["answered"] = p["answered"].to_i + 1 if a
         p["correct"] = p["correct"].to_i + 1 if correct
         s["results"][p["id"]] = { "choice" => a&.fetch("choice"), "correct" => correct, "ms" => ms,
-                                  "base" => pts[:base], "bonus" => pts[:bonus], "points" => pts[:points] }
+                                  "base" => pts[:base], "bonus" => pts[:bonus], "streak_bonus" => pts[:streak_bonus],
+                                  "multiplier" => pts[:multiplier], "streak" => p["streak"], "points" => pts[:points] }
         stats << [q["id"], correct, ms] unless p["bot"] # bots would skew the per-question stats
       end
       s["phase"] = "reveal"

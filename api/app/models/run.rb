@@ -115,8 +115,11 @@ class Run < ApplicationRecord
     q = current_question
     ms = [elapsed_ms(now), QUESTION_MS].min
     correct = !choice.nil? && choice == q.correct_answer
-    pts = Game::Scoring.score(correct: correct, difficulty: q.difficulty, elapsed_ms: ms, limit_ms: QUESTION_MS)
-    answer = { "qid" => q.id, "choice" => choice, "correct" => correct, "ms" => ms, "points" => pts[:points], "base" => pts[:base], "bonus" => pts[:bonus] }
+    streak_before = answers.reverse.take_while { _1["correct"] }.size
+    pts = Game::Scoring.score(correct: correct, difficulty: q.difficulty, elapsed_ms: ms, limit_ms: QUESTION_MS,
+                              streak_before: streak_before, double: Game::Scoring.double?(position, total))
+    answer = { "qid" => q.id, "choice" => choice, "correct" => correct, "ms" => ms, "points" => pts[:points], "base" => pts[:base],
+               "bonus" => pts[:bonus], "streak_bonus" => pts[:streak_bonus], "multiplier" => pts[:multiplier], "streak" => correct ? streak_before + 1 : 0 }
     update!(answers: answers + [answer], phase: "reveal", score: score + pts[:points],
             correct_count: correct_count + (correct ? 1 : 0), total_ms: total_ms + ms)
     q.record_result!(correct: correct, answer_ms: ms)
@@ -124,7 +127,8 @@ class Run < ApplicationRecord
 
   def question_view
     q = current_question
-    view = { prompt: q.prompt, options: shuffled(q), topics: topics_of(q), difficulty: q.difficulty, deadline_at: timed? ? ends_at_ms : deadline_ms }
+    view = { prompt: q.prompt, options: shuffled(q), topics: topics_of(q), difficulty: q.difficulty, deadline_at: timed? ? ends_at_ms : deadline_ms,
+             double: !timed? && Game::Scoring.double?(position, total) }
     # Timed play has no reveal screen, so the previous answer comes back with the next question.
     view[:previous] = previous_view if timed? && answers.any?
     view
@@ -141,7 +145,7 @@ class Run < ApplicationRecord
     a = answers.last
     { prompt: q.prompt, options: shuffled(q), topics: topics_of(q), correct: q.correct_answer, explanation: q.explanation.presence,
       source_url: q.source_url.to_s.match?(%r{\Ahttps?://}i) ? q.source_url : nil, last: position + 1 >= total,
-      result: a.slice("choice", "correct", "ms", "points", "base", "bonus") }
+      result: a.slice("choice", "correct", "ms", "points", "base", "bonus", "streak_bonus", "multiplier", "streak") }
   end
 
   def summary_view = { summary: summary }

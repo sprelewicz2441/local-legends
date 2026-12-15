@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import type { View } from '../lib/types'
 import { useRemaining } from '../lib/useRemaining'
 import { useCity } from '../lib/city'
@@ -9,7 +9,9 @@ import { CountdownRing } from '../ui/CountdownRing'
 import { Leaderboard } from '../ui/Leaderboard'
 import { Podium } from '../ui/Podium'
 import { QrCode } from '../ui/QrCode'
-import { ScorePop } from '../ui/ScorePop'
+import { DoubleBanner, ScorePop } from '../ui/ScorePop'
+import { play } from '../lib/sfx'
+import { PlayOnce } from '../ui/PlayOnce'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 
@@ -58,6 +60,7 @@ export function IntroScreen({ view }: { view: View }) {
       <div className="hud" style={{ gap: 12 }}>Get ready</div>
       <div className="intro-title">Ready?</div>
       <div className="hud">{view.total} questions · {view.timing.question_ms / 1000} seconds each</div>
+      <p className="dim" style={{ textAlign: 'center', maxWidth: 320 }}>Quick answers and streaks score extra{(view.total ?? 0) >= 5 ? '. The last question counts double.' : '.'}</p>
     </div>
   )
 }
@@ -67,10 +70,15 @@ export function QuestionScreen({ view, offset, onAnswer }: { view: View; offset:
   const remaining = useRemaining(view.deadline_at, offset)
   const open = !picked && remaining > 0
   const icon = view.topics?.[0]?.icon ?? 'pin'
-  const choose = (o: string) => { if (!open) return; setPicked(o); onAnswer(o) }
+  const choose = (o: string) => { if (!open) return; play('select'); setPicked(o); onAnswer(o) }
+  const secsLeft = Math.ceil(remaining / 1000)
+  useEffect(() => { if (!picked && secsLeft > 0 && secsLeft <= 3) play('tick') }, [secsLeft, picked])
+  useEffect(() => { if (!picked && remaining === 0) play('timesup') }, [remaining, picked])
+  const streak = view.streak ?? 0
   return (
     <div className="screen">
-      <div className="hud"><span><CategoryIcon name={icon} size={16} /> Q {(view.index ?? 0) + 1}/{view.total}</span><span>{view.me?.score ?? 0} pts</span></div>
+      <div className="hud"><span><CategoryIcon name={icon} size={16} /> Q {(view.index ?? 0) + 1}/{view.total}{streak >= 2 && <b className="flame" style={{ marginLeft: 8 }}>🔥 {streak}</b>}</span><span>{view.me?.score ?? 0} pts</span></div>
+      {view.double && <DoubleBanner />}
       <CountdownRing remainingMs={remaining} totalMs={view.timing.question_ms} />
       <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{view.prompt}</h1>
       <div className="answers">
@@ -100,7 +108,8 @@ export function RevealScreen({ view, offset }: { view: View; offset: number }) {
           return <div key={o} className={`ans ${cls}`} style={{ cursor: 'default' }}>{o}{o === r?.choice && <span style={{ marginLeft: 'auto' }}>YOU</span>}</div>
         })}
       </div>
-      {r?.correct ? <ScorePop base={r.base} bonus={r.bonus} /> : <div className="pop miss">{r?.choice ? 'Not quite' : 'No answer'}</div>}
+      <PlayOnce sound={r?.correct ? 'correct' : 'wrong'} />
+      {r?.correct ? <ScorePop base={r.base} bonus={r.bonus} streakBonus={r.streak_bonus} multiplier={r.multiplier} streak={r.streak} /> : <div className="pop miss">{r?.choice ? 'Not quite' : 'No answer'}</div>}
       {(view.explanation || view.source_url) && (
         <div className="card blurb">
           {view.explanation && <p>{view.explanation}</p>}
@@ -116,11 +125,24 @@ export function FinalScreen({ view, onHome }: { view: View; onHome: () => void }
   const board = view.leaderboard ?? []
   return (
     <div className="screen">
+      <PlayOnce sound={view.me && view.me.rank !== null && view.me.rank <= 3 ? 'win' : 'confirm'} />
       <div className="hud" style={{ justifyContent: 'center' }}>Final results</div>
       <Podium entries={board} />
       {view.me && <p style={{ textAlign: 'center' }}>You finished <b>#{view.me.rank}</b> with <b>{view.me.score}</b> points</p>}
+      <Awards awards={view.awards} />
       <Leaderboard entries={board} meId={view.me?.id} />
       <Button variant="alt" onClick={onHome}>Back to start</Button>
+    </div>
+  )
+}
+
+export function Awards({ awards }: { awards?: import('../lib/types').Award[] }) {
+  if (!awards?.length) return null
+  return (
+    <div className="awards">
+      {awards.map((a) => (
+        <div key={a.key} className="award"><span className="t">{a.title}</span><span className="who">{a.name}</span><span className="d">{a.detail}</span></div>
+      ))}
     </div>
   )
 }

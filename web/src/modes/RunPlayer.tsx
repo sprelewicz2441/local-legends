@@ -6,7 +6,7 @@ import { useRemaining } from '../lib/useRemaining'
 import { Button } from '../ui/Button'
 import { CategoryIcon } from '../ui/CategoryIcon'
 import { CountdownRing } from '../ui/CountdownRing'
-import { ScorePop } from '../ui/ScorePop'
+import { DoubleBanner, ScorePop } from '../ui/ScorePop'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 const GRACE_MS = 2200 // server allows 2s past the deadline; ask again after that so a missed question closes itself
@@ -66,6 +66,7 @@ function QuestionView({ run, offset, busy, error, onAnswer, onResync }: { run: R
   return (
     <div className="screen">
       <div className="hud"><span><CategoryIcon name={icon} size={16} /> Q {run.index + 1}/{run.total}</span><span>{run.score} pts</span></div>
+      {run.double && <DoubleBanner />}
       <CountdownRing remainingMs={remaining} totalMs={run.question_ms} />
       <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{run.prompt}</h1>
       <div className="answers">
@@ -144,7 +145,7 @@ function RevealView({ run, busy, error, onNext }: { run: RunView; busy: boolean;
           return <div key={o} className={`ans ${cls}`} style={{ cursor: 'default' }}>{o}{o === r?.choice && <span style={{ marginLeft: 'auto' }}>YOU</span>}</div>
         })}
       </div>
-      {r?.correct ? <ScorePop base={r.base} bonus={r.bonus} /> : <div className="pop miss">{r?.choice ? 'Not quite' : 'No answer'}</div>}
+      {r?.correct ? <ScorePop base={r.base} bonus={r.bonus} streakBonus={r.streak_bonus} multiplier={r.multiplier} streak={r.streak} /> : <div className="pop miss">{r?.choice ? 'Not quite' : 'No answer'}</div>}
       {(run.explanation || run.source_url) && (
         <div className="card blurb">
           {run.explanation && <p>{run.explanation}</p>}

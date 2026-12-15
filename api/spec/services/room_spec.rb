@@ -67,7 +67,7 @@ RSpec.describe Game::Room do
 
       s = room.state
       expect(s["phase"]).to eq "final"
-      expect(s["players"][host["id"]]["score"]).to eq 3 * (125 + 40) # base 125 + bonus 40 (2s of 10s)
+      expect(s["players"][host["id"]]["score"]).to eq((125 + 40) + (125 + 40 + 10) + (125 + 40 + 20)) # base 125 + speed 40 (2s of 10s) + streak 0/10/20
       expect(s["players"][dev["id"]]["score"]).to eq 0
       expect(Game::View.for_display(s)[:leaderboard].map { _1[:name] }).to eq %w[Maria Dev]
     end

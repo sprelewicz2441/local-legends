@@ -7,6 +7,8 @@ import { Leaderboard } from '../ui/Leaderboard'
 import { Podium } from '../ui/Podium'
 import { Chip } from '../ui/Chip'
 import { QrCode } from '../ui/QrCode'
+import { DoubleBanner } from '../ui/ScorePop'
+import { Awards } from './screens'
 
 export function TvLobby({ view }: { view: View }) {
   const { name } = useCity()
@@ -32,6 +34,7 @@ export function TvIntro({ view }: { view: View }) {
     <div className="tv" style={{ textAlign: 'center', justifyContent: 'center' }}>
       <div className="intro-title" style={{ fontSize: 'clamp(60px, 10vw, 200px)' }}>Ready?</div>
       <div className="hud" style={{ justifyContent: 'center' }}>{view.total} questions · {view.timing.question_ms / 1000} seconds each</div>
+      <p className="dim">Quick answers and streaks score extra{(view.total ?? 0) >= 5 ? '. The last question counts double.' : '.'}</p>
     </div>
   )
 }
@@ -41,6 +44,7 @@ export function TvQuestion({ view, offset }: { view: View; offset: number }) {
   return (
     <div className="tv">
       <div className="hud"><span>Room {view.code}</span><span>Q {(view.index ?? 0) + 1}/{view.total} · {view.answered_count}/{view.player_count} answered</span></div>
+      {view.double && <DoubleBanner />}
       <div className="head">
         <CountdownRing remainingMs={remaining} totalMs={view.timing.question_ms} size={Math.max(120, Math.min(260, window.innerWidth * 0.13))} />
         <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
@@ -77,6 +81,7 @@ export function TvFinal({ view }: { view: View }) {
     <div className="tv">
       <div className="hud" style={{ justifyContent: 'center' }}>Final results</div>
       <Podium entries={board} />
+      <Awards awards={view.awards} />
       <Leaderboard entries={board.slice(3)} />
     </div>
   )

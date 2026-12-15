@@ -202,3 +202,21 @@ select.input { appearance: auto; }
 /* Mute button */
 .sound-toggle { position: fixed; top: 10px; right: 10px; z-index: 50; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; color: var(--text-dim); background: color-mix(in srgb, var(--bg-1) 80%, transparent); border: 1px solid #222d5e; cursor: pointer; }
 .sound-toggle:hover, .sound-toggle:focus-visible { color: var(--text); border-color: var(--c-highlight); outline: none; }
+
+/* Streaks, double-points round, rank movement, awards */
+.pop-wrap { display: grid; gap: 4px; justify-items: center; }
+.pop .streak { color: #ff9a3c; text-shadow: 0 0 16px #ff9a3c; }
+.pop .x2 { color: var(--c-highlight); }
+.flame { font-weight: 800; color: #ff9a3c; animation: pop .5s .15s cubic-bezier(.2, 1.6, .4, 1) both; }
+.double-banner { text-align: center; font-family: var(--font-display); font-weight: 900; text-transform: uppercase; letter-spacing: .08em; font-size: 14px; padding: 6px 12px; border-radius: 999px; color: #1a1030; background: linear-gradient(90deg, var(--c-highlight), #ff9a3c); animation: pop .5s cubic-bezier(.2, 1.6, .4, 1) both; align-self: center; }
+.lb .moved { font-size: 12px; font-weight: 800; margin-left: auto; }
+.lb .moved + .delta { margin-left: var(--s2); }
+.lb .moved.up { color: var(--good); } .lb .moved.down { color: var(--bad); }
+.lb .moved ~ .s { margin-left: var(--s3); }
+.awards { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.award { background: var(--bg-2); border-radius: var(--r-md); padding: var(--s4); text-align: center; display: grid; gap: 2px; animation: screen-in .5s ease both; }
+.award .t { font-family: var(--font-display); text-transform: uppercase; font-size: 12px; letter-spacing: .08em; color: var(--c-highlight); }
+.award .who { font-weight: 800; font-size: 18px; overflow: hidden; text-overflow: ellipsis; }
+.award .d { color: var(--text-dim, #9aa); font-size: 13px; }
+.tv .awards { font-size: clamp(16px, 1.6vw, 30px); }
+@media (prefers-reduced-motion: reduce) { .pop-wrap *, .double-banner, .award { animation: none !important; } }

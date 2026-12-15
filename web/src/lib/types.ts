@@ -1,7 +1,8 @@
 export interface TopicInfo { slug: string; name: string; icon: string; category_group: string }
 export interface QuestionTopic { slug: string; name: string; icon: string; group: string }
-export interface LeaderEntry { id: string; name: string; score: number; total_ms: number; rank: number; delta: number | null }
-export interface PlayerResult { choice: string | null; correct: boolean; ms: number; base: number; bonus: number; points: number }
+export interface LeaderEntry { id: string; name: string; score: number; total_ms: number; rank: number; delta: number | null; moved?: number | null }
+export interface PlayerResult { choice: string | null; correct: boolean; ms: number; base: number; bonus: number; points: number; streak_bonus?: number; multiplier?: number; streak?: number }
+export interface Award { key: string; title: string; name: string; detail: string }
 export interface Settings { count: number; topics: string[]; difficulty: string }
 
 export type Phase = 'lobby' | 'intro' | 'question' | 'reveal' | 'final'
@@ -29,6 +30,9 @@ export interface View {
   answered_count?: number
   player_count?: number
   locked?: string | null
+  double?: boolean
+  streak?: number
+  awards?: Award[]
   correct?: string
   explanation?: string | null
   source_url?: string | null
@@ -42,7 +46,7 @@ export interface View {
 export interface RoomSession { code: string; player_id: string; token: string; name: string; is_host: boolean }
 
 // ---- Solo and Challenge runs ----
-export interface RunResult { choice: string | null; correct: boolean; ms: number; points: number; base: number; bonus: number }
+export interface RunResult { choice: string | null; correct: boolean; ms: number; points: number; base: number; bonus: number; streak_bonus?: number; multiplier?: number; streak?: number }
 export interface RunSummary {
   score: number; correct_count: number; total: number; total_ms: number; timed?: boolean; time_limit_s?: number | null
   answers: { prompt: string; correct_answer: string; choice: string | null; correct: boolean; points: number }[]
@@ -51,7 +55,7 @@ export interface RunSummary {
 export interface RunView {
   id: number; token: string; kind: 'solo' | 'challenge'; phase: 'question' | 'reveal' | 'finished'
   server_now: number; index: number; total: number; score: number; correct_count: number; question_ms: number
-  prompt?: string; options?: string[]; topics?: QuestionTopic[]; difficulty?: number; deadline_at?: number
+  prompt?: string; options?: string[]; topics?: QuestionTopic[]; difficulty?: number; deadline_at?: number; double?: boolean
   correct?: string; explanation?: string | null; source_url?: string | null; last?: boolean; result?: RunResult
   summary?: RunSummary
   // Timed runs: one clock for the whole run, no reveal screen; how the previous answer went comes with the next question.

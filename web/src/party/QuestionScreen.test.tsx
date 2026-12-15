@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { CityProvider } from '../lib/city'
 import type { View } from '../lib/types'
-import { QuestionScreen } from './screens'
+import { Awards, QuestionScreen } from './screens'
+import { ScorePop } from '../ui/ScorePop'
+import { Leaderboard } from '../ui/Leaderboard'
 
 const view = (over: Partial<View> = {}): View => ({
   role: 'player', code: 'ABCD', city_slug: 'buffalo', phase: 'question', server_now: Date.now(),
@@ -63,5 +65,34 @@ describe('RevealScreen blurb', () => {
     unmount()
     renderR(reveal())
     expect(document.querySelector('.blurb')).toBeNull()
+  })
+})
+
+describe('scoring feedback', () => {
+  it('announces the double-points question and the current streak', () => {
+    renderQ(view({ double: true, streak: 3 }))
+    expect(screen.getByRole('note')).toHaveTextContent(/worth double/i)
+    expect(screen.getByText(/🔥 3/)).toBeInTheDocument()
+  })
+  it('shows no banner on an ordinary question', () => {
+    renderQ(view())
+    expect(screen.queryByRole('note')).toBeNull()
+  })
+  it('itemises speed, streak and double on a right answer', () => {
+    render(<ScorePop base={125} bonus={30} streakBonus={20} multiplier={2} streak={3} />)
+    expect(screen.getByRole('status')).toHaveTextContent('+125 +30 SPEED +20 STREAK ×2')
+    expect(screen.getByText(/3 in a row/)).toBeInTheDocument()
+  })
+  it('shows places gained and lost on the reveal leaderboard', () => {
+    const e = (id: string, name: string, rank: number, moved: number) => ({ id, name, score: 100, total_ms: 1, rank, delta: 50, moved })
+    render(<Leaderboard entries={[e('a', 'Ann', 1, 2), e('b', 'Ben', 2, -1), e('c', 'Cy', 3, 0)]} />)
+    expect(screen.getByLabelText('up 2')).toHaveTextContent('▲2')
+    expect(screen.getByLabelText('down 1')).toHaveTextContent('▼1')
+  })
+  it('lists the awards, and nothing when there are none', () => {
+    const { container, rerender } = render(<Awards awards={[{ key: 'fast', title: 'Quick draw', name: 'Ann', detail: '2.1s per answer' }]} />)
+    expect(screen.getByText('Quick draw')).toBeInTheDocument()
+    rerender(<Awards awards={[]} />)
+    expect(container).toBeEmptyDOMElement()
   })
 })
