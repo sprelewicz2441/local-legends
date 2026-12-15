@@ -24,3 +24,5 @@ export function categorySummary(topics: TopicInfo[], selected: string[]): string
   if (selected.length <= 2) return selected.map((s) => topics.find((t) => t.slug === s)?.name ?? s).join(', ')
   return `${selected.length} of ${topics.length}`
 }
+
+export type InviteMethod = 'text' | 'share' | 'copy' | 'email'

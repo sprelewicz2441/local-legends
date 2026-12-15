@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom'
 import { api, ApiError } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useCity } from '../lib/city'
@@ -8,7 +8,7 @@ import type { Challenge, ChallengeRound, RunView } from '../lib/types'
 import { visitorInfo } from '../lib/visitor'
 import { Button } from '../ui/Button'
 import { AccountBar } from './AccountBar'
-import { fmtTime } from './options'
+import { fmtTime, type InviteMethod } from './options'
 
 const POLL_MS = 15_000
 
@@ -51,6 +51,7 @@ function RoundRow({ r, c }: { r: ChallengeRound; c: Challenge }) {
 export function ChallengePage() {
   const { token = '' } = useParams()
   const city = useCity()
+  const chosen: InviteMethod = (useLocation().state as { invite?: InviteMethod } | null)?.invite ?? 'share'
   const nav = useNavigate()
   const { user } = useAuth()
   const [c, setC] = useState<Challenge | null>(null)
@@ -152,14 +153,18 @@ export function ChallengePage() {
       )}
       {c.status === 'open' && c.you === 'creator' && !c.invited_name && (
         <div className="card stack" style={{ textAlign: 'center' }}>
-          <p>Invite a friend. Send them this link:</p>
-          <p className="dim" style={{ wordBreak: 'break-all' }}>{link}</p>
-          <div className="invite-actions">
-            <a className="btn primary" href={smsLink(inviteText, link)}>Text</a>
-            <Button variant="alt" onClick={share} disabled={busy}>Share…</Button>
-            <Button variant="alt" onClick={copy} disabled={busy}>Copy link</Button>
-            <a className="btn alt" href={mailLink(inviteText, link)}>Email</a>
-          </div>
+          <p>Send your friend the invite:</p>
+          {(() => {
+            const m = chosen
+            const label = { text: 'Text it', share: 'Share it', copy: 'Copy link', email: 'Email it' }[m]
+            const main = m === 'text' ? <a className="btn primary" href={smsLink(inviteText, link)}>{label}</a>
+              : m === 'email' ? <a className="btn primary" href={mailLink(inviteText, link)}>{label}</a>
+              : <Button onClick={m === 'copy' ? copy : share} disabled={busy}>{label}</Button>
+            return <>
+              {main}
+              <p className="dim small">Or: {m !== 'text' && <a href={smsLink(inviteText, link)}>text</a>}{m !== 'share' && <> <button className="link" onClick={share}>share</button></>}{m !== 'copy' && <> <button className="link" onClick={copy}>copy link</button></>}{m !== 'email' && <> <a href={mailLink(inviteText, link)}>email</a></>}</p>
+            </>
+          })()}
           {c.invited_email && <p className="dim">We also emailed {c.invited_email}.</p>}
         </div>
       )}
