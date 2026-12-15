@@ -23,3 +23,23 @@ if Rails.env.development?
     q.save!
   end
 end
+
+# Approved question bank (exported with `bin/rails questions:export_approved`). Idempotent: only adds
+# prompts that are not already present, so edits or rejections made later in the admin screen stick.
+bank = Rails.root.join("db/seeds/approved_questions.json")
+if bank.exist?
+  cities = City.all.index_by(&:slug)
+  topics = Topic.all.index_by(&:slug)
+  existing = Question.pluck(:city_id, :prompt).to_set
+  added = 0
+  JSON.parse(bank.read).each do |row|
+    city = cities[row["city"]] or next
+    next if existing.include?([city.id, row["prompt"]])
+    q = Question.new(row.slice("prompt", "correct_answer", "wrong_answers", "explanation", "source_url", "source_verified", "difficulty", "generated_by")
+                        .merge(city: city, status: "approved", reviewed_at: Time.current))
+    q.topics = row["topics"].filter_map { topics[_1] }
+    q.save!
+    added += 1
+  end
+  puts "Seeded #{added} approved questions"
+end

@@ -8,4 +8,16 @@ namespace :questions do
     r.problems.each { puts "  - #{_1}" }
     puts "Review them at /admin/review?batch=#{r.batch.id}"
   end
+
+  desc "Export approved questions to db/seeds/approved_questions.json (loaded by db:seed on deploy)"
+  task export_approved: :environment do
+    rows = Question.approved.includes(:city, :topics).order(:id).map do |q|
+      { city: q.city.slug, prompt: q.prompt, correct_answer: q.correct_answer, wrong_answers: q.wrong_answers,
+        explanation: q.explanation, source_url: q.source_url, source_verified: q.source_verified,
+        difficulty: q.difficulty, generated_by: q.generated_by, topics: q.topics.map(&:slug).sort }
+    end
+    path = Rails.root.join("db/seeds/approved_questions.json")
+    File.write(path, JSON.pretty_generate(rows) + "\n")
+    puts "Wrote #{rows.size} approved questions to #{path}"
+  end
 end
