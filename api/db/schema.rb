@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_09_210157) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_14_200001) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -30,6 +30,66 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_210157) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["slug"], name: "index_cities_on_slug", unique: true
+  end
+
+  create_table "game_players", force: :cascade do |t|
+    t.bigint "game_session_id", null: false
+    t.string "player_id", null: false
+    t.string "name", null: false
+    t.boolean "host", default: false, null: false
+    t.boolean "bot", default: false, null: false
+    t.integer "score", default: 0, null: false
+    t.integer "rank"
+    t.integer "correct_count", default: 0, null: false
+    t.integer "answered_count", default: 0, null: false
+    t.bigint "total_ms", default: 0, null: false
+    t.boolean "winner", default: false, null: false
+    t.string "geo_country"
+    t.string "geo_region"
+    t.string "geo_city"
+    t.string "timezone"
+    t.boolean "from_buffalo", default: false, null: false
+    t.string "source"
+    t.string "referrer_host"
+    t.string "device"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["created_at"], name: "index_game_players_on_created_at"
+    t.index ["game_session_id", "player_id"], name: "index_game_players_on_game_session_id_and_player_id", unique: true
+    t.index ["game_session_id"], name: "index_game_players_on_game_session_id"
+  end
+
+  create_table "game_sessions", force: :cascade do |t|
+    t.bigint "city_id", null: false
+    t.string "code", null: false
+    t.string "mode", default: "classic", null: false
+    t.string "status", default: "lobby", null: false
+    t.jsonb "settings", default: {}, null: false
+    t.datetime "started_at"
+    t.datetime "finished_at"
+    t.integer "question_count", default: 0, null: false
+    t.integer "human_count", default: 1, null: false
+    t.integer "bot_count", default: 0, null: false
+    t.integer "top_score"
+    t.float "avg_score"
+    t.float "accuracy"
+    t.string "winner_name"
+    t.integer "winner_score"
+    t.boolean "tied", default: false, null: false
+    t.string "geo_country"
+    t.string "geo_region"
+    t.string "geo_city"
+    t.string "timezone"
+    t.boolean "from_buffalo", default: false, null: false
+    t.string "source"
+    t.string "referrer_host"
+    t.string "device"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["city_id", "created_at"], name: "index_game_sessions_on_city_id_and_created_at"
+    t.index ["city_id"], name: "index_game_sessions_on_city_id"
+    t.index ["created_at"], name: "index_game_sessions_on_created_at"
+    t.index ["status"], name: "index_game_sessions_on_status"
   end
 
   create_table "generation_batches", force: :cascade do |t|
@@ -91,6 +151,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_09_210157) do
     t.index ["slug"], name: "index_topics_on_slug", unique: true
   end
 
+  add_foreign_key "game_players", "game_sessions", on_delete: :cascade
+  add_foreign_key "game_sessions", "cities"
   add_foreign_key "generation_batches", "cities"
   add_foreign_key "question_topics", "questions"
   add_foreign_key "question_topics", "topics"

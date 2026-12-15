@@ -41,6 +41,19 @@ Only **approved** questions are ever served to players. Claude writes drafts; yo
 
 Override the model with `QUESTION_MODEL` / `QUESTION_EFFORT` (defaults: `claude-opus-5-5`, `medium`). On Render, set `ANTHROPIC_API_KEY` as a secret env var and run the `admin:create` task from the service shell.
 
+## Admin: metrics
+
+`/admin/metrics` shows games, players, completion, scores, winners, time of day, location, device and cross-promo source.
+Every game is written to Postgres (`game_sessions`, `game_players`) as it is created, started and finished, because the
+live game state in Redis disappears. No IP addresses are stored.
+
+- **Location** comes from Cloudflare's `CF-IPCountry` (and `CF-IPCity` / `CF-Region` when "Add visitor location headers" is on).
+  The browser's time zone is sent too, as a fallback. `from_buffalo` is true for Buffalo, NY.
+- **Cross-promo**: link people to `https://locallegends.fun/?ref=<name>` (or `?utm_source=<name>`); the first tag in a tab session is
+  stored with the game and shown under "Cross-promo source".
+- **Modes**: `game_sessions.mode` records the mode; add new modes to `Game::Room::MODES` and a winner rule in
+  `Metrics::GameRecorder.winners_for`.
+
 ## Deploy (Render)
 
 `render.yaml` defines a free web service (Rails serves the API, Action Cable and the built React app) and a free Redis-compatible key-value store. Postgres is on Neon (free): create a project there and paste its pooled connection string into the service's `DATABASE_URL` env var. The deploy seeds the approved question bank from `db/seeds/approved_questions.json`; refresh it with `bin/rails questions:export_approved` and commit.

@@ -6,12 +6,13 @@ module Game
     CODE_ALPHABET = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789".chars.freeze # no 0/O/1/I
     MAX_PLAYERS = 30
     DEFAULT_TIMING = { "intro_ms" => 3_000, "question_ms" => 10_000, "reveal_ms" => 8_000 }.freeze
+    MODES = %w[classic].freeze # more (teams, etc.) later; Metrics::GameRecorder.winners_for decides who wins each
     DIFFICULTY_LEVELS = { "easy" => [1], "medium" => [2], "hard" => [3], "mixed" => nil }.freeze
     BOT_NAMES = %w[Ripley Moxie Turbo Pixel Nova Blitz Echo Rogue Zephyr Comet Vortex Juno Kestrel Onyx Sprocket Tango].freeze
 
     attr_reader :code
 
-    def self.create!(city_slug:, host_name:, settings: {}, timing: {}, now: Clock.now_ms)
+    def self.create!(city_slug:, host_name:, settings: {}, timing: {}, visitor: {}, now: Clock.now_ms)
       City.active.find_by(slug: city_slug) or raise Error.new(:city_not_found, "City not found")
       host = new_player(NameFilter.clean!(host_name))
       state = {
@@ -28,7 +29,10 @@ module Game
         code = nil
       end
       raise Error.new(:busy, "Could not allocate a room code") unless code
-      [new(code), host]
+      room = new(code)
+      session_id = Metrics::GameRecorder.created(room.state, host, visitor)
+      Store.update(code) { _1["session_id"] = session_id } if session_id
+      [room, host]
     end
 
     def self.find(code, city_slug: nil)
@@ -40,13 +44,14 @@ module Game
 
     def self.new_player(name, bot: false, accuracy: nil)
       { "id" => SecureRandom.hex(4), "name" => name, "token" => SecureRandom.hex(16), "score" => 0,
-        "total_ms" => 0, "connected" => bot, "bot" => bot, "bot_accuracy" => accuracy }
+        "total_ms" => 0, "correct" => 0, "answered" => 0, "connected" => bot, "bot" => bot, "bot_accuracy" => accuracy }
     end
 
     def self.sanitize_settings(raw)
       raw = raw.to_h.stringify_keys
       difficulty = raw["difficulty"].to_s
       {
+        "mode" => MODES.include?(raw["mode"].to_s) ? raw["mode"].to_s : "classic",
         "count" => (raw["count"].presence || 10).to_i.clamp(1, 30),
         "topics" => Array(raw["topics"]).map(&:to_s) & Topic.pluck(:slug),
         "difficulty" => DIFFICULTY_LEVELS.key?(difficulty) ? difficulty : "mixed"
@@ -63,9 +68,11 @@ module Game
     end
 
     # New name -> new player (lobby only). Same name (any case) -> same player, score kept.
-    def join!(raw_name)
+    def join!(raw_name, visitor: {})
       name = NameFilter.clean!(raw_name)
       player = nil
+      created = false
+      session_id = nil
       Store.update(code) do |s|
         existing = s["players"].values.find { _1["name"].casecmp?(name) && !_1["bot"] }
         if existing
@@ -76,8 +83,11 @@ module Game
           raise Error.new(:name_taken, "That name is taken") if s["players"].values.any? { _1["name"].casecmp?(name) }
           player = self.class.new_player(name)
           s["players"][player["id"]] = player
+          created = true
         end
+        session_id = s["session_id"]
       end
+      Metrics::GameRecorder.joined(session_id, player, visitor) if created
       broadcast!
       player
     end
@@ -107,6 +117,7 @@ module Game
     end
 
     def start!(player_id, now: Clock.now_ms)
+      started = nil
       Store.update(code) do |s|
         raise Error.new(:not_host, "Only the host can start the game") unless s["host_id"] == player_id
         raise Error.new(:already_started, "Game already started") unless s["phase"] == "lobby"
@@ -114,7 +125,9 @@ module Game
         raise Error.new(:no_questions, "No approved questions match those settings") if s["questions"].empty?
         s["phase"] = "intro"
         s["phase_ends_at"] = now + s["timing"]["intro_ms"]
+        started = s.deep_dup
       end
+      Metrics::GameRecorder.started(started, now: Time.at(now / 1000.0))
       broadcast!
       Runner.ensure_running(code)
     end
@@ -137,6 +150,7 @@ module Game
     def advance!(now: Clock.now_ms)
       changed = false
       stats = []
+      finished = nil
       Store.update(code) do |s|
         case s["phase"]
         when "intro"
@@ -152,12 +166,14 @@ module Game
               changed = begin_question!(s, s["index"] + 1, now)
             else
               s["phase"] = "final"
+              finished = s.deep_dup
               changed = true
             end
           end
         end
       end
       stats.each { |id, correct, ms| Question.find_by(id: id)&.record_result!(correct: correct, answer_ms: ms) }
+      Metrics::GameRecorder.finished(finished, now: Time.at(now / 1000.0)) if finished
       broadcast! if changed
       changed
     end
@@ -208,6 +224,8 @@ module Game
         pts = Scoring.score(correct: correct, difficulty: q["difficulty"], elapsed_ms: ms, limit_ms: limit)
         p["score"] += pts[:points]
         p["total_ms"] += ms
+        p["answered"] = p["answered"].to_i + 1 if a
+        p["correct"] = p["correct"].to_i + 1 if correct
         s["results"][p["id"]] = { "choice" => a&.fetch("choice"), "correct" => correct, "ms" => ms,
                                   "base" => pts[:base], "bonus" => pts[:bonus], "points" => pts[:points] }
         stats << [q["id"], correct, ms] unless p["bot"] # bots would skew the per-question stats

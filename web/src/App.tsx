@@ -8,6 +8,7 @@ import { AdminLayout } from './admin/AdminLayout'
 import { GeneratePage } from './admin/GeneratePage'
 import { ReviewPage } from './admin/ReviewPage'
 import { LibraryPage } from './admin/LibraryPage'
+import { MetricsPage } from './admin/MetricsPage'
 
 export default function App() {
   return (
@@ -19,6 +20,7 @@ export default function App() {
           <Route path="generate" element={<GeneratePage />} />
           <Route path="review" element={<ReviewPage />} />
           <Route path="library" element={<LibraryPage />} />
+          <Route path="metrics" element={<MetricsPage />} />
         </Route>
         <Route path="/:citySlug" element={<CityLayout />}>
           <Route index element={<HomePage />} />

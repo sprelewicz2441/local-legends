@@ -9,8 +9,8 @@ module Api
       # POST /api/v1/cities/:city_slug/rooms
       def create
         room, host = Game::Room.create!(city_slug: params[:city_slug], host_name: params[:name],
-                                        settings: params.fetch(:settings, {}).permit(:count, :difficulty, topics: []),
-                                        timing: dev_timing)
+                                        settings: params.fetch(:settings, {}).permit(:count, :difficulty, :mode, topics: []),
+                                        timing: dev_timing, visitor: visitor)
         render json: session_json(room, host), status: :created
       end
 
@@ -23,7 +23,7 @@ module Api
       # POST /api/v1/cities/:city_slug/rooms/:code/players   (join, or rejoin by name)
       def join
         room = Game::Room.find(params[:code], city_slug: params[:city_slug])
-        player = room.join!(params[:name])
+        player = room.join!(params[:name], visitor: visitor)
         render json: session_json(room, player)
       end
 
@@ -43,6 +43,11 @@ module Api
       end
 
       private
+
+      # Coarse facts about who is calling (location, source tag, device). Never the IP address.
+      def visitor
+        Metrics::Visitor.from_request(request, params.fetch(:visitor, {}).permit(:source, :timezone))
+      end
 
       # Short timers for the local bot test page; ignored outside dev/test.
       def dev_timing

@@ -13,6 +13,7 @@ Rails.application.routes.draw do
           member { post :approve; post :reject; post :reset }
         end
         resources :batches, only: %i[index show create]
+        get "metrics", to: "metrics#show"
       end
       scope "cities/:city_slug" do
         post "rooms", to: "rooms#create"

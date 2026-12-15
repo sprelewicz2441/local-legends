@@ -123,3 +123,59 @@ RSpec.describe "Admin API" do
     end
   end
 end
+
+RSpec.describe "Admin metrics API" do
+  let!(:admin) { create_admin }
+  let(:h) { admin_headers(admin) }
+  let!(:city) { create(:city, slug: "buffalo") }
+
+  def game(created_at:, status: "finished", **attrs)
+    g = GameSession.create!({ city: city, code: "AB#{rand(10..99)}", status: status, created_at: created_at, started_at: created_at + 1.minute,
+                              finished_at: created_at + 6.minutes, human_count: 2, top_score: 400, avg_score: 300, accuracy: 0.6,
+                              winner_name: "Maria", winner_score: 400, from_buffalo: true }.merge(attrs))
+    g.game_players.create!(player_id: "a#{g.id}", name: "Maria", host: true, score: 400, geo_country: "US", geo_city: "Buffalo", from_buffalo: true, device: "mobile", source: "promo")
+    g.game_players.create!(player_id: "b#{g.id}", name: "Dev", score: 200, geo_country: "CA", device: "desktop")
+    g.game_players.create!(player_id: "c#{g.id}", name: "Bot", bot: true)
+    g
+  end
+
+  it "requires an admin" do
+    get "/api/v1/admin/metrics"
+    expect(response).to have_http_status(:unauthorized)
+  end
+
+  it "summarises games, players, location, source, origin and the winner list" do
+    game(created_at: 2.days.ago)
+    game(created_at: 1.day.ago, status: "lobby", started_at: nil, finished_at: nil, winner_name: nil, winner_score: nil, top_score: nil, avg_score: nil, accuracy: nil)
+    game(created_at: 60.days.ago)
+
+    get "/api/v1/admin/metrics", params: { days: 30 }, headers: h
+    expect(response).to have_http_status(:ok)
+    b = response.parsed_body
+    expect(b["totals"]).to include("games_created" => 2, "games_started" => 1, "games_finished" => 1, "completion_rate" => 1.0,
+                                   "start_rate" => 0.5, "players" => 4, "from_buffalo_players" => 2, "avg_top_score" => 400, "avg_duration_s" => 300)
+    expect(b["totals"]["from_buffalo_pct"]).to eq 0.5
+    expect(b["countries"]["top"]).to eq [{ "label" => "CA", "count" => 2 }, { "label" => "US", "count" => 2 }]
+    expect(b["cities"]).to include("unknown" => 2)
+    expect(b["sources"]["top"]).to eq [{ "label" => "promo", "count" => 2 }]
+    expect(b["devices"]["top"].map { _1["label"] }).to match_array %w[mobile desktop]
+    expect(b["origin"]).to eq("from_buffalo" => 2, "elsewhere" => 2)
+    expect(b["modes"]["top"]).to eq [{ "label" => "classic", "count" => 2 }]
+    expect(b["daily"].size).to eq 30
+    expect(b["daily"].sum { _1["games"] }).to eq 2
+    expect(b["hours"].sum).to eq 2
+    expect(b["weekdays"].size).to eq 7
+    expect(b["recent_games"].map { _1["status"] }).to eq %w[lobby finished]
+    expect(b["recent_games"].last).to include("winner" => "Maria", "winner_score" => 400, "duration_s" => 300, "from_buffalo" => true)
+  end
+
+  it "covers all time, and handles an empty database" do
+    get "/api/v1/admin/metrics", params: { days: "all" }, headers: h
+    expect(response.parsed_body).to include("daily" => [], "recent_games" => [])
+    expect(response.parsed_body["totals"]).to include("games_created" => 0, "completion_rate" => nil, "from_buffalo_pct" => nil)
+    game(created_at: 90.days.ago)
+    get "/api/v1/admin/metrics", params: { days: "all" }, headers: h
+    expect(response.parsed_body["totals"]["games_created"]).to eq 1
+    expect(response.parsed_body["daily"].first["date"]).to eq 90.days.ago.in_time_zone("America/New_York").to_date.iso8601
+  end
+end

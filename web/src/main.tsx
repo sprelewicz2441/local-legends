@@ -6,6 +6,9 @@ import '@fontsource-variable/inter'
 import './theme/tokens.css'
 import './ui/ui.css'
 import App from './App'
+import { captureVisitor } from './lib/visitor'
+
+captureVisitor()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

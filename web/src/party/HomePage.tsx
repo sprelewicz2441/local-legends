@@ -1,3 +1,4 @@
+import { visitorInfo } from '../lib/visitor'
 import { useState, type FormEvent } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
@@ -38,9 +39,9 @@ export function HomePage() {
   const submit = (e: FormEvent) => {
     e.preventDefault()
     if (mode === 'join') {
-      void go(() => api<RoomSession>(`/cities/${city.slug}/rooms/${code.trim().toUpperCase()}/players`, { name }))
+      void go(() => api<RoomSession>(`/cities/${city.slug}/rooms/${code.trim().toUpperCase()}/players`, { name, visitor: visitorInfo() }))
     } else {
-      void go(() => api<RoomSession>(`/cities/${city.slug}/rooms`, { name, settings: { topics, difficulty, count } }))
+      void go(() => api<RoomSession>(`/cities/${city.slug}/rooms`, { name, settings: { topics, difficulty, count }, visitor: visitorInfo() }))
     }
   }
   const toggle = (slug: string) => setTopics((t) => (t.includes(slug) ? t.filter((x) => x !== slug) : [...t, slug]))
