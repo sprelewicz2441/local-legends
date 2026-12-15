@@ -5,7 +5,9 @@ import { useAuth } from '../lib/auth'
 import { useCity } from '../lib/city'
 import { copyLink, mailLink, saveRun, shareLink, smsLink } from '../lib/runs'
 import type { Challenge, ChallengeRound, RunView } from '../lib/types'
+import { inviteText as inviteMessage, inviteUrl, winShare } from '../lib/share'
 import { visitorInfo } from '../lib/visitor'
+import { ShareBar } from '../ui/ShareBar'
 import { Button } from '../ui/Button'
 import { PlayOnce } from '../ui/PlayOnce'
 import { AccountBar } from './AccountBar'
@@ -76,7 +78,7 @@ export function ChallengePage() {
     try { await fn(); after?.() } catch (e) { setError(e instanceof ApiError ? e.message : 'Something went wrong') } finally { setBusy(false) }
   }
   const here = `/${city.slug}/c/${token}`
-  const link = `${window.location.origin}${here}`
+  const link = inviteUrl(city.slug, token)
 
   if (error && !c) return <div className="screen center"><h1>{error}</h1><Link className="dim" to={`/${city.slug}`}>Back</Link></div>
   if (!c || user === undefined) return <div className="screen center"><p className="dim">Loading…</p></div>
@@ -89,7 +91,7 @@ export function ChallengePage() {
     saveRun({ id: run.id, token: run.token, back: here })
     nav(`/${city.slug}/run/${run.id}`)
   })
-  const inviteText = `${c.creator.name} challenged you to a trivia match on Local Legends`
+  const inviteText = inviteMessage(c.creator.name, city.name)
   const copy = () => act(async () => { setNote((await copyLink(link)) ? 'Link copied. Paste it anywhere.' : 'Could not copy. Select the link above instead.') })
   const share = () => act(async () => {
     const r = await shareLink(link, inviteText)
@@ -175,7 +177,10 @@ export function ChallengePage() {
       {!c.my_turn && c.status === 'active' && <p className="dim" style={{ textAlign: 'center' }}>Waiting for {them} to play round {open?.number}.</p>}
       {c.status === 'active' && !c.my_turn && c.can_nudge && <Button variant="alt" onClick={nudge} disabled={busy}>Remind {them}</Button>}
       {c.status === 'open' && c.you === 'creator' && <button className="link" onClick={cancel}>Cancel this challenge</button>}
-      {finished && <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city.slug}/challenge/new`}>New game</Link>}
+      {finished && youWon && <ShareBar label="Share the win" message={winShare(city, c, them)} card={{
+        place: city.name.split(',')[0], eyebrow: 'Match won', big: `${c.your_wins ?? 0}–${c.their_wins ?? 0}`, line: `I beat ${them}`,
+      }} />}
+      {finished && <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city.slug}/challenge/new`}>{youWon ? 'New game' : 'Rematch: new game'}</Link>}
       <Link className="dim" style={{ textAlign: 'center' }} to={`/${city.slug}/challenge`}>My games</Link>
     </div>
   )

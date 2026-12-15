@@ -12,6 +12,8 @@ import { QrCode } from '../ui/QrCode'
 import { DoubleBanner, ScorePop } from '../ui/ScorePop'
 import { play } from '../lib/sfx'
 import { PlayOnce } from '../ui/PlayOnce'
+import { ShareBar } from '../ui/ShareBar'
+import { joinUrl, partyShare } from '../lib/share'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 
@@ -35,7 +37,7 @@ export function LobbyScreen({ view, onStart, error }: { view: View; onStart: () 
     <div className="screen">
       <div className="hud"><span>Room</span><span>{view.players?.length} players</span></div>
       <div className="code-big" aria-label={`Room code ${view.code.split('').join(' ')}`}>{view.code}</div>
-      <QrCode value={link} size={132} />
+      <QrCode value={joinUrl(view.city_slug, view.code)} size={132} />
       <p className="dim" style={{ textAlign: 'center', wordBreak: 'break-all' }}>{link}</p>
       <SettingsChips view={view} />
       <div className="card"><ol className="lb-list">
@@ -130,6 +132,8 @@ export function RevealScreen({ view, offset }: { view: View; offset: number }) {
 
 export function FinalScreen({ view, onHome, onRematch, error }: { view: View; onHome: () => void; onRematch?: () => void; error?: string | null }) {
   const board = view.leaderboard ?? []
+  const city = useCity()
+  const rank = view.me?.rank ?? null
   return (
     <div className="screen">
       <PlayOnce sound={view.me && view.me.rank !== null && view.me.rank <= 3 ? 'win' : 'confirm'} />
@@ -138,6 +142,12 @@ export function FinalScreen({ view, onHome, onRematch, error }: { view: View; on
       {view.me && <p style={{ textAlign: 'center' }}>You finished <b>#{view.me.rank}</b> with <b>{view.me.score}</b> points</p>}
       <Awards awards={view.awards} />
       <Leaderboard entries={board} meId={view.me?.id} />
+      {view.me && rank !== null && board.length > 1 && (
+        <ShareBar label={rank === 1 ? 'Share your win' : 'Share your result'} message={partyShare(city, rank, board.length, view.me.score)} card={{
+          place: city.name.split(',')[0], eyebrow: rank === 1 ? 'Party winner' : `Finished #${rank} of ${board.length}`,
+          big: view.me.score.toLocaleString('en-US'), line: rank === 1 ? 'points · 1st place' : 'points',
+        }} />
+      )}
       <p className="err" role="alert">{error}</p>
       {view.is_host
         ? <Button variant="hot" onClick={onRematch}>Play again</Button>

@@ -17,6 +17,7 @@ import { RunPage } from './modes/RunPage'
 import { ChallengeHome } from './modes/ChallengeHome'
 import { ChallengeNew } from './modes/ChallengeNew'
 import { ChallengePage } from './modes/ChallengePage'
+import { ShareLanding } from './modes/ShareLanding'
 
 export default function App() {
   return (
@@ -40,6 +41,7 @@ export default function App() {
           <Route path="challenge" element={<ChallengeHome />} />
           <Route path="challenge/new" element={<ChallengeNew />} />
           <Route path="c/:token" element={<ChallengePage />} />
+          <Route path="share" element={<ShareLanding />} />
           <Route path="join/:code" element={<HomePage />} />
           <Route path="play/:code" element={<PlayPage />} />
           <Route path="tv/:code" element={<TvPage />} />

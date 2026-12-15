@@ -5,6 +5,7 @@ import { useAuth } from '../lib/auth'
 import { useCity } from '../lib/city'
 import type { Challenge, Friend } from '../lib/types'
 import { copyLink, mailLink, shareLink, smsLink } from '../lib/runs'
+import { inviteText, inviteUrl } from '../lib/share'
 import { visitorInfo } from '../lib/visitor'
 import { Button } from '../ui/Button'
 import { ConsoleChoice, ConsoleLink, ConsoleList, ConsoleScreen, ConsoleSection, ConsoleStepper, type Option } from '../ui/console'
@@ -59,8 +60,8 @@ export function ChallengeNew() {
       const c = await api<Challenge>(`/cities/${city.slug}/challenges`, body)
       const here = `/${city.slug}/c/${c.token}`
       if (method) {
-        const link = `${window.location.origin}${here}`
-        const text = `${user?.name ?? 'A friend'} challenged you to a trivia match on Local Legends`
+        const link = inviteUrl(city.slug, c.token)
+        const text = inviteText(user?.name ?? 'A friend', city.name)
         if (method === 'copy') await copyLink(link)
         else if (method === 'share') await shareLink(link, text)
         else window.location.href = method === 'text' ? smsLink(text, link) : mailLink(text, link)

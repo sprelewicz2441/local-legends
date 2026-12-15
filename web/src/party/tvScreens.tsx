@@ -6,6 +6,7 @@ import { CountdownRing } from '../ui/CountdownRing'
 import { Leaderboard } from '../ui/Leaderboard'
 import { Podium } from '../ui/Podium'
 import { Chip } from '../ui/Chip'
+import { joinUrl } from '../lib/share'
 import { QrCode } from '../ui/QrCode'
 import { DoubleBanner } from '../ui/ScorePop'
 import { Awards } from './screens'
@@ -20,7 +21,7 @@ export function TvLobby({ view }: { view: View }) {
       <p className="dim">Join at <b style={{ color: 'var(--text)' }}>{link}</b> or scan</p>
       <div style={{ display: 'flex', gap: '4vw', alignItems: 'center', justifyContent: 'center' }}>
         <div className="code-big">{view.code}</div>
-        <QrCode value={`${window.location.origin}/${view.city_slug}/join/${view.code}`} size={Math.max(120, Math.min(300, window.innerWidth * 0.16))} />
+        <QrCode value={joinUrl(view.city_slug, view.code)} size={Math.max(120, Math.min(300, window.innerWidth * 0.16))} />
       </div>
       <div className="wrap" style={{ justifyContent: 'center' }}>
         {view.players?.map((p) => <Chip key={p.id} on={p.connected}>{p.name}</Chip>)}

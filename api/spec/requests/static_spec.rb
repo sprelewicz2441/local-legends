@@ -67,5 +67,37 @@ RSpec.describe "SPA fallback" do
       expect(response.body).to include("<loc>https://locallegends.fun/buffalo</loc>", "<loc>https://locallegends.fun/buffalo/challenge</loc>")
       expect(response.body).not_to include("rochester")
     end
+
+    context "link previews" do
+      it "names the score in a shared solo result and keeps the page out of search" do
+        get "/buffalo/share", params: { k: "solo", s: 1240, c: 7, t: 10, ref: "share-solo" }
+        expect(response.body).to include("<title>I scored 1,240 on Buffalo trivia. Can you beat it?</title>")
+        expect(response.body).to include("7 of 10 right")
+        expect(response.body).to include('property="og:title"')
+        expect(response.headers["X-Robots-Tag"]).to include("noindex")
+      end
+
+      it "describes party and match results, and ignores anything it does not recognise" do
+        get "/buffalo/share", params: { k: "party", r: 1, p: 8 }
+        expect(response.body).to include("I won a Buffalo trivia party")
+        get "/buffalo/share", params: { k: "party", r: 3, p: 8 }
+        expect(response.body).to include("I finished #3 of 8")
+        get "/buffalo/share", params: { k: "win", w: 2, l: 1 }
+        expect(response.body).to include("I beat a friend 2\u20131 at Buffalo trivia")
+        get "/buffalo/share", params: { k: "<script>", s: 5 }
+        expect(response.body).to include("<title>Local Legends</title>")
+        get "/buffalo/share", params: { k: "solo", s: "<img onerror=x>" }
+        expect(response.body).not_to include("onerror")
+      end
+
+      it "names the challenger on an invite link" do
+        creator = User.create!(email: "sam@example.com", display_name: "Sam")
+        challenge = Challenge.build_for(creator: creator, city: City.find_by!(slug: "buffalo"), params: {}).tap(&:save!)
+        get "/buffalo/c/#{challenge.token}"
+        expect(response.body).to include("<title>Sam challenged you to Buffalo trivia</title>")
+        get "/buffalo/c/nope"
+        expect(response.body).to include("<title>Local Legends</title>")
+      end
+    end
   end
 end

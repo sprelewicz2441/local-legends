@@ -45,6 +45,50 @@ class Seo
     tags.join("\n    ")
   end
 
+  SHARE_KINDS = %w[solo party win].freeze
+
+  # Link-preview page for a shared result: /:city/share?k=solo&s=1240&c=7&t=10 (see web/src/lib/share.ts).
+  # Only whitelisted kinds and clamped numbers ever reach the page, never free text, so a crafted link can't
+  # put words in anyone's mouth. Returns nil for anything unrecognised.
+  def self.share_page(city_name, params)
+    kind = params[:k].to_s
+    return nil unless SHARE_KINDS.include?(kind)
+    num = ->(key, max = 1_000_000) { (v = Integer(params[key].to_s, 10, exception: false)) && v.clamp(0, max) }
+    city = city_name.to_s.split(",").first
+    case kind
+    when "solo"
+      score, correct, total, limit = num.(:s), num.(:c, 1000), num.(:t, 1000), num.(:l, 3600)
+      return nil unless score
+      detail = limit&.positive? ? "#{correct} right in #{limit / 60}:#{format('%02d', limit % 60)}" : (correct && total ? "#{correct} of #{total} right" : nil)
+      [ "I scored #{ActiveSupport::NumberHelper.number_to_delimited(score)} on #{city} trivia. Can you beat it?",
+        [ detail, "Play #{city} trivia on Local Legends and see if you can top it." ].compact.join(". ") ]
+    when "party"
+      rank, players = num.(:r, 30), num.(:p, 30)
+      return nil unless rank&.positive? && players&.positive?
+      title = rank == 1 ? "I won a #{city} trivia party" : "I finished ##{rank} of #{players} at a #{city} trivia party"
+      [ "#{title} on Local Legends", "Host #{city} trivia for your friends: questions on the big screen, answers on everyone's phone." ]
+    when "win"
+      mine, theirs = num.(:w, 9), num.(:l, 9)
+      return nil unless mine && theirs
+      [ "I beat a friend #{mine}\u2013#{theirs} at #{city} trivia", "Head-to-head #{city} trivia on Local Legends, on your own time. Think you can do better? Challenge a friend." ]
+    end
+  end
+
+  def self.preview_head(title, description, path, query = nil)
+    esc = ERB::Util.method(:html_escape)
+    url = "#{BASE}#{path}#{query}"
+    [
+      "<title>#{esc.(title)}</title>",
+      %(<meta name="description" content="#{esc.(description)}" />),
+      %(<meta name="robots" content="noindex, nofollow" />),
+      %(<meta property="og:url" content="#{esc.(url)}" />),
+      %(<meta property="og:title" content="#{esc.(title)}" />),
+      %(<meta property="og:description" content="#{esc.(description)}" />),
+      %(<meta name="twitter:title" content="#{esc.(title)}" />),
+      %(<meta name="twitter:description" content="#{esc.(description)}" />)
+    ].join("\n    ")
+  end
+
   def self.noindex_head
     %(<title>Local Legends</title>\n    <meta name="robots" content="noindex, nofollow" />)
   end
