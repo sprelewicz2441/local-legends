@@ -7,6 +7,7 @@ import { copyLink, mailLink, saveRun, shareLink, smsLink } from '../lib/runs'
 import type { Challenge, ChallengeRound, RunView } from '../lib/types'
 import { visitorInfo } from '../lib/visitor'
 import { Button } from '../ui/Button'
+import { PlayOnce } from '../ui/PlayOnce'
 import { AccountBar } from './AccountBar'
 import { fmtTime, type InviteMethod } from './options'
 
@@ -139,6 +140,7 @@ export function ChallengePage() {
         <div className="dash">–</div>
         <div><b>{c.their_wins ?? 0}</b><span>{them}</span></div>
       </div>
+      {finished && <PlayOnce sound={!c.winner ? 'confirm' : youWon ? 'win' : 'lose'} />}
       {finished && <div className="pop">{c.winner ? (youWon ? 'You won the match!' : `${c.winner.name} won the match`) : 'The match ended level'}</div>}
       {c.status === 'cancelled' && <p className="dim" style={{ textAlign: 'center' }}>This challenge was cancelled.</p>}
       {c.status === 'expired' && <p className="dim" style={{ textAlign: 'center' }}>No one accepted in time, so this challenge expired.</p>}

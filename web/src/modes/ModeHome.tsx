@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import { useCity } from '../lib/city'
+import { play } from '../lib/sfx'
 import { ConsoleList } from '../ui/console'
 import { PartyIcon, SoloIcon, VersusIcon } from '../ui/menuIcons'
 import { AccountBar } from './AccountBar'
@@ -22,7 +23,7 @@ export function ModeHome() {
       <nav aria-label="Game modes">
         <ConsoleList label="Game modes">
           {items.map((m) => (
-            <Link key={m.to} className="c-row c-menu-item" data-console-row to={m.to}>
+            <Link key={m.to} className="c-row c-menu-item" data-console-row to={m.to} onClick={() => play('confirm')}>
               <span className="c-menu-icon">{m.icon}</span>
               <span className="c-menu-text"><b>{m.title}</b><span>{m.text}</span></span>
               <span className="c-menu-go" aria-hidden>›</span>

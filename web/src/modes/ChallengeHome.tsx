@@ -4,6 +4,7 @@ import { api } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useCity } from '../lib/city'
 import type { ChallengeSummary, MyGames } from '../lib/types'
+import { play } from '../lib/sfx'
 import { GamepadIcon } from '../ui/menuIcons'
 import { AccountBar } from './AccountBar'
 import { fmtTime } from './options'
@@ -41,7 +42,7 @@ export function ChallengeHome() {
   if (user === undefined) return <div className="screen center"><p className="dim">Loading…</p></div>
   const base = `/${city.slug}`
   const newGame = (
-    <Link className="c-row c-hero" to={user ? `${base}/challenge/new` : `${base}/signin?next=${encodeURIComponent(`${base}/challenge/new`)}`}>
+    <Link className="c-row c-hero" onClick={() => play('confirm')} to={user ? `${base}/challenge/new` : `${base}/signin?next=${encodeURIComponent(`${base}/challenge/new`)}`}>
       <span className="c-menu-icon"><GamepadIcon /></span>
       <span className="c-menu-text"><b>New game</b><span>Challenge a friend: rounds or timed</span></span>
       <span className="c-menu-go" aria-hidden>›</span>
@@ -63,7 +64,7 @@ export function ChallengeHome() {
   const mine = (games?.challenges ?? []).filter((c) => c.status === 'open' || c.status === 'active')
   const past = (games?.challenges ?? []).filter((c) => !(c.status === 'open' || c.status === 'active'))
   const Row = ({ c, invite }: { c: ChallengeSummary; invite?: boolean }) => (
-    <Link to={`${base}/c/${c.token}`} className={`c-row c-game${c.my_turn || invite ? ' turn' : ''}`}>
+    <Link to={`${base}/c/${c.token}`} onClick={() => play('select')} className={`c-row c-game${c.my_turn || invite ? ' turn' : ''}`}>
       <span className="c-label">{invite ? `${c.creator.name} challenged you` : `vs ${c.you === 'creator' ? c.opponent?.name ?? c.invited_name ?? 'a friend' : c.creator.name}`}</span>
       <span className="c-control dim">{invite ? 'Accept ›' : '›'}</span>
       <span className="c-sub">{invite ? rules(c) : line(c)}{!invite && ` · ${rules(c)}`}</span>

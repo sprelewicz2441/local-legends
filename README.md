@@ -59,6 +59,8 @@ straight to the next question, wrong answers cost nothing, and each right answer
 and challenges them directly (`friend_id`): the invite is emailed and shows under *Invites* in My games, and only they can
 accept it. Friend emails are never sent to clients, only names.
 
+**Sound**: console-style effects (cursor blip, A confirm, B back, screen swoosh, correct/wrong, last-seconds tick, win/lose fanfares) are synthesized live with the Web Audio API in `web/src/lib/sfx.ts`, with no audio files. Browsers allow sound only after a first tap or key press; a mute button sits in the corner and the choice is remembered.
+
 Setup screens use the console-style kit in `web/src/ui/console.tsx` (↑↓ move, ←→ change, Enter = A, Esc = B).
 
 Accounts are passwordless: enter an email, get a 6-digit code (or tap the link in the email). Solo and Challenge turns run on

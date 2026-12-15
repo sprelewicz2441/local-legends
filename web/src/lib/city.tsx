@@ -1,3 +1,4 @@
+import { SoundToggle } from '../ui/SoundToggle'
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react'
 import { Outlet, useParams } from 'react-router-dom'
 import { api } from './api'
@@ -34,5 +35,5 @@ export function CityLayout() {
 
   if (missing) return <div className="screen center"><h1>City not found</h1></div>
   if (!city) return <div className="screen center"><p className="dim">Loading…</p></div>
-  return <CityProvider city={city}><TitleSync name={city.name} /><Outlet /></CityProvider>
+  return <CityProvider city={city}><TitleSync name={city.name} /><SoundToggle /><Outlet /></CityProvider>
 }

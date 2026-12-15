@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { api, ApiError } from '../lib/api'
 import type { RunView } from '../lib/types'
+import { play } from '../lib/sfx'
 import { useRemaining } from '../lib/useRemaining'
 import { Button } from '../ui/Button'
 import { CategoryIcon } from '../ui/CategoryIcon'
@@ -50,6 +51,8 @@ function QuestionView({ run, offset, busy, error, onAnswer, onResync }: { run: R
   const remaining = useRemaining(run.deadline_at, offset)
   const asked = useRef(false)
   const open = !picked && remaining > 0 && !busy
+  const secsLeft = Math.ceil(remaining / 1000)
+  useEffect(() => { if (!picked && secsLeft > 0 && secsLeft <= 3) play('tick') }, [secsLeft, picked])
 
   // Out of time with no answer: after the server's grace period, ask it to close the question.
   useEffect(() => {
@@ -67,7 +70,7 @@ function QuestionView({ run, offset, busy, error, onAnswer, onResync }: { run: R
       <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{run.prompt}</h1>
       <div className="answers">
         {run.options?.map((o, i) => (
-          <button key={o} className={`ans${picked === o ? ' lock' : ''}`} aria-disabled={!open} onClick={() => { if (open) { setPicked(o); onAnswer(o) } }}>
+          <button key={o} className={`ans${picked === o ? ' lock' : ''}`} aria-disabled={!open} onClick={() => { if (open) { play('select'); setPicked(o); onAnswer(o) } }}>
             <i>{LETTERS[i]}</i>{o}
           </button>
         ))}
@@ -97,6 +100,10 @@ function TimedView({ run, offset, busy, error, onAnswer, onResync }: { run: RunV
   }, [over, onResync])
 
   const prev = run.previous
+  useEffect(() => { if (prev) play(prev.correct ? 'correct' : 'wrong') }, [prev])
+  const secsLeft = Math.ceil(remaining / 1000)
+  useEffect(() => { if (secsLeft > 0 && secsLeft <= 10) play('tick') }, [secsLeft])
+  useEffect(() => { if (over) play('timesup') }, [over])
   const low = remaining > 0 && remaining <= 10_000
   return (
     <div className="screen">
@@ -113,7 +120,7 @@ function TimedView({ run, offset, busy, error, onAnswer, onResync }: { run: RunV
       <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{run.prompt}</h1>
       <div className="answers">
         {run.options?.map((o, i) => (
-          <button key={o} className={`ans${picked === o ? ' lock' : ''}`} aria-disabled={!open} onClick={() => { if (open) { setPicked(o); onAnswer(o) } }}>
+          <button key={o} className={`ans${picked === o ? ' lock' : ''}`} aria-disabled={!open} onClick={() => { if (open) { play('select'); setPicked(o); onAnswer(o) } }}>
             <i>{LETTERS[i]}</i>{o}
           </button>
         ))}
@@ -126,6 +133,7 @@ function TimedView({ run, offset, busy, error, onAnswer, onResync }: { run: RunV
 
 function RevealView({ run, busy, error, onNext }: { run: RunView; busy: boolean; error: string; onNext: () => void }) {
   const r = run.result
+  useEffect(() => { play(r?.correct ? 'correct' : 'wrong') }, [r])
   return (
     <div className="screen">
       <div className="hud"><span>Q {run.index + 1}/{run.total}</span><span>{run.score} pts</span></div>

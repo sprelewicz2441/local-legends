@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
 import { useCity } from '../lib/city'
+import { play } from '../lib/sfx'
+import { PlayOnce } from '../ui/PlayOnce'
 import { loadBest, loadRun, recordBest } from '../lib/runs'
 import type { RunView } from '../lib/types'
 import { Button } from '../ui/Button'
@@ -19,7 +21,7 @@ export function RunPage() {
   const finished = (run: RunView) => {
     if (run.kind === 'challenge') {
       return (
-        <div className="screen">
+        <div className="screen"><PlayOnce sound="confirm" />
           <div className="hud" style={{ justifyContent: 'center' }}>{run.summary?.timed ? 'Time’s up!' : 'Turn complete'}</div>
           <div className="intro-title">{run.summary?.score}</div>
           <Result run={run} />
@@ -49,6 +51,7 @@ function SoloDone({ run, city }: { run: RunView; city: string }) {
   const [before] = useState(() => loadBest(city, limit)) // read once, before this result is saved
   const isBest = !before || (run.summary?.score ?? 0) > before.score
   useEffect(() => { recordBest(city, run) }, [city, run])
+  useEffect(() => { play(isBest ? 'win' : 'confirm') }, [isBest])
   return (
     <div className="screen">
       <div className="hud" style={{ justifyContent: 'center' }}>{limit ? 'Time’s up!' : 'Final score'}</div>

@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type KeyboardEvent, type ReactNode } from 'react'
+import { play } from '../lib/sfx'
 import './console.css'
 
 // A small kit for "console game" setup screens: a titled panel of option rows you step through with ‹ ›, a help line
@@ -20,18 +21,22 @@ export function ConsoleScreen({ eyebrow, title, onBack, backLabel = 'Back', prim
   const goBack = onBack
   const press = primary && !primary.disabled ? primary.onClick : undefined
 
+  useEffect(() => { play('swoosh') }, [title])
+
+  const back = useCallback(() => { if (goBack) { play('back'); goBack() } }, [goBack])
+  const go = useCallback(() => { if (press) { play('confirm'); press() } }, [press])
   useEffect(() => {
     const onKey = (e: globalThis.KeyboardEvent) => {
-      if (e.key === 'Escape' && goBack) { e.preventDefault(); goBack(); return }
+      if (e.key === 'Escape' && goBack) { e.preventDefault(); back(); return }
       if (e.key !== 'Enter' || !press) return
       const t = e.target as HTMLElement
       // Buttons and links handle Enter themselves; on a row, or in a text box, Enter means "A".
       if (t.closest('button, a') && !t.matches(ROW)) return
-      if (t.matches(`${ROW}, input, body`)) { e.preventDefault(); press() }
+      if (t.matches(`${ROW}, input, body`)) { e.preventDefault(); go() }
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [goBack, press])
+  }, [back, go, goBack, press])
 
   return (
     <div className="screen console">
@@ -46,9 +51,9 @@ export function ConsoleScreen({ eyebrow, title, onBack, backLabel = 'Back', prim
       <p className="c-hint" aria-live="polite">{hint || ' '}</p>
       <p className="err" role="alert">{error}</p>
       <footer className="c-prompts">
-        {goBack ? <button type="button" className="c-prompt back" onClick={goBack}><span className="c-glyph" aria-hidden>B</span>{backLabel}</button> : <span />}
+        {goBack ? <button type="button" className="c-prompt back" onClick={back}><span className="c-glyph" aria-hidden>B</span>{backLabel}</button> : <span />}
         {primary && (
-          <button type="button" className="c-prompt go" onClick={primary.onClick} disabled={primary.disabled}>
+          <button type="button" className="c-prompt go" onClick={go} disabled={primary.disabled}>
             {primary.label}<span className="c-glyph" aria-hidden>A</span>
           </button>
         )}
@@ -70,7 +75,7 @@ export function ConsoleList({ children, label, autoFocus = true }: { children: R
     const rows = [...(ref.current?.querySelectorAll<HTMLElement>(ROW) ?? [])]
     const i = rows.findIndex((r) => r === document.activeElement || r.contains(document.activeElement))
     const next = rows[i + (e.key === 'ArrowDown' ? 1 : -1)]
-    if (next) { e.preventDefault(); next.focus() }
+    if (next) { e.preventDefault(); next.focus(); play('move') }
   }
   return <div className="c-list" role="group" aria-label={label} ref={ref} onKeyDown={move}>{children}</div>
 }
@@ -92,7 +97,7 @@ export function ConsoleStepper<T extends string | number>({ label, hint, options
 }) {
   const onFocus = useFocusHint(hint)
   const i = Math.max(0, options.findIndex((o) => o.value === value))
-  const step = (d: number) => onChange(options[(i + d + options.length) % options.length].value)
+  const step = (d: number) => { play('select'); onChange(options[(i + d + options.length) % options.length].value) }
   const key = (e: KeyboardEvent) => {
     if (e.key === 'ArrowRight') { e.preventDefault(); step(1) }
     if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1) }
@@ -116,7 +121,7 @@ export function ConsoleStepper<T extends string | number>({ label, hint, options
 export function ConsoleLink({ label, value, hint, onClick }: { label: string; value: string; hint?: string; onClick: () => void }) {
   const onFocus = useFocusHint(hint)
   return (
-    <button type="button" className="c-row c-link" data-console-row onFocus={onFocus} onClick={() => { onFocus(); onClick() }}>
+    <button type="button" className="c-row c-link" data-console-row onFocus={onFocus} onClick={() => { onFocus(); play('confirm'); onClick() }}>
       <span className="c-label">{label}</span>
       <span className="c-control"><span className="c-value static">{value}</span><span className="c-arrow static" aria-hidden>›</span></span>
     </button>
@@ -145,7 +150,7 @@ export function ConsoleChoice({ selected, onSelect, children, hint, featured, ba
 }) {
   const onFocus = useFocusHint(hint)
   return (
-    <button type="button" role="radio" aria-checked={selected} data-console-row onFocus={onFocus} onClick={() => { onFocus(); onSelect() }}
+    <button type="button" role="radio" aria-checked={selected} data-console-row onFocus={onFocus} onClick={() => { onFocus(); play('select'); onSelect() }}
       className={`c-row c-choice${selected ? ' on' : ''}${featured ? ' featured' : ''}`}>
       <span className="c-radio" aria-hidden>{selected ? '✓' : ''}</span>
       <span className="c-choice-body">{children}</span>
@@ -157,7 +162,7 @@ export function ConsoleChoice({ selected, onSelect, children, hint, featured, ba
 /** A big square tile (categories). */
 export function ConsoleTile({ on, onClick, children }: { on: boolean; onClick: () => void; children: ReactNode }) {
   return (
-    <button type="button" className={`c-tile${on ? ' on' : ''}`} aria-pressed={on} onClick={onClick}>
+    <button type="button" className={`c-tile${on ? ' on' : ''}`} aria-pressed={on} onClick={() => { play('select'); onClick() }}>
       <span className="c-check" aria-hidden>{on ? '✓' : ''}</span>{children}
     </button>
   )
@@ -165,5 +170,5 @@ export function ConsoleTile({ on, onClick, children }: { on: boolean; onClick: (
 
 /** A small action button in a console screen's body (e.g. Select All). */
 export function ConsoleAction({ onClick, children, disabled }: { onClick: () => void; children: ReactNode; disabled?: boolean }) {
-  return <button type="button" className="c-action" onClick={onClick} disabled={disabled}>{children}</button>
+  return <button type="button" className="c-action" onClick={() => { play('confirm'); onClick() }} disabled={disabled}>{children}</button>
 }
