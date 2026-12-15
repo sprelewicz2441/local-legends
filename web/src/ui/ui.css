@@ -191,3 +191,7 @@ select.input { appearance: auto; }
 .t-toast .ok { color: var(--good); }
 .t-toast .miss { color: var(--bad); }
 @keyframes toast { 0% { opacity: 0; transform: translateY(6px); } 12% { opacity: 1; transform: none; } 75% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Invite options */
+.invite-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s2); }
+.invite-actions .btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; text-align: center; }

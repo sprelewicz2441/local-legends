@@ -38,4 +38,11 @@ export async function shareLink(url: string, text: string): Promise<'shared' | '
   try { await navigator.clipboard.writeText(url); return 'copied' } catch { return 'failed' }
 }
 
+/** A link that opens the Messages app with the invite already written (works on iPhone and Android). */
+export const smsLink = (text: string, url: string) => `sms:?&body=${encodeURIComponent(`${text} ${url}`)}`
+export const mailLink = (text: string, url: string) => `mailto:?subject=${encodeURIComponent('Trivia challenge')}&body=${encodeURIComponent(`${text}\n\n${url}`)}`
+export async function copyLink(url: string): Promise<boolean> {
+  try { await navigator.clipboard.writeText(url); return true } catch { return false }
+}
+
 export type { Challenge }

@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api, ApiError } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useCity } from '../lib/city'
-import { saveRun, shareLink } from '../lib/runs'
+import { copyLink, mailLink, saveRun, shareLink, smsLink } from '../lib/runs'
 import type { Challenge, ChallengeRound, RunView } from '../lib/types'
 import { visitorInfo } from '../lib/visitor'
 import { Button } from '../ui/Button'
@@ -86,8 +86,10 @@ export function ChallengePage() {
     saveRun({ id: run.id, token: run.token, back: here })
     nav(`/${city.slug}/run/${run.id}`)
   })
+  const inviteText = `${c.creator.name} challenged you to a trivia match on Local Legends`
+  const copy = () => act(async () => { setNote((await copyLink(link)) ? 'Link copied. Paste it anywhere.' : 'Could not copy. Select the link above instead.') })
   const share = () => act(async () => {
-    const r = await shareLink(link, `${c.creator.name} challenged you to a trivia match on Local Legends`)
+    const r = await shareLink(link, inviteText)
     if (r === 'copied') setNote('Link copied. Paste it in a text or message.')
   })
   const accept = () => act(async () => {
@@ -150,9 +152,14 @@ export function ChallengePage() {
       )}
       {c.status === 'open' && c.you === 'creator' && !c.invited_name && (
         <div className="card stack" style={{ textAlign: 'center' }}>
-          <p>Send this link to a friend:</p>
+          <p>Invite a friend. Send them this link:</p>
           <p className="dim" style={{ wordBreak: 'break-all' }}>{link}</p>
-          <Button variant="alt" onClick={share} disabled={busy}>Invite a friend</Button>
+          <div className="invite-actions">
+            <a className="btn primary" href={smsLink(inviteText, link)}>Text</a>
+            <Button variant="alt" onClick={share} disabled={busy}>Share…</Button>
+            <Button variant="alt" onClick={copy} disabled={busy}>Copy link</Button>
+            <a className="btn alt" href={mailLink(inviteText, link)}>Email</a>
+          </div>
           {c.invited_email && <p className="dim">We also emailed {c.invited_email}.</p>}
         </div>
       )}

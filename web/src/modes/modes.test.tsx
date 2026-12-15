@@ -169,7 +169,11 @@ describe('ChallengePage', () => {
       return { ...base, you: 'creator', my_turn: true, your_wins: 0, their_wins: 0, rounds: [round] }
     })
     renderAt('/buffalo/c/tok', routes)
-    expect(await screen.findByRole('button', { name: 'Invite a friend' })).toBeInTheDocument()
+    const text = await screen.findByRole('link', { name: 'Text' })
+    expect(text.getAttribute('href')).toMatch(/^sms:\?&body=.*%2Fbuffalo%2Fc%2F/)
+    expect(screen.getByRole('link', { name: 'Email' }).getAttribute('href')).toMatch(/^mailto:/)
+    expect(screen.getByRole('button', { name: 'Share…' })).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Copy link' })).toBeInTheDocument()
     expect(screen.getByText(/\/buffalo\/c\/tok/)).toBeInTheDocument()
     await userEvent.click(screen.getByRole('button', { name: 'Play round 1' }))
     expect(await screen.findByText('playing')).toBeInTheDocument()
