@@ -140,9 +140,16 @@ function RevealView({ run, busy, error, onNext }: { run: RunView; busy: boolean;
       <div className="hud"><span>Q {run.index + 1}/{run.total}</span><span>{run.score} pts</span></div>
       <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{run.prompt}</h1>
       <div className="answers">
-        {run.options?.map((o) => {
+        {run.options?.map((o, i) => {
           const cls = o === run.correct ? 'right' : o === r?.choice ? 'wrong' : 'dim'
-          return <div key={o} className={`ans ${cls}`} style={{ cursor: 'default' }}>{o}{o === r?.choice && <span style={{ marginLeft: 'auto' }}>YOU</span>}</div>
+          return (
+            <div key={o} className={`ans ${cls}`} style={{ cursor: 'default' }}>
+              <i>{LETTERS[i]}</i>{o}
+              {o === r?.choice && <span className="you">YOU</span>}
+              {o === run.correct && <span className="mk" aria-label="correct answer">✓</span>}
+              {o !== run.correct && o === r?.choice && <span className="mk" aria-label="your answer, wrong">✗</span>}
+            </div>
+          )
         })}
       </div>
       {r?.correct ? <ScorePop base={r.base} bonus={r.bonus} streakBonus={r.streak_bonus} multiplier={r.multiplier} streak={r.streak} /> : <div className="pop miss">{r?.choice ? 'Not quite' : 'No answer'}</div>}

@@ -8,6 +8,8 @@
   --r-sm: 10px; --r-md: 16px; --r-lg: 24px;
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
   --tap: 56px;
+  --font-title: 'Cinzel', 'Trajan Pro', Georgia, serif;
+  --gold: linear-gradient(180deg, #fff1b8 0%, var(--c-highlight) 48%, #c98f1f 100%);
   --font-display: 'Chakra Petch', system-ui, sans-serif;
   --font-body: 'Inter Variable', 'Inter', system-ui, -apple-system, sans-serif;
 }

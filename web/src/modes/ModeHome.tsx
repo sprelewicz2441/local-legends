@@ -3,6 +3,7 @@ import { useCity } from '../lib/city'
 import { play } from '../lib/sfx'
 import { ConsoleList } from '../ui/console'
 import { PartyIcon, SoloIcon, VersusIcon } from '../ui/menuIcons'
+import { Wordmark } from '../ui/Wordmark'
 import { AccountBar } from './AccountBar'
 
 /** The front door: pick how you want to play. A console-style main menu (↑ ↓ to move, Enter to choose). */
@@ -17,8 +18,7 @@ export function ModeHome() {
   return (
     <div className="screen console">
       <AccountBar />
-      <div className="logo" style={{ marginTop: 8 }}>Local<br /><span>Legends</span></div>
-      <div className="hud" style={{ justifyContent: 'center' }}>{city.name}</div>
+      <Wordmark city={city.name} />
       <div className="grow" />
       <nav aria-label="Game modes">
         <ConsoleList label="Game modes">

@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { useParams } from 'react-router-dom'
 import { useRoom } from '../lib/useRoom'
 import { TvFinal, TvIntro, TvLobby, TvQuestion, TvReveal } from './tvScreens'
@@ -7,6 +8,8 @@ import { TvFinal, TvIntro, TvLobby, TvQuestion, TvReveal } from './tvScreens'
 export function TvPage() {
   const code = (useParams().code ?? '').toUpperCase()
   const { view, rejected, offset } = useRoom(code)
+  // Lets the stylesheet quiet the backdrop while questions are on the big screen.
+  useEffect(() => { document.body.classList.add('is-tv'); return () => document.body.classList.remove('is-tv') }, [])
   if (rejected) return <div className="screen center"><h1>Room not found</h1></div>
   if (!view) return <div className="screen center"><p className="dim">Connecting…</p></div>
   return (

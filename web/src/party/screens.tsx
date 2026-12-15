@@ -103,9 +103,16 @@ export function RevealScreen({ view, offset }: { view: View; offset: number }) {
       <div className="hud"><span>Q {(view.index ?? 0) + 1}/{view.total}</span><span>{view.last ? 'Final results next' : `Next in ${Math.ceil(remaining / 1000)}`}</span></div>
       <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{view.prompt}</h1>
       <div className="answers">
-        {view.options?.map((o) => {
+        {view.options?.map((o, i) => {
           const cls = o === view.correct ? 'right' : o === r?.choice ? 'wrong' : 'dim'
-          return <div key={o} className={`ans ${cls}`} style={{ cursor: 'default' }}>{o}{o === r?.choice && <span style={{ marginLeft: 'auto' }}>YOU</span>}</div>
+          return (
+            <div key={o} className={`ans ${cls}`} style={{ cursor: 'default' }}>
+              <i>{LETTERS[i]}</i>{o}
+              {o === r?.choice && <span className="you">YOU</span>}
+              {o === view.correct && <span className="mk" aria-label="correct answer">✓</span>}
+              {o !== view.correct && o === r?.choice && <span className="mk" aria-label="your answer, wrong">✗</span>}
+            </div>
+          )
         })}
       </div>
       <PlayOnce sound={r?.correct ? 'correct' : 'wrong'} />
