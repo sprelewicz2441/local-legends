@@ -43,12 +43,12 @@ Override the model with `QUESTION_MODEL` / `QUESTION_EFFORT` (defaults: `claude-
 
 ## Deploy (Render)
 
-`render.yaml` defines everything: one web service (Rails serves the API, Action Cable and the built React app), Postgres, and a Redis-compatible key-value store.
+`render.yaml` defines a free web service (Rails serves the API, Action Cable and the built React app) and a free Redis-compatible key-value store. Postgres is on Neon (free): create a project there and paste its pooled connection string into the service's `DATABASE_URL` env var. The deploy seeds the approved question bank from `db/seeds/approved_questions.json`; refresh it with `bin/rails questions:export_approved` and commit.
 
 1. Push this repo to GitHub.
 2. Render dashboard -> New -> Blueprint -> pick the repo. Render reads `render.yaml`, creates the three resources and generates `SECRET_KEY_BASE`.
 3. First deploy runs `api/bin/render-build.sh`: builds the React app, copies it into Rails (`api/public/assets`, `api/spa/index.html`), installs gems, migrates and seeds Buffalo + topics. Production does **not** get the dev placeholder questions; approve real ones in the admin area.
-4. Open the `onrender.com` URL. For `locallegends.me`: add it under the service's Custom Domains, then add the DNS records Render shows. Wildcard subdomains (`buffalo.locallegends.me`) can be added the same way later.
+4. Open the `onrender.com` URL. For `locallegends.fun`: add it under the service's Custom Domains, then add the DNS records Render shows. Wildcard subdomains (`buffalo.locallegends.fun`) can be added the same way later.
 
 Important constraints:
 - **Keep a single web instance** (`numInstances: 1`, `WEB_CONCURRENCY=1`). Each live game's clock runs in a thread inside the web process. If the process restarts mid-game, play resumes when a player or the shared screen reconnects.

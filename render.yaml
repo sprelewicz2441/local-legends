@@ -1,11 +1,15 @@
-# Render Blueprint: one web service (Rails API + built React app), Postgres, Redis-compatible key-value store.
+# Render Blueprint: one free web service (Rails API + built React app) and a free Redis-compatible
+# key-value store. Postgres lives on Neon (free, does not expire), so DATABASE_URL is set by hand in the
+# Render dashboard; Render's own free Postgres is deleted after 30 days.
+#
 # NOTE: run a SINGLE web instance. Live game clocks run inside the web process (see README).
+# Free web services spin down after 15 minutes without traffic (about a minute to wake up), and the free
+# key-value store is in-memory only, so game state does not survive a restart. Fine for a hobby launch.
 services:
   - type: web
     name: local-legends
     runtime: ruby
-    plan: starter
-    numInstances: 1
+    plan: free
     buildCommand: bash api/bin/render-build.sh
     startCommand: cd api && bundle exec puma -C config/puma.rb
     healthCheckPath: /up
@@ -25,21 +29,15 @@ services:
       - key: SECRET_KEY_BASE
         generateValue: true
       - key: DATABASE_URL
-        fromDatabase:
-          name: local-legends-db
-          property: connectionString
+        sync: false   # Neon pooled connection string, set in the Render dashboard
       - key: REDIS_URL
         fromService:
           type: keyvalue
           name: local-legends-redis
           property: connectionString
 
-databases:
-  - name: local-legends-db
-    plan: basic-256mb
-
 keyValueStores:
   - name: local-legends-redis
-    plan: starter
+    plan: free
     maxmemoryPolicy: noeviction
     ipAllowList: []   # internal connections only
