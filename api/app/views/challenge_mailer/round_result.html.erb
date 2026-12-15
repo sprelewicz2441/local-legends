@@ -1,0 +1,3 @@
+<p>Round <%= @round.number %> is done: <%= @round.winner ? "#{@round.winner.display_name} took it" : "it was a draw" %>.</p>
+<p>Match score: <b><%= @challenge.creator.display_name %> <%= @challenge.creator_wins %> - <%= @challenge.opponent_wins %> <%= @challenge.opponent.display_name %></b></p>
+<p><a href="<%= @link %>">Play the next round</a></p>

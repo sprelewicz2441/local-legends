@@ -54,7 +54,19 @@ Rails.application.configure do
   # config.action_mailer.raise_delivery_errors = false
 
   # Set host to be used by links generated in mailer templates.
-  config.action_mailer.default_url_options = { host: "example.com" }
+  config.action_mailer.default_url_options = { host: URI.parse(ENV.fetch("APP_URL", "https://locallegends.fun")).host, protocol: "https" }
+
+  # Email (sign-in codes, challenge invites and turn alerts) goes through any SMTP provider, e.g. Resend:
+  # SMTP_ADDRESS=smtp.resend.com, SMTP_USERNAME=resend, SMTP_PASSWORD=<API key>, MAIL_FROM="Local Legends <no-reply@locallegends.fun>".
+  # Without SMTP_PASSWORD, email sign-in reports itself unavailable rather than failing silently.
+  config.x.email_enabled = ENV["SMTP_PASSWORD"].present?
+  config.action_mailer.delivery_method = :smtp
+  config.action_mailer.raise_delivery_errors = false # delivery runs in a background job; failures are logged
+  config.action_mailer.smtp_settings = {
+    address: ENV.fetch("SMTP_ADDRESS", "smtp.resend.com"), port: ENV.fetch("SMTP_PORT", "587").to_i,
+    user_name: ENV.fetch("SMTP_USERNAME", "resend"), password: ENV["SMTP_PASSWORD"],
+    authentication: :plain, enable_starttls_auto: true
+  }
 
   # Specify outgoing SMTP server. Remember to add smtp/* credentials via bin/rails credentials:edit.
   # config.action_mailer.smtp_settings = {

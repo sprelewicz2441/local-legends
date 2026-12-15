@@ -1,0 +1,4 @@
+<%= @challenge.winner ? "#{@challenge.winner.display_name} won the match" : "The match ended level" %>.
+Final: <%= @challenge.creator.display_name %> <%= @challenge.creator_wins %> - <%= @challenge.opponent_wins %> <%= @challenge.opponent.display_name %>
+
+Rematch? <%= @link %>

@@ -15,7 +15,22 @@ Rails.application.routes.draw do
         resources :batches, only: %i[index show create]
         get "metrics", to: "metrics#show"
       end
+      post "auth/code", to: "auth#request_code"
+      post "auth/verify", to: "auth#verify"
+      resource :me, only: %i[show update], controller: "me" do
+        get :games
+      end
+      get "challenges/:token", to: "challenges#show"
+      post "challenges/:token/accept", to: "challenges#accept"
+      post "challenges/:token/cancel", to: "challenges#cancel"
+      post "challenges/:token/nudge", to: "challenges#nudge"
+      post "challenges/:token/rounds/:number/start", to: "challenges#start_turn"
+      get "runs/:id", to: "runs#show"
+      post "runs/:id/answer", to: "runs#answer"
+      post "runs/:id/next", to: "runs#advance"
       scope "cities/:city_slug" do
+        post "solo", to: "runs#create_solo"
+        post "challenges", to: "challenges#create"
         post "rooms", to: "rooms#create"
         get "rooms/:code", to: "rooms#show"
         post "rooms/:code/players", to: "rooms#join"

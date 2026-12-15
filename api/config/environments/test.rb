@@ -35,6 +35,7 @@ Rails.application.configure do
 
   # Set host to be used by links generated in mailer templates.
   config.action_mailer.default_url_options = { host: "example.com" }
+  config.x.email_enabled = true
 
   # Print deprecation notices to the stderr.
   config.active_support.deprecation = :stderr

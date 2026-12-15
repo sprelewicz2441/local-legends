@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_14_200001) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_100002) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -20,6 +20,53 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_200001) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_admin_users_on_email", unique: true
+  end
+
+  create_table "challenge_rounds", force: :cascade do |t|
+    t.bigint "challenge_id", null: false
+    t.integer "number", null: false
+    t.jsonb "question_ids", default: [], null: false
+    t.string "status", default: "open", null: false
+    t.datetime "deadline_at"
+    t.bigint "winner_id"
+    t.datetime "resolved_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["challenge_id", "number"], name: "index_challenge_rounds_on_challenge_id_and_number", unique: true
+    t.index ["challenge_id"], name: "index_challenge_rounds_on_challenge_id"
+    t.index ["winner_id"], name: "index_challenge_rounds_on_winner_id"
+  end
+
+  create_table "challenges", force: :cascade do |t|
+    t.string "token", null: false
+    t.bigint "city_id", null: false
+    t.bigint "creator_id", null: false
+    t.bigint "opponent_id"
+    t.string "invited_email"
+    t.string "status", default: "open", null: false
+    t.string "format", default: "rounds", null: false
+    t.integer "rounds_total", default: 3, null: false
+    t.integer "questions_per_round", default: 5, null: false
+    t.string "difficulty", default: "mixed", null: false
+    t.jsonb "topic_slugs", default: [], null: false
+    t.integer "turn_hours", default: 24, null: false
+    t.integer "creator_wins", default: 0, null: false
+    t.integer "opponent_wins", default: 0, null: false
+    t.bigint "winner_id"
+    t.datetime "accepted_at"
+    t.datetime "finished_at"
+    t.datetime "last_nudged_at"
+    t.jsonb "creator_visitor", default: {}, null: false
+    t.jsonb "opponent_visitor", default: {}, null: false
+    t.bigint "game_session_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["city_id"], name: "index_challenges_on_city_id"
+    t.index ["creator_id"], name: "index_challenges_on_creator_id"
+    t.index ["opponent_id"], name: "index_challenges_on_opponent_id"
+    t.index ["status"], name: "index_challenges_on_status"
+    t.index ["token"], name: "index_challenges_on_token", unique: true
+    t.index ["winner_id"], name: "index_challenges_on_winner_id"
   end
 
   create_table "cities", force: :cascade do |t|
@@ -108,6 +155,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_200001) do
     t.index ["city_id"], name: "index_generation_batches_on_city_id"
   end
 
+  create_table "login_codes", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "code_digest", null: false
+    t.datetime "expires_at", null: false
+    t.integer "attempts", default: 0, null: false
+    t.datetime "used_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_login_codes_on_email"
+  end
+
   create_table "question_topics", force: :cascade do |t|
     t.bigint "question_id", null: false
     t.bigint "topic_id", null: false
@@ -141,6 +199,34 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_200001) do
     t.index ["city_id"], name: "index_questions_on_city_id"
   end
 
+  create_table "runs", force: :cascade do |t|
+    t.string "token", null: false
+    t.string "kind", null: false
+    t.bigint "user_id"
+    t.bigint "city_id", null: false
+    t.bigint "challenge_round_id"
+    t.jsonb "question_ids", default: [], null: false
+    t.jsonb "answers", default: [], null: false
+    t.string "phase", default: "question", null: false
+    t.integer "position", default: 0, null: false
+    t.datetime "question_started_at"
+    t.jsonb "settings", default: {}, null: false
+    t.jsonb "visitor", default: {}, null: false
+    t.integer "score", default: 0, null: false
+    t.integer "correct_count", default: 0, null: false
+    t.bigint "total_ms", default: 0, null: false
+    t.datetime "finished_at"
+    t.bigint "game_session_id"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["challenge_round_id", "user_id"], name: "index_runs_on_challenge_round_id_and_user_id", unique: true, where: "(challenge_round_id IS NOT NULL)"
+    t.index ["challenge_round_id"], name: "index_runs_on_challenge_round_id"
+    t.index ["city_id"], name: "index_runs_on_city_id"
+    t.index ["token"], name: "index_runs_on_token", unique: true
+    t.index ["user_id", "kind", "finished_at"], name: "index_runs_on_user_id_and_kind_and_finished_at"
+    t.index ["user_id"], name: "index_runs_on_user_id"
+  end
+
   create_table "topics", force: :cascade do |t|
     t.string "slug", null: false
     t.string "name", null: false
@@ -151,6 +237,21 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_200001) do
     t.index ["slug"], name: "index_topics_on_slug", unique: true
   end
 
+  create_table "users", force: :cascade do |t|
+    t.string "email", null: false
+    t.string "display_name", null: false
+    t.datetime "last_seen_at"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["email"], name: "index_users_on_email", unique: true
+  end
+
+  add_foreign_key "challenge_rounds", "challenges", on_delete: :cascade
+  add_foreign_key "challenge_rounds", "users", column: "winner_id"
+  add_foreign_key "challenges", "cities"
+  add_foreign_key "challenges", "users", column: "creator_id"
+  add_foreign_key "challenges", "users", column: "opponent_id"
+  add_foreign_key "challenges", "users", column: "winner_id"
   add_foreign_key "game_players", "game_sessions", on_delete: :cascade
   add_foreign_key "game_sessions", "cities"
   add_foreign_key "generation_batches", "cities"
@@ -158,4 +259,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_14_200001) do
   add_foreign_key "question_topics", "topics"
   add_foreign_key "questions", "cities"
   add_foreign_key "questions", "generation_batches", column: "batch_id"
+  add_foreign_key "runs", "challenge_rounds", on_delete: :cascade
+  add_foreign_key "runs", "cities"
+  add_foreign_key "runs", "users"
 end
