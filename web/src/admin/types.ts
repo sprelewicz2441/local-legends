@@ -55,6 +55,7 @@ export const DIFFICULTY_LABEL: Record<number, string> = { 1: 'Easy', 2: 'Medium'
 export interface Ranked { label: string; count: number }
 export interface Breakdown { top: Ranked[]; unknown: number }
 export interface MetricsGame {
+  format: string; time_limit_s: number | null; difficulty: string
   id: number; city: string; code: string; mode: string; status: 'lobby' | 'in_progress' | 'finished'; created_at: string
   duration_s: number | null; players: number; bots: number; questions: number; top_score: number | null; avg_score: number | null
   winner: string | null; winner_score: number | null; tied: boolean; accuracy: number | null
@@ -62,7 +63,7 @@ export interface MetricsGame {
   from_buffalo: boolean; source: string | null; device: string | null
 }
 export interface Metrics {
-  range: { days: number | null; since: string | null; zone: string; city: string | null }
+  range: { days: number | null; since: string | null; zone: string; city: string | null; mode: string | null }
   totals: {
     games_created: number; games_started: number; games_finished: number; completion_rate: number | null; start_rate: number | null
     players: number; avg_players_per_game: number | null; avg_score: number | null; avg_top_score: number | null
@@ -73,6 +74,7 @@ export interface Metrics {
   weekdays: number[]
   countries: Breakdown; regions: Breakdown; cities: Breakdown; timezones: Breakdown
   sources: Breakdown; referrers: Breakdown; devices: Breakdown; modes: Breakdown
+  formats: Breakdown; time_limits: Breakdown; difficulties: Breakdown
   origin: { from_buffalo: number; elsewhere: number }
   recent_games: MetricsGame[]
 }

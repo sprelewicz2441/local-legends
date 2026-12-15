@@ -178,4 +178,31 @@ RSpec.describe "Admin metrics API" do
     expect(response.parsed_body["totals"]["games_created"]).to eq 1
     expect(response.parsed_body["daily"].first["date"]).to eq 90.days.ago.in_time_zone("America/New_York").to_date.iso8601
   end
+
+  it "breaks games down by format, time limit and difficulty, and filters by mode" do
+    game(created_at: 1.day.ago)                                                               # party: rounds, mixed
+    game(created_at: 1.day.ago, mode: "solo", settings: { "format" => "timed", "time_limit_s" => 90, "difficulty" => "hard" })
+    game(created_at: 1.day.ago, mode: "solo", settings: { "format" => "timed", "time_limit_s" => 60, "difficulty" => "hard" })
+    game(created_at: 1.day.ago, mode: "challenge", settings: { "format" => "rounds", "difficulty" => "easy" })
+
+    get "/api/v1/admin/metrics", params: { days: 30 }, headers: h
+    b = response.parsed_body
+    expect(b["formats"]["top"]).to eq [{ "label" => "rounds", "count" => 2 }, { "label" => "timed", "count" => 2 }]
+    expect(b["time_limits"]["top"]).to eq [{ "label" => "60 s", "count" => 1 }, { "label" => "90 s", "count" => 1 }]
+    expect(b["difficulties"]["top"].to_h { [_1["label"], _1["count"]] }).to eq("hard" => 2, "easy" => 1, "mixed" => 1)
+    expect(b["recent_games"].find { _1["mode"] == "solo" }).to include("format" => "timed", "difficulty" => "hard")
+    expect(b["recent_games"].find { _1["mode"] == "party" }).to include("format" => "rounds", "difficulty" => "mixed", "time_limit_s" => nil)
+
+    get "/api/v1/admin/metrics", params: { days: 30, mode: "solo" }, headers: h
+    b = response.parsed_body
+    expect(b["range"]["mode"]).to eq "solo"
+    expect(b["totals"]["games_created"]).to eq 2
+    expect(b["formats"]["top"]).to eq [{ "label" => "timed", "count" => 2 }]
+    expect(b["modes"]["top"].sum { _1["count"] }).to eq 4 # the mode chart still shows everything
+
+    get "/api/v1/admin/metrics", params: { days: 30, mode: "party" }, headers: h
+    expect(response.parsed_body["totals"]["games_created"]).to eq 1
+    get "/api/v1/admin/metrics", params: { days: 30, mode: "bogus" }, headers: h
+    expect(response.parsed_body["totals"]["games_created"]).to eq 4
+  end
 end

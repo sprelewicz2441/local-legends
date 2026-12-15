@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { adminApi } from './adminApi'
 import type { Breakdown, Metrics, MetricsGame } from './types'
 
+const MODES = [{ v: '', t: 'All modes' }, { v: 'party', t: 'Party' }, { v: 'solo', t: 'Solo' }, { v: 'challenge', t: 'Challenge' }]
+const modeLabel = (g: MetricsGame) => [g.mode, g.format === 'timed' ? `timed ${g.time_limit_s ?? ''}s` : null].filter(Boolean).join(' · ')
 const RANGES = [{ v: '7', t: 'Last 7 days' }, { v: '30', t: 'Last 30 days' }, { v: '90', t: 'Last 90 days' }, { v: 'all', t: 'All time' }]
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
 const pct = (n: number | null) => (n == null ? '—' : `${Math.round(n * 100)}%`)
@@ -47,15 +49,16 @@ function Columns({ title, values, labels, tip }: { title: string; values: number
 
 export function MetricsPage() {
   const [days, setDays] = useState('30')
+  const [mode, setMode] = useState('')
   const [data, setData] = useState<Metrics | null>(null)
   const [error, setError] = useState('')
 
   useEffect(() => {
     let live = true
     setError('')
-    adminApi<Metrics>(`/metrics?days=${days}`).then((m) => { if (live) setData(m) }).catch((e) => { if (live) setError((e as Error).message) })
+    adminApi<Metrics>(`/metrics?days=${days}${mode ? `&mode=${mode}` : ''}`).then((m) => { if (live) setData(m) }).catch((e) => { if (live) setError((e as Error).message) })
     return () => { live = false }
-  }, [days])
+  }, [days, mode])
 
   const t = data?.totals
   const zone = data?.range.zone ?? 'America/New_York'
@@ -66,6 +69,7 @@ export function MetricsPage() {
     <div className="stack">
       <div className="card wrap filters">
         <select className="input" aria-label="Date range" value={days} onChange={(e) => setDays(e.target.value)}>{RANGES.map((r) => <option key={r.v} value={r.v}>{r.t}</option>)}</select>
+        <select className="input" aria-label="Game mode" value={mode} onChange={(e) => setMode(e.target.value)}>{MODES.map((r) => <option key={r.v} value={r.v}>{r.t}</option>)}</select>
         <span className="dim">Times are Buffalo time (ET). Players are people, not bots.</span>
       </div>
       <p className="err" role="alert">{error}</p>
@@ -98,6 +102,9 @@ export function MetricsPage() {
             <Bars title="Referring site" data={data.referrers} />
             <Bars title="Device" data={data.devices} />
             <Bars title="Game mode" data={data.modes} />
+            <Bars title="Format (rounds or timed)" data={data.formats} empty="No games yet." />
+            <Bars title="Time limit (timed games)" data={data.time_limits} empty="No timed games yet." />
+            <Bars title="Difficulty" data={data.difficulties} empty="No games yet." />
           </div>
           <p className="dim">Location needs Cloudflare's visitor-location headers; where they're missing it shows as unknown and the time zone is the fallback.</p>
 
@@ -110,7 +117,7 @@ export function MetricsPage() {
                 <div key={g.id} className="grow-r" role="row">
                   <span>{when(g.created_at, zone)}</span>
                   <span>{place(g)}{g.from_buffalo && <span className="badge ok">Buffalo</span>}{g.source && <span className="badge">{g.source}</span>}</span>
-                  <span>{g.mode}</span><span>{g.players}{g.bots ? ` +${g.bots} bots` : ''}</span>
+                  <span>{modeLabel(g)}</span><span>{g.players}{g.bots ? ` +${g.bots} bots` : ''}</span>
                   <span>{g.winner ? `${g.winner}${g.tied ? ' (tie)' : ''}` : '—'}</span><span>{num(g.top_score)}</span><span>{mins(g.duration_s)}</span>
                   <span className={g.status === 'finished' ? 'ok' : 'dim'}>{g.status.replace('_', ' ')}</span>
                 </div>
