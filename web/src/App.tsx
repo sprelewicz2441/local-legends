@@ -9,9 +9,18 @@ import { GeneratePage } from './admin/GeneratePage'
 import { ReviewPage } from './admin/ReviewPage'
 import { LibraryPage } from './admin/LibraryPage'
 import { MetricsPage } from './admin/MetricsPage'
+import { AuthProvider } from './lib/auth'
+import { ModeHome } from './modes/ModeHome'
+import { SignInPage } from './modes/SignInPage'
+import { SoloPage } from './modes/SoloPage'
+import { RunPage } from './modes/RunPage'
+import { ChallengeHome } from './modes/ChallengeHome'
+import { ChallengeNew } from './modes/ChallengeNew'
+import { ChallengePage } from './modes/ChallengePage'
 
 export default function App() {
   return (
+    <AuthProvider>
     <BrowserRouter>
       <Routes>
         <Route path="/" element={<Navigate to="/buffalo" replace />} />
@@ -23,7 +32,14 @@ export default function App() {
           <Route path="metrics" element={<MetricsPage />} />
         </Route>
         <Route path="/:citySlug" element={<CityLayout />}>
-          <Route index element={<HomePage />} />
+          <Route index element={<ModeHome />} />
+          <Route path="party" element={<HomePage />} />
+          <Route path="signin" element={<SignInPage />} />
+          <Route path="solo" element={<SoloPage />} />
+          <Route path="run/:id" element={<RunPage />} />
+          <Route path="challenge" element={<ChallengeHome />} />
+          <Route path="challenge/new" element={<ChallengeNew />} />
+          <Route path="c/:token" element={<ChallengePage />} />
           <Route path="join/:code" element={<HomePage />} />
           <Route path="play/:code" element={<PlayPage />} />
           <Route path="tv/:code" element={<TvPage />} />
@@ -31,5 +47,6 @@ export default function App() {
         {import.meta.env.DEV && <Route path="/dev/bots" element={<BotsPage />} />}
       </Routes>
     </BrowserRouter>
+    </AuthProvider>
   )
 }

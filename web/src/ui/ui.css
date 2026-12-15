@@ -154,3 +154,27 @@ select.input { appearance: auto; }
 .grow-h { color: var(--text-dim); text-transform: uppercase; letter-spacing: .05em; font-size: 11px; border-bottom: 1px solid #2b3768; }
 .grow-r { border-bottom: 1px solid #1c2548; }
 .grow-r .ok { color: var(--good); } .dim { color: var(--text-dim); }
+
+/* Modes, accounts, runs, challenges */
+.acct { display: flex; gap: var(--s4); justify-content: flex-end; align-items: center; min-height: 28px; font-size: 14px; flex-wrap: wrap; }
+.acct a, .acct .link { color: var(--text-dim); }
+.acct-edit { display: flex; gap: var(--s2); align-items: center; flex-wrap: wrap; }
+.acct-edit .input { width: 150px; padding: 6px 10px; font-size: 14px; min-height: 0; }
+.modes { display: grid; gap: var(--s3); }
+.mode { display: grid; gap: 4px; text-decoration: none; color: var(--text); padding: var(--s4); }
+.mode b { font-family: var(--font-display); text-transform: uppercase; letter-spacing: .06em; font-size: 22px; color: var(--c-highlight); }
+.mode span { color: var(--text-dim); }
+.mode:active { transform: scale(.99); }
+.row-link { display: grid; gap: 2px; text-decoration: none; color: var(--text); }
+.row-link.turn { border-color: var(--c-highlight); }
+.scoreboard { display: flex; align-items: center; justify-content: space-around; text-align: center; }
+.scoreboard div { display: grid; }
+.scoreboard b { font-family: var(--font-display); font-size: 48px; color: var(--c-highlight); }
+.scoreboard span { color: var(--text-dim); font-size: 14px; }
+.scoreboard .dash { font-size: 32px; color: var(--text-dim); }
+.rounds { list-style: none; padding: 0; display: grid; gap: var(--s2); }
+.round { display: grid; gap: 2px; padding: var(--s3) var(--s4); }
+.recap { list-style: none; padding: 0; display: grid; gap: 8px; }
+.recap li { display: grid; gap: 2px; padding-left: 10px; border-left: 3px solid var(--bad); }
+.recap li.ok { border-color: var(--good); }
+.rq2 { font-size: 15px; }

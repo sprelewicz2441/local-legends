@@ -40,3 +40,38 @@ export interface View {
 }
 
 export interface RoomSession { code: string; player_id: string; token: string; name: string; is_host: boolean }
+
+// ---- Solo and Challenge runs ----
+export interface RunResult { choice: string | null; correct: boolean; ms: number; points: number; base: number; bonus: number }
+export interface RunSummary {
+  score: number; correct_count: number; total: number; total_ms: number
+  answers: { prompt: string; correct_answer: string; choice: string | null; correct: boolean; points: number }[]
+}
+/** One person's progress through a fixed list of questions. Question-phase views never carry the answer. */
+export interface RunView {
+  id: number; token: string; kind: 'solo' | 'challenge'; phase: 'question' | 'reveal' | 'finished'
+  server_now: number; index: number; total: number; score: number; correct_count: number; question_ms: number
+  prompt?: string; options?: string[]; topics?: QuestionTopic[]; difficulty?: number; deadline_at?: number
+  correct?: string; explanation?: string | null; source_url?: string | null; last?: boolean; result?: RunResult
+  summary?: RunSummary
+}
+
+export interface Person { id: number; name: string }
+export interface ChallengeRound {
+  number: number; status: 'open' | 'done'; deadline_at: string | null; winner_id: number | null
+  you_done: boolean; you_started: boolean; they_done: boolean
+  your_score: number | null; their_score: number | null; your_correct: number | null; their_correct: number | null; total: number
+}
+export interface Challenge {
+  token: string; status: 'open' | 'active' | 'finished' | 'cancelled' | 'expired'; city_slug: string; format: string
+  rounds_total: number; questions_per_round: number; difficulty: string; topic_slugs: string[]; turn_hours: number; wins_needed: number
+  creator: Person; opponent: Person | null; winner: Person | null; created_at: string; finished_at: string | null
+  you: 'creator' | 'opponent' | null; can_accept: boolean
+  // Players only:
+  your_wins?: number; their_wins?: number; invited_email?: string | null; can_nudge?: boolean; my_turn?: boolean; rounds?: ChallengeRound[]
+}
+export type ChallengeSummary = Pick<Challenge, 'token' | 'status' | 'city_slug' | 'rounds_total' | 'questions_per_round' | 'creator' | 'opponent' | 'winner' | 'you' | 'your_wins' | 'their_wins' | 'my_turn' | 'created_at' | 'finished_at'>
+export interface MyGames {
+  challenges: ChallengeSummary[]
+  solo: { recent: { id: number; score: number; correct: number; total: number; finished_at: string }[]; best: { score: number; correct: number; total: number } | null; played: number }
+}

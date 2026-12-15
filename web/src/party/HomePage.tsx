@@ -1,6 +1,6 @@
 import { visitorInfo } from '../lib/visitor'
 import { useState, type FormEvent } from 'react'
-import { useNavigate, useParams } from 'react-router-dom'
+import { Link, useNavigate, useParams } from 'react-router-dom'
 import { api } from '../lib/api'
 import { saveSession } from '../lib/session'
 import type { RoomSession } from '../lib/types'
@@ -78,6 +78,7 @@ export function HomePage() {
       <Button type="button" variant="alt" onClick={() => { setMode(mode === 'join' ? 'host' : 'join'); setError('') }}>
         {mode === 'join' ? 'Host a game' : 'I have a room code'}
       </Button>
+      <Link className="dim" style={{ textAlign: 'center' }} to={`/${city.slug}`}>Other ways to play</Link>
     </form>
   )
 }

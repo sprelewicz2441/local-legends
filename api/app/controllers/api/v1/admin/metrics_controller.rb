@@ -28,7 +28,7 @@ module Api
             countries: top(players, :geo_country), regions: top(players, :geo_region), cities: top(players, :geo_city),
             timezones: top(players, :timezone),
             sources: top(players, :source), referrers: top(players, :referrer_host),
-            devices: top(players, :device), modes: top(games, :mode),
+            devices: top(players, :device), modes: modes(games),
             origin: { from_buffalo: players.where(from_buffalo: true).count, elsewhere: players.where(from_buffalo: false).count },
             recent_games: recent(games)
           }
@@ -79,9 +79,15 @@ module Api
           { top: counts.map { |label, n| { label: label, count: n } }, unknown: unknown }
         end
 
+        # Party games are stored as "classic" (the party variant); show them as "party" beside solo and challenge.
+        def modes(games)
+          result = top(games, :mode)
+          result.merge(top: result[:top].map { |r| r[:label] == "classic" ? r.merge(label: "party") : r })
+        end
+
         def recent(games)
           games.includes(:city).order(created_at: :desc).limit(50).map do |g|
-            { id: g.id, city: g.city.slug, code: g.code, mode: g.mode, status: g.status, created_at: g.created_at,
+            { id: g.id, city: g.city.slug, code: g.code, mode: g.mode == "classic" ? "party" : g.mode, status: g.status, created_at: g.created_at,
               duration_s: g.duration_seconds, players: g.human_count, bots: g.bot_count, questions: g.question_count,
               top_score: g.top_score, avg_score: g.avg_score, winner: g.winner_name, winner_score: g.winner_score, tied: g.tied,
               accuracy: g.accuracy, country: g.geo_country, region: g.geo_region, city_name: g.geo_city, timezone: g.timezone,

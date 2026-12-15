@@ -160,7 +160,7 @@ RSpec.describe "Admin metrics API" do
     expect(b["sources"]["top"]).to eq [{ "label" => "promo", "count" => 2 }]
     expect(b["devices"]["top"].map { _1["label"] }).to match_array %w[mobile desktop]
     expect(b["origin"]).to eq("from_buffalo" => 2, "elsewhere" => 2)
-    expect(b["modes"]["top"]).to eq [{ "label" => "classic", "count" => 2 }]
+    expect(b["modes"]["top"]).to eq [{ "label" => "party", "count" => 2 }]
     expect(b["daily"].size).to eq 30
     expect(b["daily"].sum { _1["games"] }).to eq 2
     expect(b["hours"].sum).to eq 2

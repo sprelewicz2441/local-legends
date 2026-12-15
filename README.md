@@ -41,6 +41,23 @@ Only **approved** questions are ever served to players. Claude writes drafts; yo
 
 Override the model with `QUESTION_MODEL` / `QUESTION_EFFORT` (defaults: `claude-opus-5-5`, `medium`). On Render, set `ANTHROPIC_API_KEY` as a secret env var and run the `admin:create` task from the service shell.
 
+## Game modes and accounts
+
+The home screen offers three modes:
+
+- **Party** (`/buffalo/party`): the original shared-screen game; no account.
+- **Solo** (`/buffalo/solo`): a server-timed run on your own; personal best kept on the device (and in the account if signed in).
+- **Challenge a friend** (`/buffalo/challenge`): asynchronous head-to-head, Words-with-Friends style. Best of 1, 3 or 5 rounds,
+  3 to 15 questions per round, 24 hours per turn. Both players get the same questions each round and scores stay hidden until
+  both have played. Level after the planned rounds means a tiebreak round (up to 2). Missing a deadline forfeits the round.
+
+Accounts are passwordless: enter an email, get a 6-digit code (or tap the link in the email). Solo and Challenge turns run on
+`Run` (the server holds the clock); Challenge state is in Postgres (`challenges`, `challenge_rounds`, `runs`), never Redis.
+Every mode feeds the admin Metrics page.
+
+**Email** (sign-in codes, invites, "your turn" alerts) uses SMTP. Set `SMTP_PASSWORD` (e.g. a Resend API key), plus `MAIL_FROM`
+on a domain verified with the provider. In development, emails are written to `log/development.log` instead.
+
 ## Admin: metrics
 
 `/admin/metrics` shows games, players, completion, scores, winners, time of day, location, device and cross-promo source.

@@ -30,6 +30,16 @@ services:
         generateValue: true
       - key: DATABASE_URL
         sync: false   # Neon pooled connection string, set in the Render dashboard
+      - key: APP_URL
+        value: https://locallegends.fun   # used in the links inside emails
+      - key: MAIL_FROM
+        value: "Local Legends <no-reply@locallegends.fun>"   # must be an address on a domain verified with the email provider
+      - key: SMTP_ADDRESS
+        value: smtp.resend.com
+      - key: SMTP_USERNAME
+        value: resend
+      - key: SMTP_PASSWORD
+        sync: false   # the email provider's API key, set in the Render dashboard; without it, email sign-in reports "not set up"
       - key: REDIS_URL
         fromService:
           type: keyvalue
