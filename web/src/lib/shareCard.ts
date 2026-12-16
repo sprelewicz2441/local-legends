@@ -10,7 +10,7 @@ export interface CardSpec {
 function rng(seed: number) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296 } }
 
 /** The night scene behind every card: sky, stars, moon and a lit skyline. */
-function paintNight(g: CanvasRenderingContext2D) {
+export function paintNight(g: CanvasRenderingContext2D) {
   const sky = g.createLinearGradient(0, 0, 0, 630)
   sky.addColorStop(0, '#060c24'); sky.addColorStop(0.65, '#10204f'); sky.addColorStop(1, '#3a2a55')
   g.fillStyle = sky; g.fillRect(0, 0, 1200, 630)
