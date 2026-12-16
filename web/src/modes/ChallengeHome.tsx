@@ -61,6 +61,7 @@ export function ChallengeHome() {
     )
   }
   const invites = games?.invites ?? []
+  const history = games?.history ?? []
   const mine = (games?.challenges ?? []).filter((c) => c.status === 'open' || c.status === 'active')
   const past = (games?.challenges ?? []).filter((c) => !(c.status === 'open' || c.status === 'active'))
   const Row = ({ c, invite }: { c: ChallengeSummary; invite?: boolean }) => (
@@ -79,7 +80,23 @@ export function ChallengeHome() {
       {invites.length > 0 && <section className="c-section"><h2 className="c-section-title">Invites</h2><div className="c-list">{invites.map((c) => <Row key={c.token} c={c} invite />)}</div></section>}
       {mine.length > 0 && <section className="c-section"><h2 className="c-section-title">In progress</h2><div className="c-list">{mine.map((c) => <Row key={c.token} c={c} />)}</div></section>}
       {past.length > 0 && <section className="c-section"><h2 className="c-section-title">Finished</h2><div className="c-list">{past.map((c) => <Row key={c.token} c={c} />)}</div></section>}
-      {games && invites.length + mine.length + past.length === 0 && <p className="dim" style={{ textAlign: 'center' }}>No games yet. Start one and send it to a friend.</p>}
+      {history.length > 0 && (
+        <section className="c-section"><h2 className="c-section-title">Scores</h2>
+          <div className="c-list">{history.map((h) => {
+            const body = (
+              <>
+                <span className="c-label">{h.mode}</span>
+                <span className="c-control">{h.score}</span>
+                <span className="c-sub">{h.detail} · {h.correct}/{h.total} right · {new Date(h.finished_at).toLocaleDateString()}{h.reviewable ? '' : ' · answers after your opponent plays'}</span>
+              </>
+            )
+            return h.reviewable
+              ? <Link key={h.id} to={`${base}/games/${h.id}`} onClick={() => play('select')} className="c-row c-game">{body}</Link>
+              : <div key={h.id} className="c-row c-game">{body}</div>
+          })}</div>
+        </section>
+      )}
+      {games && invites.length + mine.length + past.length === 0 && history.length === 0 && <p className="dim" style={{ textAlign: 'center' }}>No games yet. Start one and send it to a friend.</p>}
       <div className="grow" />
       <footer className="c-prompts"><Link className="c-prompt back" to={base}><span className="c-glyph" aria-hidden>B</span>Back</Link><span /></footer>
     </div>

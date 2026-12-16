@@ -89,7 +89,12 @@ export interface Challenge {
 export type ChallengeSummary = Pick<Challenge, 'token' | 'status' | 'city_slug' | 'format' | 'time_limit_seconds' | 'invited_you' | 'invited_name' | 'rounds_total' | 'questions_per_round' | 'creator' | 'opponent' | 'winner' | 'you' | 'your_wins' | 'their_wins' | 'my_turn' | 'created_at' | 'finished_at'>
 export interface SoloBest { score: number; correct: number; total: number }
 export interface Friend { id: number; name: string }
+export interface HistoryRow {
+  id: number; kind: 'solo' | 'challenge' | 'daily'; mode: string; detail: string; score: number; correct: number; total: number
+  finished_at: string; reviewable: boolean
+}
 export interface MyGames {
+  history?: HistoryRow[]
   invites: ChallengeSummary[]
   challenges: ChallengeSummary[]
   solo: { recent: (SoloBest & { id: number; finished_at: string; timed: boolean; time_limit_s: number | null })[]; best: SoloBest | null; timed_best: Record<string, SoloBest>; played: number }

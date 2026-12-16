@@ -20,6 +20,7 @@ Rails.application.routes.draw do
       resource :me, only: %i[show update], controller: "me" do
         get :games
         get :friends
+        get "runs/:id", action: :run
         delete "friends/:id", action: :unfriend
       end
       get "challenges/:token", to: "challenges#show"

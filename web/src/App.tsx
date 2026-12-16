@@ -16,6 +16,7 @@ import { SignInPage } from './modes/SignInPage'
 import { SoloPage } from './modes/SoloPage'
 import { RunPage } from './modes/RunPage'
 import { ChallengeHome } from './modes/ChallengeHome'
+import { GameReview } from './modes/GameReview'
 import { ChallengeNew } from './modes/ChallengeNew'
 import { ChallengePage } from './modes/ChallengePage'
 import { ShareLanding } from './modes/ShareLanding'
@@ -41,6 +42,7 @@ export default function App() {
           <Route path="signin" element={<SignInPage />} />
           <Route path="solo" element={<SoloPage />} />
           <Route path="run/:id" element={<RunPage />} />
+          <Route path="games/:id" element={<GameReview />} />
           <Route path="challenge" element={<ChallengeHome />} />
           <Route path="challenge/new" element={<ChallengeNew />} />
           <Route path="c/:token" element={<ChallengePage />} />

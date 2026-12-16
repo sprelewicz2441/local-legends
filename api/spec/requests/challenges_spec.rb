@@ -278,6 +278,19 @@ RSpec.describe "Challenge a friend" do
       expect(body["challenges"].map { [_1["token"], _1["my_turn"]] }).to eq [[c1["token"], true], [c2["token"], false]]
       expect(body["solo"]).to include("played" => 1)
       expect(body["solo"]["best"]).to include("correct" => 3)
+      history = body["history"]
+      expect(history.map { _1["mode"] }).to include("Solo", a_string_starting_with("Challenge vs"))
+      solo = history.find { _1["kind"] == "solo" }
+      expect(solo).to include("score" => be > 0, "total" => 3, "reviewable" => true)
+      waiting = history.find { _1["kind"] == "challenge" && !_1["reviewable"] }
+      expect(waiting).to be_present
+      get "/api/v1/me/runs/#{solo['id']}", headers: auth(ann)
+      expect(response.parsed_body["summary"]["answers"].size).to eq 3
+      expect(response.parsed_body["summary"]["answers"].first).to include("prompt", "correct_answer", "choice")
+      get "/api/v1/me/runs/#{waiting['id']}", headers: auth(ann)
+      expect(response).not_to have_http_status(:ok)
+      get "/api/v1/me/runs/#{solo['id']}", headers: auth(ben)
+      expect(response).to have_http_status(:not_found)
       get "/api/v1/me/games"
       expect(response).to have_http_status(:unauthorized)
     end
