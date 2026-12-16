@@ -14,7 +14,12 @@ export function ShareLanding() {
   const mine = num(q.get('w'), 9), theirs = num(q.get('l'), 9)
 
   let eyebrow = `${place} trivia`, big = '', line = '', cta = { to: `/${city.slug}`, label: `Play ${place} trivia` }, sub = `How well do you know ${place}?`
-  if (kind === 'solo' && score != null) {
+  const number = num(q.get('n'), 100_000)
+  if (kind === 'daily' && score != null && number) {
+    eyebrow = `Daily #${number}`; big = score.toLocaleString('en-US')
+    line = correct != null && total != null ? `${correct} of ${total} right` : ''
+    cta = { to: `/${city.slug}/daily`, label: 'Play today’s daily' }; sub = `Everyone in ${place} gets the same five questions each day. One try.`
+  } else if (kind === 'solo' && score != null) {
     eyebrow = 'Their score'; big = score.toLocaleString('en-US')
     line = correct != null && total != null ? `${correct} of ${total} right` : ''
     cta = { to: `/${city.slug}/solo`, label: 'Beat it' }; sub = 'Pick your topics, race the clock, and see if you can top that.'

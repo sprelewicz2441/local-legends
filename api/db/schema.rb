@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_15_200000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -233,10 +233,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_15_200000) do
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
     t.datetime "ends_at"
+    t.date "daily_on"
     t.index ["challenge_round_id", "user_id"], name: "index_runs_on_challenge_round_id_and_user_id", unique: true, where: "(challenge_round_id IS NOT NULL)"
     t.index ["challenge_round_id"], name: "index_runs_on_challenge_round_id"
+    t.index ["city_id", "daily_on"], name: "index_runs_on_city_and_daily_on", where: "(daily_on IS NOT NULL)"
     t.index ["city_id"], name: "index_runs_on_city_id"
     t.index ["token"], name: "index_runs_on_token", unique: true
+    t.index ["user_id", "city_id", "daily_on"], name: "index_runs_one_daily_per_user", unique: true, where: "((daily_on IS NOT NULL) AND (user_id IS NOT NULL))"
     t.index ["user_id", "kind", "finished_at"], name: "index_runs_on_user_id_and_kind_and_finished_at"
     t.index ["user_id"], name: "index_runs_on_user_id"
   end

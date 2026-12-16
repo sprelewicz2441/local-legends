@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
-import { inviteText, inviteUrl, joinUrl, partyCard, partyShare, soloCard, soloShare, winCard, winShare, type ShareMessage } from '../lib/share'
+import { dailyCard, dailyShare, inviteText, inviteUrl, joinUrl, partyCard, partyShare, soloCard, soloShare, winCard, winShare, type ShareMessage } from '../lib/share'
 import { drawCard, saveCard, type CardSpec } from '../lib/shareCard'
 import type { RunSummary } from '../lib/types'
 import type { AdminMeta } from './types'
@@ -92,6 +92,7 @@ const TAGS: [string, string][] = [
   ['share-solo', 'Someone opened a shared Solo result'],
   ['share-party', 'Someone opened a shared Party result'],
   ['share-win', 'Someone opened a shared match win'],
+  ['share-daily', 'Someone opened a shared Daily result'],
   ['invite', 'Someone opened a Challenge invite link'],
   ['party-join', 'Someone joined a Party by QR code or link'],
 ]
@@ -112,6 +113,9 @@ export function SharePage() {
       <Sample title="Solo: strong game" when="Results screen after a classic Solo game." message={soloShare(city, strong)} card={soloCard(city, strong)} />
       <Sample title="Solo: rough game" when="Same screen, a low score. People can still share it." message={soloShare(city, rough)} card={soloCard(city, rough)} />
       <Sample title="Solo: timed run" when="Results screen after a timed Solo run." message={soloShare(city, timed)} card={soloCard(city, timed)} />
+
+      <h2>Daily</h2>
+      <Sample title="Daily result" when="Results screen after today's daily. The streak flame appears from 2 days." message={dailyShare(city, 12, solo('yynyy', 1060), 3)} card={dailyCard(city, 12, solo('yynyy', 1060))} />
 
       <h2>Party</h2>
       <Sample title="Party: winner" when="Final screen, for the player who came 1st." message={partyShare(city, 1, 8, 1240)} card={partyCard(city, 1, 8, 1240)} />

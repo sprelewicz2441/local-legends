@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { adminApi } from './adminApi'
 import type { Breakdown, Metrics, MetricsGame } from './types'
 
-const MODES = [{ v: '', t: 'All modes' }, { v: 'party', t: 'Party' }, { v: 'solo', t: 'Solo' }, { v: 'challenge', t: 'Challenge' }]
+const MODES = [{ v: '', t: 'All modes' }, { v: 'party', t: 'Party' }, { v: 'solo', t: 'Solo' }, { v: 'daily', t: 'Daily' }, { v: 'challenge', t: 'Challenge' }]
 const modeLabel = (g: MetricsGame) => [g.mode, g.format === 'timed' ? `timed ${g.time_limit_s ?? ''}s` : null].filter(Boolean).join(' · ')
 const RANGES = [{ v: '7', t: 'Last 7 days' }, { v: '30', t: 'Last 30 days' }, { v: '90', t: 'Last 90 days' }, { v: 'all', t: 'All time' }]
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']

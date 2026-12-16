@@ -3,7 +3,7 @@
 class Run < ApplicationRecord
   QUESTION_MS = 10_000
   GRACE_MS = 2_000 # network allowance on top of the 10 seconds; scoring still caps elapsed time at the limit
-  KINDS = %w[solo challenge].freeze
+  KINDS = %w[solo challenge daily].freeze
 
   # Timed play: one clock for the whole run; answer as many as you can. A wrong answer costs nothing (you just move
   # on), a right one scores 100, plus a small bonus for harder questions. No speed bonus: the clock is the pressure.
@@ -21,6 +21,7 @@ class Run < ApplicationRecord
 
   scope :finished, -> { where(phase: "finished") }
   scope :solo, -> { where(kind: "solo") }
+  scope :daily, -> { where(kind: "daily") }
 
   # Builds and starts a run on freshly drawn questions. `question_ids` can be passed to fix them (Challenge rounds).
   def self.begin!(city:, kind:, settings:, user: nil, challenge_round: nil, question_ids: nil, visitor: {}, now: Time.current)
@@ -30,6 +31,18 @@ class Run < ApplicationRecord
     create!(city: city, kind: kind, user: user, challenge_round: challenge_round, question_ids: ids, settings: settings,
             visitor: visitor.to_h, question_started_at: now,
             ends_at: timed ? now + settings.to_h.stringify_keys["time_limit_s"].to_i.seconds : nil)
+  end
+
+  # Today's daily for this person: their existing run if a signed-in player already has one, otherwise a new run on
+  # the day's shared questions. (Anonymous players are held to one try by their own device.)
+  def self.begin_daily!(city:, user: nil, visitor: {}, now: Time.current)
+    date = Game::Daily.today(now)
+    existing = user && Run.find_by(user: user, city: city, daily_on: date)
+    return existing if existing
+    ids = Game::Daily.question_ids(city, date)
+    raise Game::Error.new(:no_questions, "No questions are available today") if ids.empty?
+    create!(city: city, kind: "daily", user: user, daily_on: date, question_ids: ids, visitor: visitor.to_h, question_started_at: now,
+            settings: { "count" => ids.size, "difficulty" => "mixed", "daily" => true })
   end
 
   # Random approved questions for a city, optionally excluding ones already used.
@@ -148,7 +161,19 @@ class Run < ApplicationRecord
       result: a.slice("choice", "correct", "ms", "points", "base", "bonus", "streak_bonus", "multiplier", "streak") }
   end
 
-  def summary_view = { summary: summary }
+  def summary_view = { summary: summary }.merge(daily_on ? { daily: daily_view } : {})
+
+  # Where today's result stands: how many played, who's on top, and (once enough people have played) the percentile.
+  def daily_view
+    cohort = Run.finished.where(city_id: city_id, kind: "daily", daily_on: daily_on)
+    players = cohort.count
+    others = players - 1
+    lower = cohort.where("score < ?", score).count
+    top = cohort.includes(:user).order(score: :desc, total_ms: :asc).limit(5).map { { name: _1.user&.display_name, score: _1.score } }
+    { number: Game::Daily.number(daily_on), date: daily_on.iso8601, players: players, top: top,
+      beat_pct: others >= Game::Daily::MIN_OTHERS ? (lower * 100.0 / others).floor : nil,
+      streak: user ? Game::Daily.streak(user, city, daily_on) : nil, next_at: Game::Daily.next_at_ms(daily_on) }
+  end
 
   def record_timed_answer!(choice, now)
     q = current_question

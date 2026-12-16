@@ -7,6 +7,8 @@ class Seo
   SECTIONS = {
     "" => ->(c) { [ "Local Legends: #{c} Trivia for People Who Live Here",
                     "How well do you know #{c}? Play local trivia on sports, history, food, landmarks and culture. Party mode for the room, solo runs, or challenge a friend." ] },
+    "daily" => ->(c) { [ "#{c} Daily Trivia: Five New Questions Every Day | Local Legends",
+                         "Five #{c} trivia questions, the same for everyone, once a day. Build a streak, share your result, and see how you compare." ] },
     "party" => ->(c) { [ "#{c} Trivia Party Game for Groups | Local Legends",
                          "Host #{c} trivia for a room of friends. Put the questions on the big screen, everyone answers on their phone, and the fastest right answer wins." ] },
     "solo" => ->(c) { [ "Solo #{c} Trivia: Beat Your Best Score | Local Legends",
@@ -66,7 +68,7 @@ class Seo
     tags.join("\n    ")
   end
 
-  SHARE_KINDS = %w[solo party win].freeze
+  SHARE_KINDS = %w[solo party win daily].freeze
 
   # Link-preview page for a shared result: /:city/share?k=solo&s=1240&c=7&t=10 (see web/src/lib/share.ts).
   # Only whitelisted kinds and clamped numbers ever reach the page, never free text, so a crafted link can't
@@ -83,6 +85,11 @@ class Seo
       detail = limit&.positive? ? "#{correct} right in #{limit / 60}:#{format('%02d', limit % 60)}" : (correct && total ? "#{correct} of #{total} right" : nil)
       [ "I scored #{ActiveSupport::NumberHelper.number_to_delimited(score)} on #{city} trivia. Can you beat it?",
         [ detail, "Play #{city} trivia on Local Legends and see if you can top it." ].compact.join(". ") ]
+    when "daily"
+      number, score, correct, total = num.(:n, 100_000), num.(:s), num.(:c, 100), num.(:t, 100)
+      return nil unless number&.positive? && score
+      [ "I scored #{ActiveSupport::NumberHelper.number_to_delimited(score)} on #{city} Daily Trivia ##{number}. Can you beat it?",
+        [ correct && total ? "#{correct} of #{total} right" : nil, "Everyone in #{city} gets the same five questions each day. One try." ].compact.join(". ") ]
     when "party"
       rank, players = num.(:r, 30), num.(:p, 30)
       return nil unless rank&.positive? && players&.positive?

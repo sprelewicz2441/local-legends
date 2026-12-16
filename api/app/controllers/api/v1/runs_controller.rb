@@ -21,6 +21,24 @@ module Api
         render json: run.view, status: :created
       end
 
+      # GET /cities/:city_slug/daily   today's challenge: its number, when it resets, and (if signed in) your own run
+      def daily
+        city = city!
+        date = Game::Daily.today
+        mine = current_user && Run.find_by(user: current_user, city: city, daily_on: date)
+        render json: { date: date.iso8601, number: Game::Daily.number(date), next_at: Game::Daily.next_at_ms(date), count: Game::Daily::COUNT,
+                       players: Run.finished.where(city: city, kind: "daily", daily_on: date).count,
+                       streak: current_user ? Game::Daily.streak(current_user, city, date) : nil, run: mine&.view }
+      end
+
+      # POST /cities/:city_slug/daily/start { visitor }   starts today's daily (or returns a signed-in player's existing run)
+      def start_daily
+        city = city!
+        existed = current_user && Run.exists?(user: current_user, city: city, daily_on: Game::Daily.today)
+        run = Run.begin_daily!(city: city, user: current_user, visitor: visitor)
+        render json: run.view, status: existed ? :ok : :created
+      end
+
       def show = render(json: run.view)
 
       def answer

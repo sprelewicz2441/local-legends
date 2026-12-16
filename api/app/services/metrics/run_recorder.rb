@@ -7,9 +7,9 @@ module Metrics
     VISITOR_KEYS = %w[geo_country geo_region geo_city timezone from_buffalo source referrer_host device].freeze
 
     def finished(run)
-      return unless run.kind == "solo"
+      return unless %w[solo daily].include?(run.kind)
       session = GameSession.create!(
-        { city: run.city, code: "SOLO", mode: "solo", status: "finished", settings: run.settings, started_at: run.created_at,
+        { city: run.city, code: run.kind.upcase, mode: run.kind, status: "finished", settings: run.settings, started_at: run.created_at,
           finished_at: run.finished_at, question_count: run.timed? ? run.answers.size : run.total, human_count: 1, top_score: run.score, avg_score: run.score,
           accuracy: run.answers.any? ? (run.correct_count.to_f / (run.timed? ? run.answers.size : run.total)).round(3) : nil }.merge(visitor_attrs(run.visitor))
       )

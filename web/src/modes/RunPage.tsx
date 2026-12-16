@@ -10,6 +10,7 @@ import { ShareBar } from '../ui/ShareBar'
 import { soloCard, soloShare } from '../lib/share'
 import { fmtTime } from './options'
 import { RunPlayer, RunRecap } from './RunPlayer'
+import { DailyDone } from './DailyPage'
 import { useNavigate } from 'react-router-dom'
 
 /** /:city/run/:id: plays a Solo game or a Challenge turn, then shows the right "done" screen. */
@@ -34,6 +35,7 @@ export function RunPage() {
         </div>
       )
     }
+    if (run.kind === 'daily') return <DailyDone run={run} />
     return <SoloDone run={run} city={city.slug} />
   }
   return <RunPlayer runId={saved.id} token={saved.token} onFinished={finished} />

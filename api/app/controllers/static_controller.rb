@@ -23,7 +23,7 @@ class StaticController < ActionController::API
 
   def sitemap
     urls = City.active.order(:id).flat_map do |c|
-      [ "", "/party", "/solo", "/challenge" ].map { |s| "#{Seo::BASE}/#{c.slug}#{s}" }
+      [ "", "/daily", "/party", "/solo", "/challenge" ].map { |s| "#{Seo::BASE}/#{c.slug}#{s}" }
     end
     body = urls.map { |u| "  <url><loc>#{ERB::Util.html_escape(u)}</loc></url>" }.join("\n")
     render xml: %(<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n#{body}\n</urlset>\n)

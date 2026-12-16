@@ -51,13 +51,20 @@ export interface RunSummary {
   score: number; correct_count: number; total: number; total_ms: number; timed?: boolean; time_limit_s?: number | null
   answers: { prompt: string; correct_answer: string; choice: string | null; correct: boolean; points: number }[]
 }
+/** Where a finished daily stands: how many played, the top scores, and (once enough people have played) the percentile. */
+export interface DailyResult {
+  number: number; date: string; players: number; top: { name: string | null; score: number }[]
+  beat_pct: number | null; streak: number | null; next_at: number
+}
+export interface DailyInfo { date: string; number: number; next_at: number; count: number; players: number; streak: number | null; run: RunView | null }
 /** One person's progress through a fixed list of questions. Question-phase views never carry the answer. */
 export interface RunView {
-  id: number; token: string; kind: 'solo' | 'challenge'; phase: 'question' | 'reveal' | 'finished'
+  id: number; token: string; kind: 'solo' | 'challenge' | 'daily'; phase: 'question' | 'reveal' | 'finished'
   server_now: number; index: number; total: number; score: number; correct_count: number; question_ms: number
   prompt?: string; options?: string[]; topics?: QuestionTopic[]; difficulty?: number; deadline_at?: number; double?: boolean
   correct?: string; explanation?: string | null; source_url?: string | null; last?: boolean; result?: RunResult
   summary?: RunSummary
+  daily?: DailyResult
   // Timed runs: one clock for the whole run, no reveal screen; how the previous answer went comes with the next question.
   timed?: boolean
   previous?: { correct: boolean; choice: string | null; correct_answer: string; points: number }

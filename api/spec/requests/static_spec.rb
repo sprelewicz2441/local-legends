@@ -51,6 +51,14 @@ RSpec.describe "SPA fallback" do
       expect(response.body.scan('property="og:image"').size).to eq 1
     end
 
+    it "lists the daily as an indexable landing page and in the sitemap" do
+      get "/buffalo/daily"
+      expect(response.body).to include("<title>Buffalo Daily Trivia")
+      expect(response.headers["X-Robots-Tag"]).to be_nil
+      get "/sitemap.xml"
+      expect(response.body).to include("https://locallegends.fun/buffalo/daily")
+    end
+
     it "adds structured data on the city home page only" do
       get "/buffalo"
       expect(response.body).to include("application/ld+json")
@@ -96,6 +104,14 @@ RSpec.describe "SPA fallback" do
         expect(response.body).to include("<title>Local Legends</title>")
         get "/buffalo/share", params: { k: "solo", s: "<img onerror=x>" }
         expect(response.body).not_to include("onerror")
+      end
+
+      it "names the daily number and score in a shared daily result" do
+        get "/buffalo/share", params: { k: "daily", n: 12, s: 1060, c: 4, t: 5 }
+        expect(response.body).to include("<title>I scored 1,060 on Buffalo Daily Trivia #12. Can you beat it?</title>")
+        expect(response.body).to include("4 of 5 right. Everyone in Buffalo gets the same five questions each day")
+        get "/buffalo/share", params: { k: "daily", s: 1060 }
+        expect(response.body).to include("<title>Local Legends</title>")
       end
 
       it "names the challenger on an invite link" do

@@ -32,6 +32,8 @@ Rails.application.routes.draw do
       post "runs/:id/next", to: "runs#advance"
       scope "cities/:city_slug" do
         post "solo", to: "runs#create_solo"
+        get "daily", to: "runs#daily"
+        post "daily/start", to: "runs#start_daily"
         post "challenges", to: "challenges#create"
         post "rooms", to: "rooms#create"
         get "rooms/:code", to: "rooms#show"

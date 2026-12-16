@@ -6,7 +6,7 @@ import type { Challenge, RunSummary } from './types'
  * Every link has a ?ref= tag (share-solo, share-party, share-win, invite), which the visitor tracking already
  * records, so the Metrics page shows which kind of share actually brings people in.
  */
-export type ShareKind = 'solo' | 'party' | 'win'
+export type ShareKind = 'solo' | 'party' | 'win' | 'daily'
 
 const origin = () => window.location.origin
 
@@ -44,6 +44,13 @@ export function soloShare(city: { slug: string; name: string }, s: RunSummary): 
   const text = [`Local Legends · ${place}`, emojiGrid(s.answers), `${headline} · ${fmt(s.score)} pts`, 'Think you can beat me?'].join('\n')
   const url = shareUrl(city.slug, 'solo', { s: s.score, c: s.correct_count, t: s.total, l: limit || undefined })
   return { text, url }
+}
+
+export function dailyShare(city: { slug: string; name: string }, number: number, s: RunSummary, streak?: number | null): ShareMessage {
+  const place = city.name.split(',')[0]
+  const tail = [`${s.correct_count}/${s.total}`, `${fmt(s.score)} pts`, streak && streak > 1 ? `🔥 ${streak}` : null].filter(Boolean).join(' · ')
+  const text = [`Local Legends Daily #${number} · ${place}`, emojiGrid(s.answers), tail, 'Think you can beat me?'].join('\n')
+  return { text, url: shareUrl(city.slug, 'daily', { n: number, s: s.score, c: s.correct_count, t: s.total }) }
 }
 
 export function partyShare(city: { slug: string; name: string }, rank: number | null | undefined, players: number, score: number | undefined): ShareMessage {
@@ -96,4 +103,8 @@ export const partyCard = (city: Place, rank: number, players: number, score: num
 })
 export const winCard = (city: Place, c: Pick<Challenge, 'your_wins' | 'their_wins'>, them: string): CardSpec => ({
   place: placeName(city), eyebrow: 'Match won', big: `${c.your_wins ?? 0}–${c.their_wins ?? 0}`, line: `I beat ${them}`,
+})
+
+export const dailyCard = (city: Place, number: number, s: RunSummary): CardSpec => ({
+  place: placeName(city), eyebrow: `Daily #${number}`, big: fmt(s.score), line: `${s.correct_count} of ${s.total} right`, grid: s.answers.map((a) => a.correct),
 })

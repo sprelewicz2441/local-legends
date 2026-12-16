@@ -15,3 +15,6 @@ export const VersusIcon = () => (
 export const ClockIcon = () => (
   <svg {...base}><circle cx="12" cy="13" r="8" /><path d="M12 9v4l3 2M9 2h6" /></svg>
 )
+export const DailyIcon = () => (
+  <svg {...base}><rect x="3.5" y="5" width="17" height="15" rx="2.5" /><path d="M3.5 10h17M8 3v4M16 3v4" /><path d="M12 12.6l1.1 2.2 2.4.35-1.75 1.7.42 2.4L12 18.1l-2.17 1.15.42-2.4-1.75-1.7 2.4-.35Z" /></svg>
+)

@@ -46,6 +46,10 @@ Override the model with `QUESTION_MODEL` / `QUESTION_EFFORT` (defaults: `claude-
 The home screen offers three modes:
 
 - **Party** (`/buffalo/party`): the original shared-screen game; no account.
+- **Daily** (`/buffalo/daily`): five questions, the same for everyone in the city, once a day (easy to hard, last one worth double; resets at
+  midnight Buffalo time). The set is fixed by the day's first run (`Game::Daily`). Open to everyone: anonymous players keep their one try and
+  their streak on the device; signed-in players get one run per day on the server, a server streak, and work across devices. The result shows
+  today's top scores and "you beat X%" once 10 other people have played. Finished dailies count as their own mode in Metrics.
 - **Solo** (`/buffalo/solo`): a server-timed run on your own; personal best kept on the device (and in the account if signed in).
 - **Challenge a friend** (`/buffalo/challenge`): asynchronous head-to-head, Words-with-Friends style. Best of 1, 3 or 5 rounds,
   3 to 15 questions per round, 24 hours per turn. Both players get the same questions each round and scores stay hidden until

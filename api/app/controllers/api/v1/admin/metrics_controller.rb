@@ -1,14 +1,14 @@
 module Api
   module V1
     module Admin
-      # GET /admin/metrics?days=30&city=buffalo&mode=solo   (days: 7, 30, 90 or "all"; mode: party, solo or challenge)
+      # GET /admin/metrics?days=30&city=buffalo&mode=solo   (days: 7, 30, 90 or "all"; mode: party, solo, daily or challenge)
       # Everything the Metrics page shows, in one response. Days are bucketed in Buffalo time.
       class MetricsController < BaseController
         ZONE = "America/New_York".freeze
         RANGES = [7, 30, 90].freeze
         TOP = 10
         # Party games are stored as "classic"; the page and the filter call them "party".
-        MODE_FILTER = { "party" => "classic", "solo" => "solo", "challenge" => "challenge" }.freeze
+        MODE_FILTER = { "party" => "classic", "solo" => "solo", "challenge" => "challenge", "daily" => "daily" }.freeze
         # created_at is a plain UTC timestamp: say so first, then convert to Buffalo time.
         LOCAL = "((game_sessions.created_at AT TIME ZONE 'UTC') AT TIME ZONE '#{ZONE}')".freeze
 
