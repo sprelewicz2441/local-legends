@@ -15008,5 +15008,1176 @@
     "topics": [
       "culture"
     ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Hamburg High School's teams, in purple and white, are known as what?",
+    "correct_answer": "The Bulldogs",
+    "wrong_answers": [
+      "The Panthers",
+      "The Wildcats",
+      "The Falcons"
+    ],
+    "explanation": "The school has about 1,000 students.",
+    "source_url": "https://en.wikipedia.org/wiki/Hamburg_High_School_(Hamburg,_New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Frontier High School in Hamburg has which athletic mascot?",
+    "correct_answer": "A falcon",
+    "wrong_answers": [
+      "A hawk",
+      "An eagle",
+      "A raven"
+    ],
+    "explanation": "It is among the largest schools in Western New York.",
+    "source_url": "https://en.wikipedia.org/wiki/Frontier_Central_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Kenmore East High School, founded in 1959, has which mascot?",
+    "correct_answer": "A bulldog",
+    "wrong_answers": [
+      "A blue devil",
+      "A tiger",
+      "A hawk"
+    ],
+    "explanation": "Its sister school is Kenmore West.",
+    "source_url": "https://en.wikipedia.org/wiki/Kenmore_East_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which school is the sister school of Kenmore East in the Town of Tonawanda?",
+    "correct_answer": "Kenmore West",
+    "wrong_answers": [
+      "Tonawanda High",
+      "Grand Island",
+      "Amherst Central"
+    ],
+    "explanation": "Students call the two Ken-East and Ken-West.",
+    "source_url": "https://en.wikipedia.org/wiki/Kenmore_East_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Maryvale High School in Cheektowaga fields teams called what?",
+    "correct_answer": "The Flyers",
+    "wrong_answers": [
+      "The Jets",
+      "The Pilots",
+      "The Rockets"
+    ],
+    "explanation": "Its rivals include Cheektowaga Central and Depew.",
+    "source_url": "https://en.wikipedia.org/wiki/Maryvale_High_School_(Cheektowaga,_New_York)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Grand Island High School's teams, in the Niagara Frontier League, are called what?",
+    "correct_answer": "The Vikings",
+    "wrong_answers": [
+      "The Islanders",
+      "The Raiders",
+      "The Pirates"
+    ],
+    "explanation": "The school is in Section VI.",
+    "source_url": "https://en.wikipedia.org/wiki/Grand_Island_Senior_High_School_(New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Clarence High graduate played in the NHL and later became general manager of the Sabres?",
+    "correct_answer": "Kevyn Adams",
+    "wrong_answers": [
+      "Pat LaFontaine",
+      "Darcy Regier",
+      "Tim Murray"
+    ],
+    "explanation": "He was an alternate captain in Carolina.",
+    "source_url": "https://en.wikipedia.org/wiki/Clarence_High_School_(New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Clarence High graduate, class of 1973, became president and CEO of the Green Bay Packers?",
+    "correct_answer": "Mark Murphy",
+    "wrong_answers": [
+      "Ron Wolf",
+      "Mike Holmgren",
+      "Bob Harlan"
+    ],
+    "explanation": "He was a Super Bowl XVII champion with Washington.",
+    "source_url": "https://en.wikipedia.org/wiki/Clarence_High_School_(New_York)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills",
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which actor from Clarence High School starred in One Tree Hill?",
+    "correct_answer": "Chad Michael Murray",
+    "wrong_answers": [
+      "Ryan Gosling",
+      "Zac Efron",
+      "Josh Duhamel"
+    ],
+    "explanation": "He is among the school's alumni actors.",
+    "source_url": "https://en.wikipedia.org/wiki/Clarence_High_School_(New_York)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Clarence High graduate is the drummer of the rock band Weezer?",
+    "correct_answer": "Patrick Wilson",
+    "wrong_answers": [
+      "Dave Grohl",
+      "Taylor Hawkins",
+      "Brian Bell"
+    ],
+    "explanation": "He is a member of Weezer.",
+    "source_url": "https://en.wikipedia.org/wiki/Clarence_High_School_(New_York)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Clarence High graduate won the 2013 Tony Award for Best Direction of a Play?",
+    "correct_answer": "Pam MacKinnon",
+    "wrong_answers": [
+      "Julie Taymor",
+      "Diane Paulus",
+      "Susan Stroman"
+    ],
+    "explanation": "She is a stage director.",
+    "source_url": "https://en.wikipedia.org/wiki/Clarence_High_School_(New_York)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Hamburg High School graduate organized the Watergate burglary?",
+    "correct_answer": "E. Howard Hunt",
+    "wrong_answers": [
+      "G. Gordon Liddy",
+      "John Dean",
+      "H.R. Haldeman"
+    ],
+    "explanation": "He was also a CIA officer and novelist.",
+    "source_url": "https://en.wikipedia.org/wiki/Hamburg_High_School_(Hamburg,_New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Hamburg High School graduate is the Pulitzer Prize-winning cartoonist of The Washington Post?",
+    "correct_answer": "Tom Toles",
+    "wrong_answers": [
+      "Garry Trudeau",
+      "Pat Oliphant",
+      "Herblock"
+    ],
+    "explanation": "He drew editorial cartoons for decades.",
+    "source_url": "https://en.wikipedia.org/wiki/Hamburg_High_School_(Hamburg,_New_York)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Frontier High School graduate pitched for the Expos, Braves and Red Sox?",
+    "correct_answer": "Joe Hesketh",
+    "wrong_answers": [
+      "Greg Maddux",
+      "Tom Glavine",
+      "Bobby Ojeda"
+    ],
+    "explanation": "He is a Hamburg-area baseball alumnus.",
+    "source_url": "https://en.wikipedia.org/wiki/Frontier_Central_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball",
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Frontier High School graduate punted for the Green Bay Packers?",
+    "correct_answer": "Jacob Schum",
+    "wrong_answers": [
+      "Mason Crosby",
+      "Brett Kern",
+      "Tress Way"
+    ],
+    "explanation": "He is a Hamburg-area football alumnus.",
+    "source_url": "https://en.wikipedia.org/wiki/Frontier_Central_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Williamsville East graduate is a New York Times bestselling author and entrepreneur, class of 1978?",
+    "correct_answer": "Seth Godin",
+    "wrong_answers": [
+      "Malcolm Gladwell",
+      "Tim Ferriss",
+      "Gary Vaynerchuk"
+    ],
+    "explanation": "He writes about marketing.",
+    "source_url": "https://en.wikipedia.org/wiki/Williamsville_East_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Williamsville East graduate became a big-league sportscaster for the Warriors and the Raiders?",
+    "correct_answer": "Greg Papa",
+    "wrong_answers": [
+      "Mike Breen",
+      "Marv Albert",
+      "Joe Buck"
+    ],
+    "explanation": "He graduated in 1980.",
+    "source_url": "https://en.wikipedia.org/wiki/Williamsville_East_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Williamsville South graduate played for the Sabres after graduating in 2013?",
+    "correct_answer": "Justin Bailey",
+    "wrong_answers": [
+      "Jack Eichel",
+      "Sam Reinhart",
+      "Rasmus Dahlin"
+    ],
+    "explanation": "He is a hockey player.",
+    "source_url": "https://en.wikipedia.org/wiki/Williamsville_South_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Williamsville South graduate, a 2011 QB, became the school's head football coach?",
+    "correct_answer": "Joe Licata",
+    "wrong_answers": [
+      "Josh Allen",
+      "EJ Manuel",
+      "Tyrod Taylor"
+    ],
+    "explanation": "He also played in the NFL.",
+    "source_url": "https://en.wikipedia.org/wiki/Williamsville_South_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills",
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Williamsville South graduate, class of 1969, starred in the sitcom Just Shoot Me!?",
+    "correct_answer": "Wendie Malick",
+    "wrong_answers": [
+      "Candice Bergen",
+      "Laura San Giacomo",
+      "Megyn Price"
+    ],
+    "explanation": "She is an actress.",
+    "source_url": "https://en.wikipedia.org/wiki/Williamsville_South_High_School",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Williamsville South graduate is the Emmy-winning producer of Saturday Night Live?",
+    "correct_answer": "Lindsay Shookus",
+    "wrong_answers": [
+      "Lorne Michaels",
+      "Tina Fey",
+      "Amy Poehler"
+    ],
+    "explanation": "She graduated in 1998.",
+    "source_url": "https://en.wikipedia.org/wiki/Williamsville_South_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which prolific author, class of 1956, graduated from Williamsville High School?",
+    "correct_answer": "Joyce Carol Oates",
+    "wrong_answers": [
+      "Toni Morrison",
+      "Alice Walker",
+      "Margaret Atwood"
+    ],
+    "explanation": "She is a professor at Princeton.",
+    "source_url": "https://en.wikipedia.org/wiki/Williamsville_South_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Williamsville graduate, class of 1955, became governor of Hawaii?",
+    "correct_answer": "Neil Abercrombie",
+    "wrong_answers": [
+      "Daniel Inouye",
+      "David Ige",
+      "Linda Lingle"
+    ],
+    "explanation": "He governed Hawaii from 2010 to 2014.",
+    "source_url": "https://en.wikipedia.org/wiki/Williamsville_South_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Lockport High School graduate is a billionaire investor in Twitter and Uber and a former Shark Tank guest?",
+    "correct_answer": "Chris Sacca",
+    "wrong_answers": [
+      "Mark Cuban",
+      "Kevin O'Leary",
+      "Robert Herjavec"
+    ],
+    "explanation": "Lockport is in Niagara County.",
+    "source_url": "https://en.wikipedia.org/wiki/Lockport_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Lockport High School graduate is a model and actress?",
+    "correct_answer": "Kim Alexis",
+    "wrong_answers": [
+      "Cindy Crawford",
+      "Christie Brinkley",
+      "Paulina Porizkova"
+    ],
+    "explanation": "She appeared on many magazine covers.",
+    "source_url": "https://en.wikipedia.org/wiki/Lockport_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Kenmore East graduate became CEO of Dunkin' Brands?",
+    "correct_answer": "Jon Luther",
+    "wrong_answers": [
+      "Howard Schultz",
+      "Bill Rosenberg",
+      "Ray Kroc"
+    ],
+    "explanation": "He also chaired Wingstop.",
+    "source_url": "https://en.wikipedia.org/wiki/Kenmore_East_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Kenmore East graduate is a CBS News anchor?",
+    "correct_answer": "Jeff Glor",
+    "wrong_answers": [
+      "Scott Pelley",
+      "Norah O'Donnell",
+      "Gayle King"
+    ],
+    "explanation": "He grew up in the Town of Tonawanda.",
+    "source_url": "https://en.wikipedia.org/wiki/Kenmore_East_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Maryvale High School graduate, class of 1974, acted in The Dark Knight and Prison Break?",
+    "correct_answer": "William Fichtner",
+    "wrong_answers": [
+      "Gary Oldman",
+      "Aaron Eckhart",
+      "Michael Caine"
+    ],
+    "explanation": "He grew up in Cheektowaga.",
+    "source_url": "https://en.wikipedia.org/wiki/Maryvale_High_School_(Cheektowaga,_New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Sweet Home High School graduate is a heavyweight boxer known as 'Baby Joe'?",
+    "correct_answer": "Joe Mesi",
+    "wrong_answers": [
+      "Joey Giardello",
+      "Rocky Marciano",
+      "Gerry Cooney"
+    ],
+    "explanation": "Sweet Home is in Amherst.",
+    "source_url": "https://en.wikipedia.org/wiki/Sweet_Home_High_School_(Amherst,_New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former UB head basketball coach graduated from Sweet Home High School?",
+    "correct_answer": "Reggie Witherspoon",
+    "wrong_answers": [
+      "Bobby Hurley",
+      "Mike Rice",
+      "Nate Oats"
+    ],
+    "explanation": "He coached the Bulls for years.",
+    "source_url": "https://en.wikipedia.org/wiki/Sweet_Home_High_School_(Amherst,_New_York)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Grand Island graduate, class of 2004, became an NFL punter?",
+    "correct_answer": "Brett Kern",
+    "wrong_answers": [
+      "Pat McAfee",
+      "Sam Koch",
+      "Shane Lechler"
+    ],
+    "explanation": "He is a Grand Island alumnus.",
+    "source_url": "https://en.wikipedia.org/wiki/Grand_Island_Senior_High_School_(New_York)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Depew is named for which railroad president, who helped buy the land for the village?",
+    "correct_answer": "Chauncey Depew",
+    "wrong_answers": [
+      "Cornelius Vanderbilt",
+      "Jay Gould",
+      "George Pullman"
+    ],
+    "explanation": "He ran the New York Central and Hudson River Railroad.",
+    "source_url": "https://en.wikipedia.org/wiki/Depew,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "A New York Central shop complex that broke ground in 1892 led to the founding of which village?",
+    "correct_answer": "Depew",
+    "wrong_answers": [
+      "Blasdell",
+      "Lancaster",
+      "Kenmore"
+    ],
+    "explanation": "The village was incorporated in 1894.",
+    "source_url": "https://en.wikipedia.org/wiki/Depew,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former Green Bay Packers quarterback was born and raised in Depew?",
+    "correct_answer": "Don Majkowski",
+    "wrong_answers": [
+      "Brett Favre",
+      "Lynn Dickey",
+      "Bart Starr"
+    ],
+    "explanation": "He attended Depew High School.",
+    "source_url": "https://en.wikipedia.org/wiki/Depew,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which poet, born and raised in Depew, is known for the collection Good Times?",
+    "correct_answer": "Lucille Clifton",
+    "wrong_answers": [
+      "Maya Angelou",
+      "Gwendolyn Brooks",
+      "Nikki Giovanni"
+    ],
+    "explanation": "She also attended City Honors in Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Depew,_New_York",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "West Seneca was renamed in 1852 to avoid confusion with a town in which New York county?",
+    "correct_answer": "Ontario County",
+    "wrong_answers": [
+      "Seneca County",
+      "Monroe County",
+      "Niagara County"
+    ],
+    "explanation": "It began as the Town of Seneca in 1851.",
+    "source_url": "https://en.wikipedia.org/wiki/West_Seneca,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which painter built his only art studio on Clinton Street in West Seneca, where he worked until 1967?",
+    "correct_answer": "Charles E. Burchfield",
+    "wrong_answers": [
+      "Edward Hopper",
+      "Andrew Wyeth",
+      "Grant Wood"
+    ],
+    "explanation": "The Burchfield Penney Art Center in Buffalo is named for him.",
+    "source_url": "https://en.wikipedia.org/wiki/West_Seneca,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Lancaster house is the oldest stone structure in Erie County?",
+    "correct_answer": "The Warren Hull House",
+    "wrong_answers": [
+      "The Gipple House",
+      "The Pratt House",
+      "The Ellicott House"
+    ],
+    "explanation": "It was listed on the National Register in 1992.",
+    "source_url": "https://en.wikipedia.org/wiki/Lancaster_(town),_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In the late 1960s a developer proposed building what in Lancaster, which would have been the world's second of its kind?",
+    "correct_answer": "A domed stadium",
+    "wrong_answers": [
+      "A casino resort",
+      "A major airport",
+      "A theme park"
+    ],
+    "explanation": "Edward Cottrell's plan led to 20 years of litigation.",
+    "source_url": "https://en.wikipedia.org/wiki/Lancaster_(town),_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The town of Lancaster was named after Lancaster in which state?",
+    "correct_answer": "Massachusetts",
+    "wrong_answers": [
+      "Pennsylvania",
+      "Ohio",
+      "New Hampshire"
+    ],
+    "explanation": "The reason for the choice is not known.",
+    "source_url": "https://en.wikipedia.org/wiki/Lancaster_(town),_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Hamburg, Erie County, is named after a city in which country?",
+    "correct_answer": "Germany",
+    "wrong_answers": [
+      "Austria",
+      "Switzerland",
+      "The Netherlands"
+    ],
+    "explanation": "Germans began arriving in the 1830s.",
+    "source_url": "https://en.wikipedia.org/wiki/Hamburg_(town),_New_York",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Around 1805 the settlement that became Hamburg was called what, after its postmaster Zenas Barker?",
+    "correct_answer": "Barkerville",
+    "wrong_answers": [
+      "Titusville",
+      "Beldenville",
+      "Cummingsburg"
+    ],
+    "explanation": "The town of Hamburg was formed in 1812.",
+    "source_url": "https://en.wikipedia.org/wiki/Hamburg_(town),_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Erie County town is named after the capital of Massachusetts?",
+    "correct_answer": "Boston",
+    "wrong_answers": [
+      "Eden",
+      "Aurora",
+      "Colden"
+    ],
+    "explanation": "It is one of the Southtowns.",
+    "source_url": "https://en.wikipedia.org/wiki/Boston,_New_York",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Erie County town is home to the Original American Kazoo Company, founded in 1916?",
+    "correct_answer": "Eden",
+    "wrong_answers": [
+      "Alden",
+      "Elma",
+      "Marilla"
+    ],
+    "explanation": "It is the only metal kazoo factory in the world.",
+    "source_url": "https://en.wikipedia.org/wiki/Eden,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Southtowns village, once called Fiddler's Green, was home to football coach 'Pop' Warner?",
+    "correct_answer": "Springville",
+    "wrong_answers": [
+      "Angola",
+      "Alden",
+      "Eden"
+    ],
+    "explanation": "It is in the town of Concord.",
+    "source_url": "https://en.wikipedia.org/wiki/Springville,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Erie County town is named for a large American elm tree?",
+    "correct_answer": "Elma",
+    "wrong_answers": [
+      "Alden",
+      "Marilla",
+      "Wales"
+    ],
+    "explanation": "It was the last town formed in the county.",
+    "source_url": "https://en.wikipedia.org/wiki/Elma,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Erie County town takes its name from David E. Evans, a nephew of Joseph Ellicott?",
+    "correct_answer": "Evans",
+    "wrong_answers": [
+      "Eden",
+      "Boston",
+      "Alden"
+    ],
+    "explanation": "He was an agent of the Holland Land Company.",
+    "source_url": "https://en.wikipedia.org/wiki/Evans,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which air-conditioning inventor was born in Angola, Erie County?",
+    "correct_answer": "Willis Carrier",
+    "wrong_answers": [
+      "Nikola Tesla",
+      "George Westinghouse",
+      "Elisha Otis"
+    ],
+    "explanation": "Carrier later founded the Carrier Corporation.",
+    "source_url": "https://en.wikipedia.org/wiki/Angola,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Hamburg-area village calls itself the 'Gateway to the Southtowns'?",
+    "correct_answer": "Blasdell",
+    "wrong_answers": [
+      "Eden",
+      "Boston",
+      "Lackawanna"
+    ],
+    "explanation": "It grew as a railroad town.",
+    "source_url": "https://en.wikipedia.org/wiki/Blasdell,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which pro wrestler opened an Italian restaurant on South Park Avenue in Blasdell in 1965?",
+    "correct_answer": "Ilio DiPaolo",
+    "wrong_answers": [
+      "Bruno Sammartino",
+      "Haystacks Calhoun",
+      "Lex Luger"
+    ],
+    "explanation": "The restaurant still carries his name.",
+    "source_url": "https://en.wikipedia.org/wiki/Blasdell,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lewiston is named for which New York governor?",
+    "correct_answer": "Morgan Lewis",
+    "wrong_answers": [
+      "DeWitt Clinton",
+      "George Clinton",
+      "Martin Van Buren"
+    ],
+    "explanation": "It is in Niagara County.",
+    "source_url": "https://en.wikipedia.org/wiki/Lewiston,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lewiston sits at the lower landing of which historic route bypassing Niagara Falls?",
+    "correct_answer": "The Niagara Portage",
+    "wrong_answers": [
+      "The Erie Canal",
+      "The Welland Canal",
+      "The Great Lakes Seaway"
+    ],
+    "explanation": "It was the first European settlement in Western New York.",
+    "source_url": "https://en.wikipedia.org/wiki/Lewiston,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Dallas Cowboys fullback is a native of Youngstown, New York?",
+    "correct_answer": "Daryl Johnston",
+    "wrong_answers": [
+      "Emmitt Smith",
+      "Troy Aikman",
+      "Michael Irvin"
+    ],
+    "explanation": "He is known by the nickname Moose.",
+    "source_url": "https://en.wikipedia.org/wiki/Youngstown,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Elbert Hubbard and his wife died in 1915 aboard which ship?",
+    "correct_answer": "The RMS Lusitania",
+    "wrong_answers": [
+      "The Titanic",
+      "The Empress of Ireland",
+      "The Britannic"
+    ],
+    "explanation": "Hubbard founded the Roycroft in East Aurora.",
+    "source_url": "https://en.wikipedia.org/wiki/East_Aurora,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Roycroft campus in East Aurora was granted National Historic Landmark status in which year?",
+    "correct_answer": "1986",
+    "wrong_answers": [
+      "1962",
+      "1974",
+      "1999"
+    ],
+    "explanation": "Roycroft Inn reopened in 1995.",
+    "source_url": "https://en.wikipedia.org/wiki/East_Aurora,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which original owner of the Buffalo Sabres is listed among East Aurora's notable residents?",
+    "correct_answer": "Seymour H. Knox III",
+    "wrong_answers": [
+      "Terry Pegula",
+      "Ralph Wilson",
+      "John Rigas"
+    ],
+    "explanation": "The Knox family helped bring the NHL to Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/East_Aurora,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "After the 1901 Pan-American Exposition closed, builders reused its lumber for homes in which Buffalo neighborhood?",
+    "correct_answer": "Riverside",
+    "wrong_answers": [
+      "Kaisertown",
+      "Elmwood Village",
+      "The Fruit Belt"
+    ],
+    "explanation": "The Roblin Brothers built hundreds of homes there.",
+    "source_url": "https://en.wikipedia.org/wiki/Riverside,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Riverside Park in Buffalo was formerly known by what name?",
+    "correct_answer": "Germania Park",
+    "wrong_answers": [
+      "Humboldt Park",
+      "Columbus Park",
+      "Prospect Park"
+    ],
+    "explanation": "The park overlooks the Niagara River.",
+    "source_url": "https://en.wikipedia.org/wiki/Riverside,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which buried creek once flowed roughly along Hertel Avenue in North Buffalo?",
+    "correct_answer": "Cornelius Creek",
+    "wrong_answers": [
+      "Scajaquada Creek",
+      "Ellicott Creek",
+      "Two Mile Creek"
+    ],
+    "explanation": "It is now part of the storm sewer system.",
+    "source_url": "https://en.wikipedia.org/wiki/North_Buffalo,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "From the 1950s into the late 1970s, North Buffalo was the historic center of which community?",
+    "correct_answer": "Buffalo's Jewish community",
+    "wrong_answers": [
+      "Buffalo's Polish community",
+      "Buffalo's Irish community",
+      "Buffalo's Puerto Rican community"
+    ],
+    "explanation": "Jewish developers built many homes near Hertel Avenue.",
+    "source_url": "https://en.wikipedia.org/wiki/North_Buffalo,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which park forms the southern border of North Buffalo?",
+    "correct_answer": "Delaware Park",
+    "wrong_answers": [
+      "Front Park",
+      "Cazenovia Park",
+      "Humboldt Park"
+    ],
+    "explanation": "Elmwood Avenue is its western edge.",
+    "source_url": "https://en.wikipedia.org/wiki/North_Buffalo,_Buffalo",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Theodore Roosevelt Inaugural National Historic Site is in which Buffalo neighborhood?",
+    "correct_answer": "The Delaware District",
+    "wrong_answers": [
+      "Black Rock",
+      "The Fruit Belt",
+      "Riverside"
+    ],
+    "explanation": "The district also holds the Saturn Club and the Garret Club.",
+    "source_url": "https://en.wikipedia.org/wiki/Delaware_District,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which waterfront park is the largest in Buffalo's Lower West Side?",
+    "correct_answer": "LaSalle Park",
+    "wrong_answers": [
+      "Front Park",
+      "Columbus Park",
+      "Days Park"
+    ],
+    "explanation": "It is not an Olmsted park.",
+    "source_url": "https://en.wikipedia.org/wiki/Lower_West_Side,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which college is located in Buffalo's Lower West Side?",
+    "correct_answer": "D'Youville College",
+    "wrong_answers": [
+      "Canisius College",
+      "Medaille College",
+      "Daemen College"
+    ],
+    "explanation": "Grover Cleveland High School is nearby.",
+    "source_url": "https://en.wikipedia.org/wiki/Lower_West_Side,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "landmarks"
+    ]
   }
 ]
