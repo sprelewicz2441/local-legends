@@ -17,6 +17,26 @@ class Seo
 
   BASE = ENV.fetch("APP_URL", "https://locallegends.fun").chomp("/")
 
+  # The picture a link shows in a text or feed. The tags live in the page's <!--seo--> block (not above it) so a
+  # page can swap the picture and a crawler only ever sees one.
+  IMAGES = {
+    default: [ "/og-image.png", "Local Legends: trivia for the people who live there" ],
+    invite: [ "/og-invite.jpg", "You have been challenged to a head-to-head trivia match on Local Legends" ]
+  }.freeze
+
+  def self.image_tags(kind = :default)
+    path, alt = IMAGES.fetch(kind)
+    url = ERB::Util.html_escape("#{BASE}#{path}")
+    [
+      %(<meta property="og:image" content="#{url}" />),
+      %(<meta property="og:image:width" content="1200" />),
+      %(<meta property="og:image:height" content="630" />),
+      %(<meta property="og:image:alt" content="#{ERB::Util.html_escape(alt)}" />),
+      %(<meta name="twitter:card" content="summary_large_image" />),
+      %(<meta name="twitter:image" content="#{url}" />)
+    ]
+  end
+
   # Returns a Page for a request path, or nil for paths that are not a known landing page.
   def self.page_for(path, city_name_for)
     parts = path.to_s.split("/").reject(&:blank?)
@@ -41,6 +61,7 @@ class Seo
       %(<meta name="twitter:title" content="#{esc.(page.title)}" />),
       %(<meta name="twitter:description" content="#{esc.(page.description)}" />)
     ]
+    tags.concat(image_tags)
     tags << %(<script type="application/ld+json">#{structured_data(page, url).to_json}</script>) if page.path.count("/") == 1
     tags.join("\n    ")
   end
@@ -74,7 +95,7 @@ class Seo
     end
   end
 
-  def self.preview_head(title, description, path, query = nil)
+  def self.preview_head(title, description, path, query = nil, image: :default)
     esc = ERB::Util.method(:html_escape)
     url = "#{BASE}#{path}#{query}"
     [
@@ -85,12 +106,13 @@ class Seo
       %(<meta property="og:title" content="#{esc.(title)}" />),
       %(<meta property="og:description" content="#{esc.(description)}" />),
       %(<meta name="twitter:title" content="#{esc.(title)}" />),
-      %(<meta name="twitter:description" content="#{esc.(description)}" />)
+      %(<meta name="twitter:description" content="#{esc.(description)}" />),
+      *image_tags(image)
     ].join("\n    ")
   end
 
   def self.noindex_head
-    %(<title>Local Legends</title>\n    <meta name="robots" content="noindex, nofollow" />)
+    [ %(<title>Local Legends</title>), %(<meta name="robots" content="noindex, nofollow" />), *image_tags ].join("\n    ")
   end
 
   def self.structured_data(page, url)

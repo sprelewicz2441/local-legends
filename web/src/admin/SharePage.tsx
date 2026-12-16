@@ -54,7 +54,7 @@ function CardImage({ spec }: { spec: CardSpec }) {
   return <img className="share-card-img" src={src} alt={`${spec.eyebrow}: ${spec.big}`} />
 }
 
-function Sample({ title, when, message, card, preview = true }: { title: string; when: string; message: ShareMessage; card?: CardSpec; preview?: boolean }) {
+function Sample({ title, when, message, card, image, preview = true }: { title: string; when: string; message: ShareMessage; card?: CardSpec; image?: string; preview?: boolean }) {
   const [copied, setCopied] = useState(false)
   const copy = async () => { try { await navigator.clipboard.writeText(`${message.text}\n${message.url}`); setCopied(true); setTimeout(() => setCopied(false), 1500) } catch { /* ignore */ } }
   return (
@@ -69,6 +69,13 @@ function Sample({ title, when, message, card, preview = true }: { title: string;
           <h4>Link preview</h4>
           {preview ? <Unfurl url={message.url} /> : <p className="dim small">Built from the challenger’s real name when someone opens a real invite link.</p>}
         </div>
+        {image && (
+          <div className="stack">
+            <h4>Link preview picture</h4>
+            <img className="share-card-img" src={image} alt="The picture invite links show in a text or feed" />
+            <p className="dim small">Every invite link shows this picture.</p>
+          </div>
+        )}
         {card && (
           <div className="stack">
             <h4>Image card</h4>
@@ -113,7 +120,7 @@ export function SharePage() {
       <h2>Challenge</h2>
       <Sample title="Match win" when="Match page after you win. Losers get a Rematch button instead." message={winShare(city, { your_wins: 2, their_wins: 1 }, 'Maya')} card={winCard(city, { your_wins: 2, their_wins: 1 }, 'Maya')} />
       <Sample title="Invite" when="Sent by text, share sheet, copy or email when you challenge a friend. Also the way to invite someone to a non-Party match."
-        message={{ text: inviteText('Sam', city.name), url: inviteUrl(city.slug, 'SAMPLE') }} preview={false} />
+        message={{ text: inviteText('Sam', city.name), url: inviteUrl(city.slug, 'SAMPLE') }} image="/og-invite.jpg" preview={false} />
       <Sample title="Party join link" when="Inside the QR code on the lobby and TV screens."
         message={{ text: 'Scan to join the room.', url: joinUrl(city.slug, 'ABCD') }} preview={false} />
 

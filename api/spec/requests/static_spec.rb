@@ -43,6 +43,14 @@ RSpec.describe "SPA fallback" do
       expect(response.headers["X-Robots-Tag"]).to be_nil
     end
 
+    it "gives every other page the standard picture, once" do
+      get "/buffalo"
+      expect(response.body).to include('property="og:image" content="https://locallegends.fun/og-image.png"')
+      expect(response.body.scan('property="og:image"').size).to eq 1
+      get "/buffalo/play/ABCD"
+      expect(response.body.scan('property="og:image"').size).to eq 1
+    end
+
     it "adds structured data on the city home page only" do
       get "/buffalo"
       expect(response.body).to include("application/ld+json")
@@ -95,6 +103,8 @@ RSpec.describe "SPA fallback" do
         challenge = Challenge.build_for(creator: creator, city: City.find_by!(slug: "buffalo"), params: {}).tap(&:save!)
         get "/buffalo/c/#{challenge.token}"
         expect(response.body).to include("<title>Sam challenged you to Buffalo trivia</title>")
+        expect(response.body).to include('property="og:image" content="https://locallegends.fun/og-invite.jpg"')
+        expect(response.body.scan('property="og:image"').size).to eq 1
         get "/buffalo/c/nope"
         expect(response.body).to include("<title>Local Legends</title>")
       end

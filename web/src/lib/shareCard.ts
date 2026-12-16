@@ -9,15 +9,8 @@ export interface CardSpec {
 
 function rng(seed: number) { return () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296 } }
 
-export async function drawCard(spec: CardSpec): Promise<HTMLCanvasElement | null> {
-  const canvas = document.createElement('canvas')
-  canvas.width = 1200; canvas.height = 630
-  const g = canvas.getContext('2d')
-  if (!g) return null
-  try { await Promise.all([document.fonts.load('800 80px Cinzel'), document.fonts.load('700 30px "Chakra Petch"')]) } catch { /* fall back to system fonts */ }
-  const title = '"Cinzel", Georgia, serif'
-  const hud = '"Chakra Petch", system-ui, sans-serif'
-
+/** The night scene behind every card: sky, stars, moon and a lit skyline. */
+function paintNight(g: CanvasRenderingContext2D) {
   const sky = g.createLinearGradient(0, 0, 0, 630)
   sky.addColorStop(0, '#060c24'); sky.addColorStop(0.65, '#10204f'); sky.addColorStop(1, '#3a2a55')
   g.fillStyle = sky; g.fillRect(0, 0, 1200, 630)
@@ -45,6 +38,18 @@ export async function drawCard(spec: CardSpec): Promise<HTMLCanvasElement | null
   const fade = g.createLinearGradient(0, 120, 0, 630)
   fade.addColorStop(0, 'rgba(6,12,36,.0)'); fade.addColorStop(0.45, 'rgba(6,12,36,.72)'); fade.addColorStop(1, 'rgba(6,12,36,.85)')
   g.fillStyle = fade; g.fillRect(0, 120, 1200, 510)
+}
+
+export async function drawCard(spec: CardSpec): Promise<HTMLCanvasElement | null> {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1200; canvas.height = 630
+  const g = canvas.getContext('2d')
+  if (!g) return null
+  try { await Promise.all([document.fonts.load('800 80px Cinzel'), document.fonts.load('700 30px "Chakra Petch"')]) } catch { /* fall back to system fonts */ }
+  const title = '"Cinzel", Georgia, serif'
+  const hud = '"Chakra Petch", system-ui, sans-serif'
+
+  paintNight(g)
 
   g.textAlign = 'center'
   const gold = g.createLinearGradient(0, 40, 0, 110)
@@ -92,4 +97,57 @@ export async function saveCard(spec: CardSpec, filename = 'local-legends.png'): 
   document.body.appendChild(a); a.click(); a.remove()
   setTimeout(() => URL.revokeObjectURL(a.href), 2000)
   return 'saved'
+}
+
+const GOLD_STOPS: [number, string][] = [[0, '#ffe58a'], [1, '#d99a1f']]
+const goldFill = (g: CanvasRenderingContext2D, y0: number, y1: number) => {
+  const gr = g.createLinearGradient(0, y0, 0, y1)
+  for (const [o, c] of GOLD_STOPS) gr.addColorStop(o, c)
+  return gr
+}
+
+/** The picture for challenge invite links: crossed swords over the skyline. `line` is the small text under the title. */
+export async function drawInviteCard(place: string, line = 'Head-to-head trivia. Play whenever you like.'): Promise<HTMLCanvasElement | null> {
+  const canvas = document.createElement('canvas')
+  canvas.width = 1200; canvas.height = 630
+  const g = canvas.getContext('2d')
+  if (!g) return null
+  try { await Promise.all([document.fonts.load('800 80px Cinzel'), document.fonts.load('700 30px "Chakra Petch"')]) } catch { /* fall back */ }
+  const title = '"Cinzel", Georgia, serif'
+  const hud = '"Chakra Petch", system-ui, sans-serif'
+  paintNight(g)
+
+  g.textAlign = 'center'
+  g.fillStyle = goldFill(g, 40, 110); g.font = `800 54px ${title}`
+  g.fillText('LOCAL LEGENDS', 600, 92)
+  g.fillStyle = '#9fb0e6'; g.font = `600 24px ${hud}`
+  g.fillText(`${place.toUpperCase()} TRIVIA`, 600, 132)
+
+  // Crossed swords with a gem at the crossing.
+  const sword = (angle: number) => {
+    g.save(); g.translate(600, 262); g.rotate(angle)
+    const blade = g.createLinearGradient(-9, 0, 9, 0)
+    blade.addColorStop(0, '#9aa7d1'); blade.addColorStop(0.5, '#f4f7ff'); blade.addColorStop(1, '#8794c4')
+    g.fillStyle = blade
+    g.beginPath(); g.moveTo(-9, 70); g.lineTo(-9, -78); g.lineTo(0, -108); g.lineTo(9, -78); g.lineTo(9, 70); g.closePath(); g.fill()
+    g.fillStyle = goldFill(g, 60, 80); g.beginPath(); g.roundRect(-34, 62, 68, 13, 6); g.fill()
+    g.fillStyle = '#b97d12'; g.beginPath(); g.roundRect(-7, 75, 14, 40, 5); g.fill()
+    g.fillStyle = goldFill(g, 112, 128); g.beginPath(); g.arc(0, 121, 10, 0, Math.PI * 2); g.fill()
+    g.restore()
+  }
+  g.shadowColor = 'rgba(255,200,61,.35)'; g.shadowBlur = 24
+  sword(Math.PI / 4); sword(-Math.PI / 4)
+  g.shadowBlur = 0
+  g.save(); g.translate(600, 262); g.rotate(Math.PI / 4)
+  g.fillStyle = goldFill(g, -16, 16); g.fillRect(-15, -15, 30, 30)
+  g.strokeStyle = '#7a5410'; g.lineWidth = 3; g.strokeRect(-15, -15, 30, 30)
+  g.restore()
+
+  g.fillStyle = goldFill(g, 360, 450); g.font = `800 104px ${title}`
+  g.fillText('CHALLENGE', 600, 450)
+  g.fillStyle = '#ffffff'; g.font = `600 34px ${hud}`
+  g.fillText(line, 600, 510)
+  g.fillStyle = '#c9d4ff'; g.font = `600 26px ${hud}`
+  g.fillText('locallegends.fun', 600, 596)
+  return canvas
 }

@@ -46,7 +46,7 @@ class StaticController < ActionController::API
       challenge = Challenge.includes(:creator).find_by(token: parts[2]) or return nil
       Seo.preview_head("#{challenge.creator.display_name} challenged you to #{short} trivia",
                        "Head-to-head #{short} trivia on Local Legends. Play whenever you like. Accept the challenge and see who knows the city best.",
-                       request.path)
+                       request.path, image: :invite)
     end
   end
 
