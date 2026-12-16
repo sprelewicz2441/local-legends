@@ -34,7 +34,7 @@ export function TvIntro({ view }: { view: View }) {
   return (
     <div className="tv" style={{ textAlign: 'center', justifyContent: 'center' }}>
       <div className="intro-title" style={{ fontSize: 'clamp(60px, 10vw, 200px)' }}>Ready?</div>
-      <div className="hud" style={{ justifyContent: 'center' }}>{view.total} questions · {view.timing.question_ms / 1000} seconds each</div>
+      <div className="hud" style={{ justifyContent: 'center' }}>{view.total} questions · {view.timing.question_ms / 1000} seconds each, more for long ones</div>
       <p className="dim">Quick answers and streaks score extra{(view.total ?? 0) >= 5 ? '. The last question counts double.' : '.'}</p>
     </div>
   )
@@ -47,7 +47,7 @@ export function TvQuestion({ view, offset }: { view: View; offset: number }) {
       <div className="hud"><span>Room {view.code}</span><span>Q {(view.index ?? 0) + 1}/{view.total} · {view.answered_count}/{view.player_count} answered</span></div>
       {view.double && <DoubleBanner />}
       <div className="head">
-        <CountdownRing remainingMs={remaining} totalMs={view.timing.question_ms} size={Math.max(120, Math.min(260, window.innerWidth * 0.13))} />
+        <CountdownRing remainingMs={remaining} totalMs={view.question_ms ?? view.timing.question_ms} size={Math.max(120, Math.min(260, window.innerWidth * 0.13))} />
         <div style={{ display: 'flex', gap: 16, alignItems: 'center' }}>
           <CategoryIcon name={view.topics?.[0]?.icon ?? 'pin'} size={48} />
           <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{view.prompt}</h1>

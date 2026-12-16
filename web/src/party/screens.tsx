@@ -61,7 +61,7 @@ export function IntroScreen({ view }: { view: View }) {
     <div className="screen center">
       <div className="hud" style={{ gap: 12 }}>Get ready</div>
       <div className="intro-title">Ready?</div>
-      <div className="hud">{view.total} questions · {view.timing.question_ms / 1000} seconds each</div>
+      <div className="hud">{view.total} questions · {view.timing.question_ms / 1000} seconds each, more for long ones</div>
       <p className="dim" style={{ textAlign: 'center', maxWidth: 320 }}>Quick answers and streaks score extra{(view.total ?? 0) >= 5 ? '. The last question counts double.' : '.'}</p>
     </div>
   )
@@ -81,7 +81,7 @@ export function QuestionScreen({ view, offset, onAnswer }: { view: View; offset:
     <div className="screen">
       <div className="hud"><span><CategoryIcon name={icon} size={16} /> Q {(view.index ?? 0) + 1}/{view.total}{streak >= 2 && <b className="flame" style={{ marginLeft: 8 }}>🔥 {streak}</b>}</span><span>{view.me?.score ?? 0} pts</span></div>
       {view.double && <DoubleBanner />}
-      <CountdownRing remainingMs={remaining} totalMs={view.timing.question_ms} />
+      <CountdownRing remainingMs={remaining} totalMs={view.question_ms ?? view.timing.question_ms} />
       <h1 className="q" style={{ textTransform: 'none', letterSpacing: 0, fontFamily: 'var(--font-body)' }}>{view.prompt}</h1>
       <div className="answers">
         {view.options?.map((o, i) => (

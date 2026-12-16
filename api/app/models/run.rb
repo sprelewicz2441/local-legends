@@ -52,8 +52,8 @@ class Run < ApplicationRecord
     levels = Game::Room::DIFFICULTY_LEVELS[s["difficulty"].to_s]
     scope = Question.approved.for_city(city).with_any_topic(topics.presence).with_difficulty(levels)
     scope = scope.where.not(id: exclude) if exclude.any?
-    limit = s["format"] == "timed" ? TIMED_POOL : s["count"].to_i.clamp(1, 30)
-    scope.order(Arel.sql("RANDOM()")).limit(limit).pluck(:id)
+    return scope.order(Arel.sql("RANDOM()")).limit(TIMED_POOL).pluck(:id) if s["format"] == "timed"
+    Game::Deal.pick(scope, s["count"].to_i.clamp(1, 30), mixed: levels.nil?).map(&:id)
   end
 
   def finished? = phase == "finished"
@@ -63,7 +63,10 @@ class Run < ApplicationRecord
   def total = question_ids.size
   def current_question = questions_by_id[question_ids[position]]
   def questions_by_id = (@questions_by_id ||= Question.where(id: question_ids).includes(:topics).index_by(&:id))
-  def deadline_ms = question_started_at && ((question_started_at.to_f * 1000).to_i + QUESTION_MS)
+  # This question's time: 10 seconds, plus reading time for long ones (Game::Timing).
+  def limit_ms_for(q) = Game::Timing.limit_ms(q.prompt, q.options, QUESTION_MS)
+  def current_limit_ms = current_question ? limit_ms_for(current_question) : QUESTION_MS
+  def deadline_ms = question_started_at && ((question_started_at.to_f * 1000).to_i + current_limit_ms)
 
   # Applies a missed deadline: an unanswered question scores nothing and moves to its reveal.
   def sync!(now: Time.current)
@@ -72,7 +75,7 @@ class Run < ApplicationRecord
       finish_timed!(ends_at) if now > ends_at + (GRACE_MS / 1000.0).seconds
       return self
     end
-    return self if elapsed_ms(now) <= QUESTION_MS + GRACE_MS
+    return self if elapsed_ms(now) <= current_limit_ms + GRACE_MS
     record_answer!(nil, now)
     self
   end
@@ -106,7 +109,7 @@ class Run < ApplicationRecord
   def view(now: Time.current)
     with_lock { sync!(now: now) } if phase == "question" && persisted?
     base = { id: id, token: token, kind: kind, phase: phase, server_now: (now.to_f * 1000).to_i, index: position, total: total,
-             score: score, correct_count: correct_count, question_ms: timed? ? time_limit_ms : QUESTION_MS, timed: timed? }
+             score: score, correct_count: correct_count, question_ms: timed? ? time_limit_ms : current_limit_ms, timed: timed? }
     case phase
     when "question" then base.merge(question_view)
     when "reveal" then base.merge(reveal_view)
@@ -126,10 +129,11 @@ class Run < ApplicationRecord
 
   def record_answer!(choice, now)
     q = current_question
-    ms = [elapsed_ms(now), QUESTION_MS].min
+    limit = limit_ms_for(q)
+    ms = [elapsed_ms(now), limit].min
     correct = !choice.nil? && choice == q.correct_answer
     streak_before = answers.reverse.take_while { _1["correct"] }.size
-    pts = Game::Scoring.score(correct: correct, difficulty: q.difficulty, elapsed_ms: ms, limit_ms: QUESTION_MS,
+    pts = Game::Scoring.score(correct: correct, difficulty: q.difficulty, elapsed_ms: ms, limit_ms: limit,
                               streak_before: streak_before, double: Game::Scoring.double?(position, total))
     answer = { "qid" => q.id, "choice" => choice, "correct" => correct, "ms" => ms, "points" => pts[:points], "base" => pts[:base],
                "bonus" => pts[:bonus], "streak_bonus" => pts[:streak_bonus], "multiplier" => pts[:multiplier], "streak" => correct ? streak_before + 1 : 0 }

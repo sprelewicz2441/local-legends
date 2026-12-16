@@ -27,6 +27,8 @@ export interface View {
   topics?: QuestionTopic[]
   difficulty?: number
   deadline_at?: number
+  /** This question's own time (long ones get reading time); falls back to timing.question_ms. */
+  question_ms?: number
   answered_count?: number
   player_count?: number
   locked?: string | null

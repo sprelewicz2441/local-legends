@@ -28,6 +28,13 @@ export function recordBest(city: string, run: RunView): boolean {
   return true
 }
 
+// The settings of the last Solo game, so "Play again" can start the same game in one tap.
+const lastKey = (city: string) => `ll:solo-last:${city}`
+export function saveLastSolo(city: string, settings: Record<string, unknown>) { try { localStorage.setItem(lastKey(city), JSON.stringify(settings)) } catch { /* ignore */ } }
+export function loadLastSolo(city: string): Record<string, unknown> | null {
+  try { return JSON.parse(localStorage.getItem(lastKey(city)) ?? 'null') } catch { return null }
+}
+
 /** Opens the phone's share sheet (text, WhatsApp, anything), or copies the link where that isn't available. */
 export async function shareLink(url: string, text: string): Promise<'shared' | 'copied' | 'failed'> {
   try {

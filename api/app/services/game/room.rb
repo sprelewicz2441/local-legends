@@ -212,11 +212,8 @@ module Game
       city = City.find_by!(slug: s["city_slug"])
       topics = Topic.where(slug: s["settings"]["topics"])
       scope = Question.approved.for_city(city).with_any_topic(topics.presence).with_difficulty(DIFFICULTY_LEVELS[s["settings"]["difficulty"]])
-      count = s["settings"]["count"]
-      used = Array(s["used_question_ids"])
-      picked = used.empty? ? [] : scope.where.not(id: used).includes(:topics).order(Arel.sql("RANDOM()")).limit(count).to_a
-      # Fresh questions first; if the pool is nearly spent, top up with ones already played.
-      picked += scope.where.not(id: picked.map(&:id)).includes(:topics).order(Arel.sql("RANDOM()")).limit(count - picked.size).to_a if picked.size < count
+      mixed = s["settings"]["difficulty"] == "mixed"
+      picked = Deal.pick(scope.includes(:topics), s["settings"]["count"], mixed: mixed, avoid: Array(s["used_question_ids"]))
       picked.map do |q|
         options = q.options
         { "id" => q.id, "prompt" => q.prompt, "correct" => q.correct_answer, "options" => options,
@@ -232,7 +229,8 @@ module Game
       s["answers"] = {}
       s["results"] = {}
       s["question_started_at"] = now
-      s["deadline_at"] = now + s["timing"]["question_ms"]
+      q = s["questions"][index]
+      s["deadline_at"] = now + Timing.limit_ms(q["prompt"], q["options"], s["timing"]["question_ms"])
       true
     end
 
@@ -244,7 +242,7 @@ module Game
     # Scores everyone, moves to reveal. Returns [[question_id, correct, ms], ...] for stats.
     def close_question!(s, now)
       q = s["questions"][s["index"]]
-      limit = s["timing"]["question_ms"]
+      limit = s["deadline_at"] - s["question_started_at"] # this question's own time (long ones get reading time)
       stats = []
       s["players"].each_value do |p|
         a = s["answers"][p["id"]]

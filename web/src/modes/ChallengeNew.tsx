@@ -98,7 +98,7 @@ export function ChallengeNew() {
             ? <ConsoleStepper label="Time" hint="Each player gets this long per round. Most right answers wins; harder questions are worth a little extra." options={TIME_OPTIONS.map((o) => ({ ...o, label: fmtTime(o.value) }))} value={seconds} onChange={setSeconds} />
             : <ConsoleStepper label="Questions" hint="Questions per round. You both get the same ones." options={QUESTION_OPTIONS} value={perRound} onChange={setPerRound} />}
           <ConsoleLink label="Categories" value={categorySummary(city.topics, topics)} hint="Choose which topics to be asked about." onClick={() => setView('categories')} />
-          <ConsoleStepper label="Difficulty" hint="Mixed uses every level." options={DIFFICULTY_OPTIONS} value={difficulty} onChange={setDifficulty} />
+          <ConsoleStepper label="Difficulty" hint="Mixed starts easy and builds to a hard finish." options={DIFFICULTY_OPTIONS} value={difficulty} onChange={setDifficulty} />
         </ConsoleList>
       </ConsoleSection>
 

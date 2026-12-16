@@ -39,6 +39,7 @@ module Game
       options = pid ? Shuffler.for_player(q, state["players"][pid]["token"], state["index"]) : q["display_options"]
       { index: state["index"], total: state["questions"].size, prompt: q["prompt"], options: options,
         topics: q["topics"], difficulty: q["difficulty"], deadline_at: state["deadline_at"],
+        question_ms: state["deadline_at"] - state["question_started_at"],
         started_at: state["question_started_at"], answered_count: state["answers"].size,
         player_count: state["players"].size, double: Scoring.double?(state["index"], state["questions"].size),
         streak: pid ? state["players"][pid]["streak"].to_i : 0, locked: pid ? state["answers"][pid]&.fetch("choice") : nil }

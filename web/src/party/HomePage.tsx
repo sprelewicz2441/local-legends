@@ -57,7 +57,7 @@ export function HomePage() {
         <ConsoleList label="Room settings">
           <ConsoleText label="Your name" value={name} onChange={setName} maxLength={16} placeholder="Display name" autoComplete="nickname" autoFocus hint="This is what everyone sees on the leaderboard." />
           <ConsoleLink label="Categories" value={categorySummary(city.topics, topics)} hint="Choose which topics the room is asked about." onClick={() => setView('categories')} />
-          <ConsoleStepper label="Difficulty" hint="Mixed uses every level." options={DIFFICULTY_OPTIONS} value={difficulty} onChange={setDifficulty} />
+          <ConsoleStepper label="Difficulty" hint="Mixed starts easy and builds to a hard finish." options={DIFFICULTY_OPTIONS} value={difficulty} onChange={setDifficulty} />
           <ConsoleStepper label="Questions" hint="How many questions in the game." options={COUNT_OPTIONS} value={count} onChange={setCount} />
         </ConsoleList>
       </ConsoleScreen>

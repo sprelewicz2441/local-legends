@@ -106,3 +106,13 @@ A right answer scores its difficulty base (100 / 125 / 150) plus a speed bonus (
 already in a row (capped at +40). In games of five or more questions the **last question counts double**, so whoever is behind can
 still win. The reveal shows who moved up or down the leaderboard, and the Party final screen hands out awards (Sharpshooter, On fire,
 Quick draw). Timed mode keeps its own rules (see above): no streaks, no double.
+
+## Pacing (all modes except timed)
+
+- **Question time** (`Game::Timing`): every question gets the base 10 seconds, plus 0.3 s for each word past 14 (prompt and all four options
+  together), capped at +6 s. The median question is about 20 words, so most get a little extra and the longest get 16 s. Speed bonuses are
+  measured against that question's own time. Views carry `question_ms` for the countdown.
+- **Difficulty curve** (`Game::Deal`): "Mixed" is about 30% easy, 45% medium and 25% hard, played easy to hard (10 questions: 3/5/2), so a game warms
+  up and the double-points last question is the hardest. Picking one difficulty is a plain random draw. The approved pool is 16% easy, 39% medium
+  and 45% hard, so a purely random "mixed" used to be nearly half hard.
+

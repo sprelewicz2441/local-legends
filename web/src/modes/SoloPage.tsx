@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import { api, ApiError } from '../lib/api'
 import { useAuth } from '../lib/auth'
 import { useCity } from '../lib/city'
-import { loadBest, saveRun } from '../lib/runs'
+import { loadBest, saveLastSolo, saveRun } from '../lib/runs'
 import type { MyGames, RunView, SoloBest } from '../lib/types'
 import { visitorInfo } from '../lib/visitor'
 import { ConsoleLink, ConsoleList, ConsoleScreen, ConsoleStepper, type Option } from '../ui/console'
@@ -42,6 +42,7 @@ export function SoloPage() {
     try {
       const settings = timed ? { topic_slugs: topics, difficulty, format: 'timed', time_limit_s: seconds } : { topic_slugs: topics, difficulty, count }
       const run = await api<RunView>(`/cities/${city.slug}/solo`, { settings, visitor: visitorInfo() })
+      saveLastSolo(city.slug, settings)
       saveRun({ id: run.id, token: run.token, back: `/${city.slug}/solo` })
       nav(`/${city.slug}/run/${run.id}`)
     } catch (e) { setError(e instanceof ApiError ? e.message : 'Could not start. Try again.'); setBusy(false) }
@@ -58,7 +59,7 @@ export function SoloPage() {
           ? <ConsoleStepper label="Time" hint="How long you get. Every right answer scores; harder questions are worth a little extra." options={TIME_OPTIONS.map((o) => ({ ...o, label: fmtTime(o.value) }))} value={seconds} onChange={setSeconds} />
           : <ConsoleStepper label="Questions" hint="How many questions in this game." options={COUNT_OPTIONS} value={count} onChange={setCount} />}
         <ConsoleLink label="Categories" value={categorySummary(city.topics, topics)} hint="Choose which topics to be asked about." onClick={() => setView('categories')} />
-        <ConsoleStepper label="Difficulty" hint="Mixed uses every level. Harder questions score more." options={DIFFICULTY_OPTIONS} value={difficulty} onChange={setDifficulty} />
+        <ConsoleStepper label="Difficulty" hint="Mixed starts easy and builds to a hard finish. Harder questions score more." options={DIFFICULTY_OPTIONS} value={difficulty} onChange={setDifficulty} />
       </ConsoleList>
     </ConsoleScreen>
   )

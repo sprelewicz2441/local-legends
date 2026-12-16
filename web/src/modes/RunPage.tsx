@@ -3,7 +3,11 @@ import { Link, Navigate, useParams } from 'react-router-dom'
 import { useCity } from '../lib/city'
 import { play } from '../lib/sfx'
 import { PlayOnce } from '../ui/PlayOnce'
-import { loadBest, loadRun, recordBest } from '../lib/runs'
+import { api, ApiError } from '../lib/api'
+import { loadDaily } from '../lib/daily'
+import { loadBest, loadLastSolo, loadRun, recordBest, saveRun } from '../lib/runs'
+import { useDaily } from '../lib/useDaily'
+import { visitorInfo } from '../lib/visitor'
 import type { RunView } from '../lib/types'
 import { Button } from '../ui/Button'
 import { ShareBar } from '../ui/ShareBar'
@@ -68,9 +72,42 @@ function SoloDone({ run, city }: { run: RunView; city: string }) {
       {run.summary && <ShareBar message={soloShare(cityInfo, run.summary)} card={soloCard(cityInfo, run.summary)} />}
       <RunRecap run={run} />
       <div className="grow" />
-      <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city}/solo`}>Play again</Link>
+      <DailyNudge city={city} />
+      <PlayAgain city={city} />
+      <Link className="dim" style={{ textAlign: 'center' }} to={`/${city}/solo`}>Change settings</Link>
       <Link className="btn alt" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city}/challenge/new`}>Challenge a friend</Link>
       <Link className="btn alt" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city}`}>Back to start</Link>
     </div>
+  )
+}
+
+/** One tap to play the same Solo game again (same mode, topics, difficulty and length). */
+function PlayAgain({ city }: { city: string }) {
+  const nav = useNavigate()
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState('')
+  const last = loadLastSolo(city)
+  if (!last) return <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city}/solo`}>Play again</Link>
+  const go = async () => {
+    setBusy(true); setError('')
+    try {
+      const run = await api<RunView>(`/cities/${city}/solo`, { settings: last, visitor: visitorInfo() })
+      saveRun({ id: run.id, token: run.token, back: `/${city}/solo` })
+      nav(`/${city}/run/${run.id}`)
+    } catch (e) { setError(e instanceof ApiError ? e.message : 'Could not start. Try again.'); setBusy(false) }
+  }
+  return <>{error && <p className="err" role="alert">{error}</p>}<Button onClick={go} disabled={busy}>{busy ? 'Starting…' : 'Play again'}</Button></>
+}
+
+/** After a Solo game: if today's Daily is still waiting, say so. Quiet once it's done. */
+function DailyNudge({ city }: { city: string }) {
+  const info = useDaily(city)
+  if (!info || info.run?.phase === 'finished' || loadDaily(city, info.date)?.done) return null
+  const started = info.run || loadDaily(city, info.date)
+  return (
+    <Link className="card stack" style={{ textAlign: 'center', textDecoration: 'none', color: 'inherit' }} to={`/${city}/daily`}>
+      <b>{started ? 'Finish today’s Daily' : `Today’s Daily #${info.number} is waiting`}</b>
+      <span className="dim">Five questions, the same for everyone. {info.streak ? `Keep your 🔥 ${info.streak} day streak.` : 'One try.'}</span>
+    </Link>
   )
 }
