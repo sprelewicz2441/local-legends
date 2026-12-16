@@ -24,10 +24,10 @@ export function ModeHome() {
   const base = `/${city.slug}`
   const daily = useDaily(city.slug)
   const items = [
+    { to: `${base}/challenge`, icon: <VersusIcon />, title: 'Challenge', text: 'Head-to-head with a friend, whenever you each have a minute.' },
     { to: `${base}/daily`, icon: <DailyIcon />, title: 'Daily', text: dailyText(city.slug, daily) },
     { to: `${base}/party`, icon: <PartyIcon />, title: 'Party', text: 'Everyone in the room, one shared screen. Join with a code.' },
     { to: `${base}/solo`, icon: <SoloIcon />, title: 'Solo', text: 'Play on your own: a set of questions or against the clock.' },
-    { to: `${base}/challenge`, icon: <VersusIcon />, title: 'Challenge', text: 'Head-to-head with a friend, whenever you each have a minute.' },
   ]
   return (
     <div className="screen console">

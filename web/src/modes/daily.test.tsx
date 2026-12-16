@@ -82,13 +82,13 @@ describe('DailyDone', () => {
 })
 
 describe('Daily on the home menu', () => {
-  it('is the first game mode and links to the daily', async () => {
+  it('sits second, under Challenge, and links to the daily', async () => {
     respond(info())
     at('/buffalo', <ModeHome />)
     const links = (await screen.findAllByRole('link')).filter((l) => l.classList.contains('c-menu-item'))
-    expect(links[0]).toHaveAttribute('href', '/buffalo/daily')
-    expect(links[0]).toHaveTextContent('Daily')
-    await waitFor(() => expect(links[0]).toHaveTextContent(/same for everyone/))
+    expect(links.map((l) => l.getAttribute('href'))).toEqual(['/buffalo/challenge', '/buffalo/daily', '/buffalo/party', '/buffalo/solo'])
+    expect(links[1]).toHaveTextContent('Daily')
+    await waitFor(() => expect(links[1]).toHaveTextContent(/same for everyone/))
   })
   it('says so when today’s is done', async () => {
     respond(info({ run: finishedRun }))
