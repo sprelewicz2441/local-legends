@@ -220,3 +220,15 @@ select.input { appearance: auto; }
 .award .d { color: var(--text-dim, #9aa); font-size: 13px; }
 .tv .awards { font-size: clamp(16px, 1.6vw, 30px); }
 @media (prefers-reduced-motion: reduce) { .pop-wrap *, .double-banner, .award { animation: none !important; } }
+
+/* Admin: share gallery */
+.share-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s4); align-items: start; }
+@media (max-width: 760px) { .share-grid { grid-template-columns: 1fr; } }
+.share-text { white-space: pre-wrap; font-family: inherit; background: rgba(255,255,255,.05); border-radius: 10px; padding: var(--s3); margin: 0; }
+.share-card-img { width: 100%; height: auto; border-radius: 12px; border: 1px solid #2b3768; }
+.unfurl { display: flex; flex-direction: column; border: 1px solid #2b3768; border-radius: 12px; overflow: hidden; background: rgba(255,255,255,.04); max-width: 420px; }
+.unfurl img { width: 100%; display: block; }
+.unfurl > div { padding: var(--s3); }
+.share-tags td { padding: 4px 16px 4px 0; vertical-align: top; }
+.share-sample h3, .share-sample h4 { margin: 0; }
+.share-sample h4 { font-size: 13px; text-transform: uppercase; letter-spacing: .06em; color: var(--c-muted, #9fb0e6); }

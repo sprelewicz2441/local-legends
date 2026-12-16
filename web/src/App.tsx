@@ -9,6 +9,7 @@ import { GeneratePage } from './admin/GeneratePage'
 import { ReviewPage } from './admin/ReviewPage'
 import { LibraryPage } from './admin/LibraryPage'
 import { MetricsPage } from './admin/MetricsPage'
+import { SharePage } from './admin/SharePage'
 import { AuthProvider } from './lib/auth'
 import { ModeHome } from './modes/ModeHome'
 import { SignInPage } from './modes/SignInPage'
@@ -31,6 +32,7 @@ export default function App() {
           <Route path="review" element={<ReviewPage />} />
           <Route path="library" element={<LibraryPage />} />
           <Route path="metrics" element={<MetricsPage />} />
+          <Route path="share" element={<SharePage />} />
         </Route>
         <Route path="/:citySlug" element={<CityLayout />}>
           <Route index element={<ModeHome />} />

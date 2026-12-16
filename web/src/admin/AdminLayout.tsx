@@ -54,6 +54,7 @@ export function AdminLayout() {
           <NavLink to="/admin/review">Review</NavLink>
           <NavLink to="/admin/library">Library</NavLink>
           <NavLink to="/admin/metrics">Metrics</NavLink>
+          <NavLink to="/admin/share">Share</NavLink>
         </nav>
         <button className="link" onClick={() => { clearToken(); setAuthed(false) }}>Sign out</button>
       </header>

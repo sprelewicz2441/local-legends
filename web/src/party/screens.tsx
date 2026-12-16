@@ -13,7 +13,7 @@ import { DoubleBanner, ScorePop } from '../ui/ScorePop'
 import { play } from '../lib/sfx'
 import { PlayOnce } from '../ui/PlayOnce'
 import { ShareBar } from '../ui/ShareBar'
-import { joinUrl, partyShare } from '../lib/share'
+import { joinUrl, partyCard, partyShare } from '../lib/share'
 
 const LETTERS = ['A', 'B', 'C', 'D']
 
@@ -143,10 +143,7 @@ export function FinalScreen({ view, onHome, onRematch, error }: { view: View; on
       <Awards awards={view.awards} />
       <Leaderboard entries={board} meId={view.me?.id} />
       {view.me && rank !== null && board.length > 1 && (
-        <ShareBar label={rank === 1 ? 'Share your win' : 'Share your result'} message={partyShare(city, rank, board.length, view.me.score)} card={{
-          place: city.name.split(',')[0], eyebrow: rank === 1 ? 'Party winner' : `Finished #${rank} of ${board.length}`,
-          big: view.me.score.toLocaleString('en-US'), line: rank === 1 ? 'points · 1st place' : 'points',
-        }} />
+        <ShareBar label={rank === 1 ? 'Share your win' : 'Share your result'} message={partyShare(city, rank, board.length, view.me.score)} card={partyCard(city, rank, board.length, view.me.score)} />
       )}
       <p className="err" role="alert">{error}</p>
       {view.is_host

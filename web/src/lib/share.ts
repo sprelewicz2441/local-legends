@@ -1,3 +1,4 @@
+import type { CardSpec } from './shareCard'
 import type { Challenge, RunSummary } from './types'
 
 /**
@@ -77,3 +78,22 @@ export async function shareMessage(m: ShareMessage): Promise<'shared' | 'copied'
   }
   try { await navigator.clipboard.writeText(`${m.text}\n${m.url}`); return 'copied' } catch { return 'failed' }
 }
+
+/** The picture that goes with each message, so pages and the admin gallery build exactly the same thing. */
+type Place = { name: string }
+const placeName = (c: Place) => c.name.split(',')[0]
+
+export function soloCard(city: Place, s: RunSummary): CardSpec {
+  const limit = s.timed ? s.time_limit_s ?? 0 : 0
+  return {
+    place: placeName(city), eyebrow: limit ? 'Time’s up' : 'Final score', big: fmt(s.score),
+    line: limit ? `${s.correct_count} right in ${clock(limit)}` : `${s.correct_count} of ${s.total} right`,
+    grid: s.answers.map((a) => a.correct),
+  }
+}
+export const partyCard = (city: Place, rank: number, players: number, score: number): CardSpec => ({
+  place: placeName(city), eyebrow: rank === 1 ? 'Party winner' : `Finished #${rank} of ${players}`, big: fmt(score), line: rank === 1 ? 'points · 1st place' : 'points',
+})
+export const winCard = (city: Place, c: Pick<Challenge, 'your_wins' | 'their_wins'>, them: string): CardSpec => ({
+  place: placeName(city), eyebrow: 'Match won', big: `${c.your_wins ?? 0}–${c.their_wins ?? 0}`, line: `I beat ${them}`,
+})

@@ -5,7 +5,7 @@ import { useAuth } from '../lib/auth'
 import { useCity } from '../lib/city'
 import { copyLink, mailLink, saveRun, shareLink, smsLink } from '../lib/runs'
 import type { Challenge, ChallengeRound, RunView } from '../lib/types'
-import { inviteText as inviteMessage, inviteUrl, winShare } from '../lib/share'
+import { inviteText as inviteMessage, inviteUrl, winCard, winShare } from '../lib/share'
 import { visitorInfo } from '../lib/visitor'
 import { ShareBar } from '../ui/ShareBar'
 import { Button } from '../ui/Button'
@@ -177,9 +177,7 @@ export function ChallengePage() {
       {!c.my_turn && c.status === 'active' && <p className="dim" style={{ textAlign: 'center' }}>Waiting for {them} to play round {open?.number}.</p>}
       {c.status === 'active' && !c.my_turn && c.can_nudge && <Button variant="alt" onClick={nudge} disabled={busy}>Remind {them}</Button>}
       {c.status === 'open' && c.you === 'creator' && <button className="link" onClick={cancel}>Cancel this challenge</button>}
-      {finished && youWon && <ShareBar label="Share the win" message={winShare(city, c, them)} card={{
-        place: city.name.split(',')[0], eyebrow: 'Match won', big: `${c.your_wins ?? 0}–${c.their_wins ?? 0}`, line: `I beat ${them}`,
-      }} />}
+      {finished && youWon && <ShareBar label="Share the win" message={winShare(city, c, them)} card={winCard(city, c, them)} />}
       {finished && <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city.slug}/challenge/new`}>{youWon ? 'New game' : 'Rematch: new game'}</Link>}
       <Link className="dim" style={{ textAlign: 'center' }} to={`/${city.slug}/challenge`}>My games</Link>
     </div>

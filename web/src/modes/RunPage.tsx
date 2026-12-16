@@ -7,7 +7,7 @@ import { loadBest, loadRun, recordBest } from '../lib/runs'
 import type { RunView } from '../lib/types'
 import { Button } from '../ui/Button'
 import { ShareBar } from '../ui/ShareBar'
-import { soloShare } from '../lib/share'
+import { soloCard, soloShare } from '../lib/share'
 import { fmtTime } from './options'
 import { RunPlayer, RunRecap } from './RunPlayer'
 import { useNavigate } from 'react-router-dom'
@@ -63,11 +63,7 @@ function SoloDone({ run, city }: { run: RunView; city: string }) {
       {isBest
         ? <div className="pop">{before ? 'New personal best!' : 'First score on the board'}</div>
         : before && <p className="dim" style={{ textAlign: 'center' }}>Your best: {before.score} ({before.correct}{limit ? ' right' : `/${before.total}`})</p>}
-      {run.summary && <ShareBar message={soloShare(cityInfo, run.summary)} card={{
-        place: cityInfo.name.split(',')[0], eyebrow: limit ? 'Time’s up' : 'Final score', big: run.summary.score.toLocaleString('en-US'),
-        line: limit ? `${run.summary.correct_count} right in ${fmtTime(limit ?? 0)}` : `${run.summary.correct_count} of ${run.summary.total} right`,
-        grid: run.summary.answers.map((a) => a.correct),
-      }} />}
+      {run.summary && <ShareBar message={soloShare(cityInfo, run.summary)} card={soloCard(cityInfo, run.summary)} />}
       <RunRecap run={run} />
       <div className="grow" />
       <Link className="btn primary" style={{ textAlign: 'center', textDecoration: 'none' }} to={`/${city}/solo`}>Play again</Link>
