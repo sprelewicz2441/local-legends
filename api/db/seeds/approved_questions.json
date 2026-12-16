@@ -9196,5 +9196,4021 @@
       "bills",
       "history"
     ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In which year did the Bills draft quarterback Josh Allen?",
+    "correct_answer": "2018",
+    "wrong_answers": [
+      "2016",
+      "2017",
+      "2019"
+    ],
+    "explanation": "Buffalo moved up to take him in the first round.",
+    "source_url": "https://en.wikipedia.org/wiki/Josh_Allen_(quarterback)",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Josh Allen was taken with which overall pick in the 2018 NFL Draft?",
+    "correct_answer": "Seventh",
+    "wrong_answers": [
+      "Third",
+      "Twelfth",
+      "Twenty-second"
+    ],
+    "explanation": "The Bills traded up from 12th to get him.",
+    "source_url": "https://en.wikipedia.org/wiki/2018_NFL_draft",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Bills running back went by the nickname 'Shady'?",
+    "correct_answer": "LeSean McCoy",
+    "wrong_answers": [
+      "Fred Jackson",
+      "C.J. Spiller",
+      "Marshawn Lynch"
+    ],
+    "explanation": "He made two Pro Bowls in Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/LeSean_McCoy",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Bills defensive end is the NFL's all-time sack leader?",
+    "correct_answer": "Bruce Smith",
+    "wrong_answers": [
+      "Kyle Williams",
+      "Bryce Paup",
+      "Aaron Schobel"
+    ],
+    "explanation": "He finished his career with 200 sacks.",
+    "source_url": "https://en.wikipedia.org/wiki/Bruce_Smith_(American_football)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which receiver led the NFL in catches and yards in 2020 in his first season with the Bills?",
+    "correct_answer": "Stefon Diggs",
+    "wrong_answers": [
+      "Cole Beasley",
+      "John Brown",
+      "Gabriel Davis"
+    ],
+    "explanation": "The Bills acquired him from Minnesota that offseason.",
+    "source_url": "https://en.wikipedia.org/wiki/Stefon_Diggs",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which coach ended the Bills' 17-year playoff drought in 2017?",
+    "correct_answer": "Sean McDermott",
+    "wrong_answers": [
+      "Doug Marrone",
+      "Dick Jauron",
+      "Rex Ryan"
+    ],
+    "explanation": "He was hired in January 2017.",
+    "source_url": "https://en.wikipedia.org/wiki/Sean_McDermott",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Bills play in which NFL division?",
+    "correct_answer": "AFC East",
+    "wrong_answers": [
+      "NFC East",
+      "AFC North",
+      "AFC West"
+    ],
+    "explanation": "Their division rivals are the Patriots, Dolphins and Jets.",
+    "source_url": "https://en.wikipedia.org/wiki/AFC_East",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Bills were a charter member of which league when they started in 1960?",
+    "correct_answer": "American Football League",
+    "wrong_answers": [
+      "National Football League",
+      "All-America Football Conference",
+      "United States Football League"
+    ],
+    "explanation": "They won back-to-back AFL titles in 1964 and 1965.",
+    "source_url": "https://en.wikipedia.org/wiki/American_Football_League",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In 2020 the Bills ended whose 11-year run of AFC East titles?",
+    "correct_answer": "New England Patriots",
+    "wrong_answers": [
+      "Miami Dolphins",
+      "New York Jets",
+      "Indianapolis Colts"
+    ],
+    "explanation": "It was Buffalo's first division title since 1995.",
+    "source_url": "https://en.wikipedia.org/wiki/2020_Buffalo_Bills_season",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Bills quarterback of 1998 to 2000 had a breakfast cereal named after him, Flutie Flakes?",
+    "correct_answer": "Doug Flutie",
+    "wrong_answers": [
+      "Jim Kelly",
+      "Rob Johnson",
+      "Drew Bledsoe"
+    ],
+    "explanation": "Proceeds went to a foundation for children with autism.",
+    "source_url": "https://en.wikipedia.org/wiki/Doug_Flutie",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills",
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What was the nickname of the Bills' no-huddle offense in the early 1990s?",
+    "correct_answer": "The K-Gun",
+    "wrong_answers": [
+      "The Run and Shoot",
+      "The West Coast Offense",
+      "Air Coryell"
+    ],
+    "explanation": "It was run by Jim Kelly and coordinated by Ted Marchibroda.",
+    "source_url": "https://en.wikipedia.org/wiki/K-Gun_offense",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Hall of Fame receiver caught passes from Jim Kelly for the Bills from 1989 to 1992?",
+    "correct_answer": "James Lofton",
+    "wrong_answers": [
+      "Art Monk",
+      "Cris Carter",
+      "Tim Brown"
+    ],
+    "explanation": "He had starred for Green Bay earlier in his career.",
+    "source_url": "https://en.wikipedia.org/wiki/James_Lofton",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "From 2016 to 2019 the Bills' home stadium carried the name of which company?",
+    "correct_answer": "New Era Field",
+    "wrong_answers": [
+      "Hertz Field",
+      "Ralph Wilson Field",
+      "Rich Field"
+    ],
+    "explanation": "The cap maker is based in Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Highmark_Stadium_(Orchard_Park)",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Sabres play in which professional league?",
+    "correct_answer": "National Hockey League",
+    "wrong_answers": [
+      "National Basketball Association",
+      "Major League Soccer",
+      "American Hockey League"
+    ],
+    "explanation": "They joined the NHL as an expansion team in 1970.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Sabres",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which star center did the Sabres draft second overall in 2015, right behind Connor McDavid?",
+    "correct_answer": "Jack Eichel",
+    "wrong_answers": [
+      "Dylan Strome",
+      "Mitch Marner",
+      "Noah Hanifin"
+    ],
+    "explanation": "He was the Sabres' captain before being traded in 2021.",
+    "source_url": "https://en.wikipedia.org/wiki/Jack_Eichel",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Rasmus Dahlin, the Sabres' first overall pick in 2018, was born in which country?",
+    "correct_answer": "Sweden",
+    "wrong_answers": [
+      "Finland",
+      "Czech Republic",
+      "Canada"
+    ],
+    "explanation": "He was the first Swedish defenseman taken first overall.",
+    "source_url": "https://en.wikipedia.org/wiki/Rasmus_Dahlin",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Sabres moved into their downtown arena, then called Marine Midland Arena, in which year?",
+    "correct_answer": "1996",
+    "wrong_answers": [
+      "1990",
+      "1999",
+      "2001"
+    ],
+    "explanation": "They had played at the Aud before that.",
+    "source_url": "https://en.wikipedia.org/wiki/KeyBank_Center",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks",
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Tage Thompson scored how many goals in his breakout 2022-23 season?",
+    "correct_answer": "47",
+    "wrong_answers": [
+      "41",
+      "52",
+      "35"
+    ],
+    "explanation": "It was a franchise record for a Sabres center.",
+    "source_url": "https://en.wikipedia.org/wiki/Tage_Thompson",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which natural gas billionaire bought the Sabres in 2011?",
+    "correct_answer": "Terry Pegula",
+    "wrong_answers": [
+      "Tom Golisano",
+      "John Rigas",
+      "Ralph Wilson"
+    ],
+    "explanation": "He later bought the Bills too.",
+    "source_url": "https://en.wikipedia.org/wiki/Terry_Pegula",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which two colors were on the Sabres' original 1970 jerseys?",
+    "correct_answer": "Blue and gold",
+    "wrong_answers": [
+      "Red and white",
+      "Black and gold",
+      "Blue and orange"
+    ],
+    "explanation": "The team returned to a blue and gold look in 2020.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Sabres",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Goo Goo Dolls song spent a then-record 18 weeks at No. 1 on Billboard's Hot 100 Airplay chart?",
+    "correct_answer": "Iris",
+    "wrong_answers": [
+      "Name",
+      "Slide",
+      "Black Balloon"
+    ],
+    "explanation": "It was written for the film City of Angels.",
+    "source_url": "https://en.wikipedia.org/wiki/Iris_(Goo_Goo_Dolls_song)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo Bandits play in which league?",
+    "correct_answer": "National Lacrosse League",
+    "wrong_answers": [
+      "National Hockey League",
+      "Premier Lacrosse League",
+      "Major League Lacrosse"
+    ],
+    "explanation": "They play indoors, usually on turf laid over a hockey rink.",
+    "source_url": "https://en.wikipedia.org/wiki/National_Lacrosse_League",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "bandits"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which people are credited with inventing lacrosse?",
+    "correct_answer": "Native Americans",
+    "wrong_answers": [
+      "The French",
+      "The Dutch",
+      "Scottish settlers"
+    ],
+    "explanation": "The Haudenosaunee and other nations played it for centuries.",
+    "source_url": "https://en.wikipedia.org/wiki/Lacrosse",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "bandits",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How is a National Lacrosse League game divided?",
+    "correct_answer": "Four 15-minute quarters",
+    "wrong_answers": [
+      "Three 20-minute periods",
+      "Two 30-minute halves",
+      "Four 12-minute quarters"
+    ],
+    "explanation": "The clock runs for 60 minutes of play.",
+    "source_url": "https://en.wikipedia.org/wiki/National_Lacrosse_League",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bandits"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Golden Griffins are the athletic teams of which Buffalo college?",
+    "correct_answer": "Canisius University",
+    "wrong_answers": [
+      "Niagara University",
+      "Buffalo State University",
+      "Daemen University"
+    ],
+    "explanation": "It is a Jesuit school on the city's northeast side.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_University",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Purple Eagles are the athletic teams of which school near Niagara Falls?",
+    "correct_answer": "Niagara University",
+    "wrong_answers": [
+      "Canisius University",
+      "St. Bonaventure University",
+      "SUNY Fredonia"
+    ],
+    "explanation": "It sits in Lewiston.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_University",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which school's teams are called the Bonnies?",
+    "correct_answer": "St. Bonaventure",
+    "wrong_answers": [
+      "Canisius",
+      "Niagara",
+      "Alfred"
+    ],
+    "explanation": "The school is in Allegany, near Olean.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Bonaventure_University",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former UB Bulls defensive star was the fifth overall pick of the 2014 NFL Draft?",
+    "correct_answer": "Khalil Mack",
+    "wrong_answers": [
+      "Aaron Donald",
+      "Von Miller",
+      "Jaret Patterson"
+    ],
+    "explanation": "Oakland took him.",
+    "source_url": "https://en.wikipedia.org/wiki/Khalil_Mack",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills",
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former Duke guard coached the UB men's basketball team to the 2015 NCAA Tournament?",
+    "correct_answer": "Bobby Hurley",
+    "wrong_answers": [
+      "Grant Hill",
+      "Christian Laettner",
+      "Jay Williams"
+    ],
+    "explanation": "He left for Arizona State afterward.",
+    "source_url": "https://en.wikipedia.org/wiki/Bobby_Hurley",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Rick James hit was sampled in MC Hammer's 'U Can't Touch This'?",
+    "correct_answer": "Super Freak",
+    "wrong_answers": [
+      "Give It to Me Baby",
+      "Mary Jane",
+      "Fire and Desire"
+    ],
+    "explanation": "Rick James grew up in Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Super_Freak",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Who is the lead singer and guitarist of the Goo Goo Dolls?",
+    "correct_answer": "John Rzeznik",
+    "wrong_answers": [
+      "Robby Takac",
+      "Mike Malinin",
+      "Matt Nathanson"
+    ],
+    "explanation": "Takac is the band's bassist.",
+    "source_url": "https://en.wikipedia.org/wiki/John_Rzeznik",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Griselda rapper released the 2020 album 'Burden of Proof'?",
+    "correct_answer": "Benny the Butcher",
+    "wrong_answers": [
+      "Conway the Machine",
+      "Westside Gunn",
+      "Mach-Hommy"
+    ],
+    "explanation": "The crew rose out of Buffalo's East Side.",
+    "source_url": "https://en.wikipedia.org/wiki/Benny_the_Butcher",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which metalcore band formed in Buffalo in 1998 and released 'Hot Damn!' in 2003?",
+    "correct_answer": "Every Time I Die",
+    "wrong_answers": [
+      "Converge",
+      "Killswitch Engage",
+      "The Dillinger Escape Plan"
+    ],
+    "explanation": "The band was from the Buffalo area.",
+    "source_url": "https://en.wikipedia.org/wiki/Every_Time_I_Die",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Lewiston venue on the Niagara Gorge hosts summer concerts, theater and arts programs?",
+    "correct_answer": "Artpark",
+    "wrong_answers": [
+      "Kleinhans",
+      "Shea's",
+      "Rapids Theatre"
+    ],
+    "explanation": "It is a state park devoted to the arts.",
+    "source_url": "https://en.wikipedia.org/wiki/Artpark",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Genesee County amusement park hosts big-name summer concerts?",
+    "correct_answer": "Darien Lake",
+    "wrong_answers": [
+      "Fantasy Island",
+      "Seabreeze",
+      "The Great Escape"
+    ],
+    "explanation": "It is a short drive east of Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Darien_Lake",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Chautauqua County city is the hometown of 10,000 Maniacs singer Natalie Merchant?",
+    "correct_answer": "Jamestown",
+    "wrong_answers": [
+      "Dunkirk",
+      "Fredonia",
+      "Olean"
+    ],
+    "explanation": "The band formed there in 1981.",
+    "source_url": "https://en.wikipedia.org/wiki/Natalie_Merchant",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which brand of hot sauce is the traditional base of Buffalo wing sauce?",
+    "correct_answer": "Frank's RedHot",
+    "wrong_answers": [
+      "Tabasco",
+      "Sriracha",
+      "Texas Pete"
+    ],
+    "explanation": "The Anchor Bar's original recipe used it.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_wing",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Weber's, a Buffalo-area favorite, is best known for which condiment?",
+    "correct_answer": "Horseradish mustard",
+    "wrong_answers": [
+      "Hot sauce",
+      "Barbecue sauce",
+      "Ketchup"
+    ],
+    "explanation": "It is sold in local stores and on hot dogs.",
+    "source_url": "https://en.wikipedia.org/wiki/Mustard_(condiment)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which supermarket chain, headquartered in Williamsville, is Buffalo's hometown grocery?",
+    "correct_answer": "Tops Friendly Markets",
+    "wrong_answers": [
+      "Wegmans",
+      "Price Chopper",
+      "ShopRite"
+    ],
+    "explanation": "The company is based just outside the city.",
+    "source_url": "https://en.wikipedia.org/wiki/Tops_Markets",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Canadian beer is wildly popular in Buffalo bars?",
+    "correct_answer": "Labatt Blue",
+    "wrong_answers": [
+      "Heineken",
+      "Corona",
+      "Coors Light"
+    ],
+    "explanation": "It is a Canadian brand sold across the border.",
+    "source_url": "https://en.wikipedia.org/wiki/Labatt_Brewing_Company",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In which month is the Taste of Buffalo, a big food festival on Delaware Avenue, held?",
+    "correct_answer": "July",
+    "wrong_answers": [
+      "May",
+      "August",
+      "September"
+    ],
+    "explanation": "It draws hundreds of thousands of people.",
+    "source_url": "https://en.wikipedia.org/wiki/Taste_of_Buffalo",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Easter treat from Polish tradition is sold at the Broadway Market?",
+    "correct_answer": "Butter lambs",
+    "wrong_answers": [
+      "Chocolate bunnies",
+      "Pickled eggs",
+      "Marzipan chicks"
+    ],
+    "explanation": "They are molded from butter.",
+    "source_url": "https://en.wikipedia.org/wiki/Broadway_Market_(Buffalo,_New_York)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In which year did the great Blizzard of '77 hit Buffalo?",
+    "correct_answer": "1977",
+    "wrong_answers": [
+      "1966",
+      "1985",
+      "1992"
+    ],
+    "explanation": "It began on January 28.",
+    "source_url": "https://en.wikipedia.org/wiki/Blizzard_of_1977",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo waterfront district sits on the site of the Erie Canal's original western end?",
+    "correct_answer": "Canalside",
+    "wrong_answers": [
+      "Larkin Square",
+      "Allentown",
+      "Elmwood Village"
+    ],
+    "explanation": "It hosts skating, concerts and a naval park.",
+    "source_url": "https://en.wikipedia.org/wiki/Canalside",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which destroyer at Buffalo's naval park is named for five brothers who died in World War II?",
+    "correct_answer": "USS The Sullivans",
+    "wrong_answers": [
+      "USS Croaker",
+      "USS Little Rock",
+      "USS Arizona"
+    ],
+    "explanation": "The ship is part of the Buffalo and Erie County Naval and Military Park.",
+    "source_url": "https://en.wikipedia.org/wiki/USS_The_Sullivans_(DD-537)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Founded in 1898, which Buffalo institution is among the oldest cancer research hospitals in the U.S.?",
+    "correct_answer": "Roswell Park Comprehensive Cancer Center",
+    "wrong_answers": [
+      "Mayo Clinic",
+      "MD Anderson",
+      "Johns Hopkins"
+    ],
+    "explanation": "It is on the Buffalo Niagara Medical Campus.",
+    "source_url": "https://en.wikipedia.org/wiki/Roswell_Park_Comprehensive_Cancer_Center",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which French acrobat crossed Niagara Gorge on a tightrope in 1859?",
+    "correct_answer": "Charles Blondin",
+    "wrong_answers": [
+      "Nik Wallenda",
+      "Philippe Petit",
+      "Harry Houdini"
+    ],
+    "explanation": "He once carried a man on his back.",
+    "source_url": "https://en.wikipedia.org/wiki/Charles_Blondin",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which surveyor laid out Buffalo's radial street plan in the early 1800s?",
+    "correct_answer": "Joseph Ellicott",
+    "wrong_answers": [
+      "Frederick Law Olmsted",
+      "Robert Moses",
+      "DeWitt Clinton"
+    ],
+    "explanation": "He worked for the Holland Land Company.",
+    "source_url": "https://en.wikipedia.org/wiki/Joseph_Ellicott_(surveyor)",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which luxury car brand, favored by presidents, was built in Buffalo?",
+    "correct_answer": "Pierce-Arrow",
+    "wrong_answers": [
+      "Packard",
+      "Duesenberg",
+      "Cadillac"
+    ],
+    "explanation": "The company made cars here until 1938.",
+    "source_url": "https://en.wikipedia.org/wiki/Pierce-Arrow",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo cemetery is the resting place of President Millard Fillmore?",
+    "correct_answer": "Forest Lawn",
+    "wrong_answers": [
+      "Mount Hope",
+      "Green-Wood",
+      "Lake View"
+    ],
+    "explanation": "Rick James and Red Jacket are buried there too.",
+    "source_url": "https://en.wikipedia.org/wiki/Forest_Lawn_Cemetery_(Buffalo,_New_York)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What was the lit centerpiece of the 1901 Pan-American Exposition?",
+    "correct_answer": "The Electric Tower",
+    "wrong_answers": [
+      "The Temple of Music",
+      "The Ferris Wheel",
+      "Machinery Hall"
+    ],
+    "explanation": "It stood about 389 feet tall.",
+    "source_url": "https://en.wikipedia.org/wiki/Pan-American_Exposition",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo museum occupies the only major building left from the 1901 Pan-American Exposition?",
+    "correct_answer": "Buffalo History Museum",
+    "wrong_answers": [
+      "Buffalo Museum of Science",
+      "Burchfield Penney Art Center",
+      "Buffalo AKG Art Museum"
+    ],
+    "explanation": "It was originally the New York State Building.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_History_Museum",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Erie Canal links Lake Erie at Buffalo with which river at Albany?",
+    "correct_answer": "Hudson River",
+    "wrong_answers": [
+      "Delaware River",
+      "Susquehanna River",
+      "Genesee River"
+    ],
+    "explanation": "It opened in 1825.",
+    "source_url": "https://en.wikipedia.org/wiki/Erie_Canal",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Haudenosaunee Confederacy is also known by what European name?",
+    "correct_answer": "Iroquois",
+    "wrong_answers": [
+      "Algonquin",
+      "Huron",
+      "Lakota"
+    ],
+    "explanation": "The Seneca are one of its nations.",
+    "source_url": "https://en.wikipedia.org/wiki/Iroquois",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which bridge connects Buffalo to Fort Erie, Ontario?",
+    "correct_answer": "Peace Bridge",
+    "wrong_answers": [
+      "Rainbow Bridge",
+      "Ambassador Bridge",
+      "Skyway"
+    ],
+    "explanation": "It opened in 1927.",
+    "source_url": "https://en.wikipedia.org/wiki/Peace_Bridge",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which of the three waterfalls at Niagara is the largest, and mostly on the Canadian side?",
+    "correct_answer": "Horseshoe Falls",
+    "wrong_answers": [
+      "American Falls",
+      "Bridal Veil Falls",
+      "Genesee Falls"
+    ],
+    "explanation": "It drops about 167 feet.",
+    "source_url": "https://en.wikipedia.org/wiki/Horseshoe_Falls",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Niagara Falls State Park attraction takes visitors along wooden decks beside Bridal Veil Falls?",
+    "correct_answer": "Cave of the Winds",
+    "wrong_answers": [
+      "Maid of the Mist",
+      "Journey Behind the Falls",
+      "Skylon Tower"
+    ],
+    "explanation": "You get soaked.",
+    "source_url": "https://en.wikipedia.org/wiki/Cave_of_the_Winds_(Niagara_Falls)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo house complex designed by Frank Lloyd Wright is a National Historic Landmark?",
+    "correct_answer": "Darwin D. Martin House",
+    "wrong_answers": [
+      "Wilcox Mansion",
+      "Roycroft Campus",
+      "Kleinhans Music Hall"
+    ],
+    "explanation": "It was built between 1903 and 1905.",
+    "source_url": "https://en.wikipedia.org/wiki/Darwin_D._Martin_House",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which downtown Buffalo street is best known for bars and nightlife?",
+    "correct_answer": "Chippewa Street",
+    "wrong_answers": [
+      "Delaware Avenue",
+      "Elmwood Avenue",
+      "Genesee Street"
+    ],
+    "explanation": "The strip is a favorite after Bills and Sabres games.",
+    "source_url": "https://en.wikipedia.org/wiki/Chippewa_Street",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which historic downtown Buffalo district, near KeyBank Center, is named for its street surface?",
+    "correct_answer": "Cobblestone District",
+    "wrong_answers": [
+      "Cathedral District",
+      "Theater District",
+      "Larkinville"
+    ],
+    "explanation": "It sits near Canalside.",
+    "source_url": "https://en.wikipedia.org/wiki/Cobblestone_District",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which river carries Lake Erie's water over Niagara Falls to Lake Ontario?",
+    "correct_answer": "Niagara River",
+    "wrong_answers": [
+      "Genesee River",
+      "St. Lawrence River",
+      "Hudson River"
+    ],
+    "explanation": "It forms part of the U.S. and Canada border.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_River",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which lake sits in Delaware Park, near the Buffalo AKG Art Museum?",
+    "correct_answer": "Hoyt Lake",
+    "wrong_answers": [
+      "Mirror Lake",
+      "Lake Marian",
+      "Silver Lake"
+    ],
+    "explanation": "Olmsted designed the park around it.",
+    "source_url": "https://en.wikipedia.org/wiki/Delaware_Park_(Buffalo)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Old Fort Niagara, which guards the mouth of the Niagara River, is in which village?",
+    "correct_answer": "Youngstown",
+    "wrong_answers": [
+      "Lewiston",
+      "Wilson",
+      "Olcott"
+    ],
+    "explanation": "The fort dates to 1726.",
+    "source_url": "https://en.wikipedia.org/wiki/Old_Fort_Niagara",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which island in the Niagara River is home to Fantasy Island amusement park?",
+    "correct_answer": "Grand Island",
+    "wrong_answers": [
+      "Goat Island",
+      "Navy Island",
+      "Strawberry Island"
+    ],
+    "explanation": "It sits between Buffalo and Niagara Falls.",
+    "source_url": "https://en.wikipedia.org/wiki/Grand_Island,_New_York",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo church on Michigan Avenue was a stop on the Underground Railroad?",
+    "correct_answer": "Michigan Street Baptist Church",
+    "wrong_answers": [
+      "St. Joseph Cathedral",
+      "Trinity Episcopal Church",
+      "Our Lady of Victory Basilica"
+    ],
+    "explanation": "It was built in 1845.",
+    "source_url": "https://en.wikipedia.org/wiki/Michigan_Street_Baptist_Church",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Niagara Falls, New York, is in which county?",
+    "correct_answer": "Niagara County",
+    "wrong_answers": [
+      "Erie County",
+      "Orleans County",
+      "Genesee County"
+    ],
+    "explanation": "Lockport is its county seat.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_County,_New_York",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "By surface area, where does Lake Erie rank among the five Great Lakes?",
+    "correct_answer": "Fourth",
+    "wrong_answers": [
+      "Second",
+      "Third",
+      "Fifth"
+    ],
+    "explanation": "Only Lake Ontario is smaller.",
+    "source_url": "https://en.wikipedia.org/wiki/Lake_Erie",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which 2003 Jim Carrey comedy is set in Buffalo?",
+    "correct_answer": "Bruce Almighty",
+    "wrong_answers": [
+      "Liar Liar",
+      "The Truman Show",
+      "Eternal Sunshine of the Spotless Mind"
+    ],
+    "explanation": "It was filmed in the area.",
+    "source_url": "https://en.wikipedia.org/wiki/Bruce_Almighty",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The 'buffalo' on the Bills' helmet is technically which animal?",
+    "correct_answer": "An American bison",
+    "wrong_answers": [
+      "An African buffalo",
+      "A water buffalo",
+      "A yak"
+    ],
+    "explanation": "Real buffalo live in Africa and Asia.",
+    "source_url": "https://en.wikipedia.org/wiki/American_bison",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills",
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo native 'Buffalo Bob' Smith hosted which classic children's TV show?",
+    "correct_answer": "Howdy Doody",
+    "wrong_answers": [
+      "Captain Kangaroo",
+      "Romper Room",
+      "Mister Rogers' Neighborhood"
+    ],
+    "explanation": "The show ran on NBC from 1947.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bob_Smith",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which free summer concert series fills Lafayette Square on Thursdays?",
+    "correct_answer": "Thursday at the Square",
+    "wrong_answers": [
+      "Friday Night Lights",
+      "Sunday Sessions",
+      "Tuesday Tunes"
+    ],
+    "explanation": "It has run for decades.",
+    "source_url": "https://en.wikipedia.org/wiki/Lafayette_Square_(Buffalo,_New_York)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lake-effect snow bands hit Buffalo hardest when the wind blows from which direction?",
+    "correct_answer": "Southwest",
+    "wrong_answers": [
+      "North",
+      "East",
+      "Southeast"
+    ],
+    "explanation": "The air then travels the full length of Lake Erie.",
+    "source_url": "https://en.wikipedia.org/wiki/Lake-effect_snow",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which classic comedian, star of 'I Love Lucy', was born in Jamestown, New York?",
+    "correct_answer": "Lucille Ball",
+    "wrong_answers": [
+      "Carol Burnett",
+      "Betty White",
+      "Mary Tyler Moore"
+    ],
+    "explanation": "Her museum is in Jamestown.",
+    "source_url": "https://en.wikipedia.org/wiki/Lucille_Ball",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo is credited with inventing which spicy party food?",
+    "correct_answer": "Chicken wings",
+    "wrong_answers": [
+      "Nachos",
+      "Soft pretzels",
+      "Sliders"
+    ],
+    "explanation": "They were first served at the Anchor Bar.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_wing",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Despite the name, Buffalo wings are made from which animal?",
+    "correct_answer": "Chicken",
+    "wrong_answers": [
+      "Bison",
+      "Turkey",
+      "Duck"
+    ],
+    "explanation": "The city, not the animal, gave them their name.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_wing",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which two pro teams share KeyBank Center?",
+    "correct_answer": "The Sabres and the Bandits",
+    "wrong_answers": [
+      "The Bills and the Sabres",
+      "The Bandits and the Bisons",
+      "The Bills and the Bandits"
+    ],
+    "explanation": "One plays hockey, the other lacrosse.",
+    "source_url": "https://en.wikipedia.org/wiki/KeyBank_Center",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "bandits",
+      "landmarks",
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which minor league baseball team plays at Sahlen Field?",
+    "correct_answer": "Buffalo Bisons",
+    "wrong_answers": [
+      "Buffalo Bulls",
+      "Rochester Red Wings",
+      "Buffalo Bandits"
+    ],
+    "explanation": "They are the Blue Jays' Triple-A club.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bisons_(IL)",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "UB, the school in Amherst and downtown Buffalo, stands for what?",
+    "correct_answer": "University at Buffalo",
+    "wrong_answers": [
+      "Upstate Buffalo",
+      "Union of Buffalo",
+      "United Buffalo"
+    ],
+    "explanation": "It is the largest school in the SUNY system.",
+    "source_url": "https://en.wikipedia.org/wiki/University_at_Buffalo",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What kind of animal is the Sabres' mascot, Sabretooth?",
+    "correct_answer": "A saber-toothed tiger",
+    "wrong_answers": [
+      "A buffalo",
+      "A wolf",
+      "A bear"
+    ],
+    "explanation": "His name matches the team's swords theme.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Sabres",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which world-famous waterfall is a short drive north of Buffalo?",
+    "correct_answer": "Niagara Falls",
+    "wrong_answers": [
+      "Victoria Falls",
+      "Angel Falls",
+      "Yosemite Falls"
+    ],
+    "explanation": "It sits on the border with Canada.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Falls",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Canadian city across the river from Niagara Falls, New York, is also called what?",
+    "correct_answer": "Niagara Falls, Ontario",
+    "wrong_answers": [
+      "Toronto",
+      "Hamilton",
+      "Fort Erie"
+    ],
+    "explanation": "The two cities share the falls.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Falls,_Ontario",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Toronto team is one of the Sabres' closest geographic rivals?",
+    "correct_answer": "Maple Leafs",
+    "wrong_answers": [
+      "Senators",
+      "Oilers",
+      "Flames"
+    ],
+    "explanation": "The two cities are about 100 miles apart.",
+    "source_url": "https://en.wikipedia.org/wiki/Toronto_Maple_Leafs",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which interstate, the New York State Thruway, runs through Buffalo?",
+    "correct_answer": "Interstate 90",
+    "wrong_answers": [
+      "Interstate 80",
+      "Interstate 81",
+      "Interstate 95"
+    ],
+    "explanation": "It runs east to Albany.",
+    "source_url": "https://en.wikipedia.org/wiki/Interstate_90_in_New_York",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Dyngus Day, Buffalo's big Polish celebration, falls on which day?",
+    "correct_answer": "Easter Monday",
+    "wrong_answers": [
+      "Fat Tuesday",
+      "Good Friday",
+      "St. Patrick's Day"
+    ],
+    "explanation": "People wear red and white and march in a parade.",
+    "source_url": "https://en.wikipedia.org/wiki/Dyngus_Day",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Shea's Buffalo is a historic what, downtown?",
+    "correct_answer": "Theater",
+    "wrong_answers": [
+      "Church",
+      "Train station",
+      "Hotel"
+    ],
+    "explanation": "It has a lavish Tiffany interior.",
+    "source_url": "https://en.wikipedia.org/wiki/Shea%27s_Performing_Arts_Center",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo is the largest city in which part of New York?",
+    "correct_answer": "Western New York",
+    "wrong_answers": [
+      "The Catskills",
+      "Long Island",
+      "The Adirondacks"
+    ],
+    "explanation": "Locals shorten it to WNY.",
+    "source_url": "https://en.wikipedia.org/wiki/Western_New_York",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which team plays home games at the Bills' stadium in Orchard Park?",
+    "correct_answer": "The Buffalo Bills",
+    "wrong_answers": [
+      "The Buffalo Bulls",
+      "The Buffalo Sabres",
+      "The Buffalo Bisons"
+    ],
+    "explanation": "They have played there since 1973.",
+    "source_url": "https://en.wikipedia.org/wiki/Highmark_Stadium_(Orchard_Park)",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Sabres goalie was named most valuable player of the 2010 Olympic men's hockey tournament?",
+    "correct_answer": "Ryan Miller",
+    "wrong_answers": [
+      "Dominik Hasek",
+      "Martin Brodeur",
+      "Henrik Lundqvist"
+    ],
+    "explanation": "He led Team USA to the silver medal in Vancouver.",
+    "source_url": "https://en.wikipedia.org/wiki/Ryan_Miller_(ice_hockey)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Larkin Company, a Buffalo giant, became famous selling what by mail order?",
+    "correct_answer": "Soap",
+    "wrong_answers": [
+      "Shoes",
+      "Tools",
+      "Books"
+    ],
+    "explanation": "It grew into a huge business and built a landmark office building.",
+    "source_url": "https://en.wikipedia.org/wiki/Larkin_Company",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which two Great Lakes border New York State?",
+    "correct_answer": "Erie and Ontario",
+    "wrong_answers": [
+      "Huron and Erie",
+      "Michigan and Ontario",
+      "Superior and Erie"
+    ],
+    "explanation": "Buffalo sits where Lake Erie meets the Niagara River.",
+    "source_url": "https://en.wikipedia.org/wiki/Great_Lakes",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which glass-domed Victorian conservatory in South Park is a Buffalo landmark?",
+    "correct_answer": "Buffalo and Erie County Botanical Gardens",
+    "wrong_answers": [
+      "Buffalo Zoo",
+      "Kleinhans Music Hall",
+      "Central Terminal"
+    ],
+    "explanation": "The glasshouses date to 1899.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_and_Erie_County_Botanical_Gardens",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The charging buffalo on the Bills' helmet is mostly what color?",
+    "correct_answer": "Red",
+    "wrong_answers": [
+      "Blue",
+      "White",
+      "Gold"
+    ],
+    "explanation": "A blue streak trails behind it.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bills",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In which year did the Goo Goo Dolls form in Buffalo?",
+    "correct_answer": "1986",
+    "wrong_answers": [
+      "1982",
+      "1991",
+      "1994"
+    ],
+    "explanation": "The band started as a punk-influenced trio.",
+    "source_url": "https://en.wikipedia.org/wiki/Goo_Goo_Dolls",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In the folk song 'The Erie Canal', what kind of animal is Sal?",
+    "correct_answer": "A mule",
+    "wrong_answers": [
+      "A horse",
+      "A donkey",
+      "An ox"
+    ],
+    "explanation": "The song begins 'I've got a mule, her name is Sal.'",
+    "source_url": "https://en.wikipedia.org/wiki/Erie_Canal_(song)",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Where do the Bills hold their summer training camp?",
+    "correct_answer": "St. John Fisher University",
+    "wrong_answers": [
+      "Canisius University",
+      "SUNY Fredonia",
+      "Niagara University"
+    ],
+    "explanation": "The campus is in Pittsford, near Rochester.",
+    "source_url": "https://en.wikipedia.org/wiki/St._John_Fisher_University",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Dominik Hasek won which NHL most valuable player award in 1997 and 1998?",
+    "correct_answer": "Hart Trophy",
+    "wrong_answers": [
+      "Art Ross Trophy",
+      "Norris Trophy",
+      "Calder Trophy"
+    ],
+    "explanation": "He was a goalie, which makes it rare.",
+    "source_url": "https://en.wikipedia.org/wiki/Dominik_Ha%C5%A1ek",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which is the only NFL team to have played in four straight Super Bowls?",
+    "correct_answer": "The Buffalo Bills",
+    "wrong_answers": [
+      "The Dallas Cowboys",
+      "The New England Patriots",
+      "The Kansas City Chiefs"
+    ],
+    "explanation": "They lost all four, from 1991 to 1994.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bills",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Before joining the Bills, Jim Kelly starred in which spring league?",
+    "correct_answer": "The USFL",
+    "wrong_answers": [
+      "The XFL",
+      "The CFL",
+      "The AAFC"
+    ],
+    "explanation": "He played for the Houston Gamblers.",
+    "source_url": "https://en.wikipedia.org/wiki/Jim_Kelly_(American_football)",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Bills beat which team 51 to 3 in the 1990 AFC Championship Game?",
+    "correct_answer": "Los Angeles Raiders",
+    "wrong_answers": [
+      "Miami Dolphins",
+      "Denver Broncos",
+      "Houston Oilers"
+    ],
+    "explanation": "It sent Buffalo to Super Bowl XXV.",
+    "source_url": "https://en.wikipedia.org/wiki/1990_Buffalo_Bills_season",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What was the final score of Super Bowl XXV, the Bills' first Super Bowl?",
+    "correct_answer": "20 to 19",
+    "wrong_answers": [
+      "24 to 17",
+      "17 to 13",
+      "27 to 24"
+    ],
+    "explanation": "The Giants won on Scott Norwood's missed kick.",
+    "source_url": "https://en.wikipedia.org/wiki/Super_Bowl_XXV",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Where was Super Bowl XXVIII, the Bills' third straight Super Bowl loss, played?",
+    "correct_answer": "Atlanta",
+    "wrong_answers": [
+      "Pasadena",
+      "Miami",
+      "Minneapolis"
+    ],
+    "explanation": "The Cowboys beat them again.",
+    "source_url": "https://en.wikipedia.org/wiki/Super_Bowl_XXVIII",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Bills guard is the only Hall of Famer whose entire career was played in the AFL?",
+    "correct_answer": "Billy Shaw",
+    "wrong_answers": [
+      "Joe DeLamielleure",
+      "Jim Ritcher",
+      "Reggie McKenzie"
+    ],
+    "explanation": "He played for Buffalo from 1961 to 1969.",
+    "source_url": "https://en.wikipedia.org/wiki/Billy_Shaw",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Hall of Fame general manager built the Bills' Super Bowl teams of the early 1990s?",
+    "correct_answer": "Bill Polian",
+    "wrong_answers": [
+      "Bobby Beathard",
+      "Ron Wolf",
+      "Ernie Accorsi"
+    ],
+    "explanation": "He ran Buffalo's football operations starting in 1986.",
+    "source_url": "https://en.wikipedia.org/wiki/Bill_Polian",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Sabres center had a franchise-record 148 points in 1992-93?",
+    "correct_answer": "Pat LaFontaine",
+    "wrong_answers": [
+      "Gilbert Perreault",
+      "Dave Andreychuk",
+      "Alexander Mogilny"
+    ],
+    "explanation": "He wore number 16.",
+    "source_url": "https://en.wikipedia.org/wiki/Pat_LaFontaine",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What is the name of the two-rink complex and hotel attached to KeyBank Center?",
+    "correct_answer": "HarborCenter",
+    "wrong_answers": [
+      "Larkin Square",
+      "Canalside",
+      "Seneca One"
+    ],
+    "explanation": "It opened in 2014.",
+    "source_url": "https://en.wikipedia.org/wiki/HarborCenter",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks",
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo-born star was drafted first overall by the Chicago Blackhawks in 2007?",
+    "correct_answer": "Patrick Kane",
+    "wrong_answers": [
+      "Jonathan Toews",
+      "Phil Kessel",
+      "Jack Eichel"
+    ],
+    "explanation": "He grew up in South Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Patrick_Kane",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Sabres forward Zemgus Girgensons is from which country?",
+    "correct_answer": "Latvia",
+    "wrong_answers": [
+      "Lithuania",
+      "Estonia",
+      "Belarus"
+    ],
+    "explanation": "He was drafted by Buffalo in 2012.",
+    "source_url": "https://en.wikipedia.org/wiki/Zemgus_Girgensons",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In which year did the Buffalo Bandits play their first season?",
+    "correct_answer": "1992",
+    "wrong_answers": [
+      "1988",
+      "1996",
+      "2000"
+    ],
+    "explanation": "They began in the Major Indoor Lacrosse League.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bandits",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bandits"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In which year did Pilot Field, now Sahlen Field, open in downtown Buffalo?",
+    "correct_answer": "1988",
+    "wrong_answers": [
+      "1979",
+      "1992",
+      "1996"
+    ],
+    "explanation": "The ballpark helped bring baseball back downtown.",
+    "source_url": "https://en.wikipedia.org/wiki/Sahlen_Field",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Blue Jays prospect, the son of a Hall of Famer, played for the Bisons in 2018 before reaching Toronto?",
+    "correct_answer": "Vladimir Guerrero Jr.",
+    "wrong_answers": [
+      "Bo Bichette",
+      "Cavan Biggio",
+      "Ronald Acuna Jr."
+    ],
+    "explanation": "He hit .402 in Double-A before his Buffalo promotion.",
+    "source_url": "https://en.wikipedia.org/wiki/Vladimir_Guerrero_Jr.",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The University at Buffalo's athletic teams wear which two colors?",
+    "correct_answer": "Royal blue and white",
+    "wrong_answers": [
+      "Blue and gold",
+      "Red and white",
+      "Green and white"
+    ],
+    "explanation": "The teams are the Bulls.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former Nebraska quarterback coached the UB Bulls to the 2008 MAC championship?",
+    "correct_answer": "Turner Gill",
+    "wrong_answers": [
+      "Lance Leipold",
+      "Jeff Quinn",
+      "Jim Leavitt"
+    ],
+    "explanation": "It was the Bulls' first conference title in football.",
+    "source_url": "https://en.wikipedia.org/wiki/Turner_Gill",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo-born bassist Billy Sheehan co-founded which hard rock band known for 'To Be with You'?",
+    "correct_answer": "Mr. Big",
+    "wrong_answers": [
+      "Van Halen",
+      "Whitesnake",
+      "Night Ranger"
+    ],
+    "explanation": "The song hit No. 1 in 1992.",
+    "source_url": "https://en.wikipedia.org/wiki/Billy_Sheehan",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo fast-food chain, founded in 1973, is famous for tacos and burritos?",
+    "correct_answer": "Mighty Taco",
+    "wrong_answers": [
+      "Taco Bell",
+      "Chipotle",
+      "Qdoba"
+    ],
+    "explanation": "The first one opened on Hertel Avenue.",
+    "source_url": "https://en.wikipedia.org/wiki/Mighty_Taco",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "A beef on weck sandwich is traditionally topped with which spicy condiment?",
+    "correct_answer": "Horseradish",
+    "wrong_answers": [
+      "Mayonnaise",
+      "Ketchup",
+      "Tartar sauce"
+    ],
+    "explanation": "The kummelweck roll is topped with salt and caraway.",
+    "source_url": "https://en.wikipedia.org/wiki/Beef_on_weck",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Millard Fillmore became president in 1850 after the death of which president?",
+    "correct_answer": "Zachary Taylor",
+    "wrong_answers": [
+      "James Polk",
+      "John Tyler",
+      "Andrew Jackson"
+    ],
+    "explanation": "Fillmore had been Taylor's vice president.",
+    "source_url": "https://en.wikipedia.org/wiki/Millard_Fillmore",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former Larkin Company salesman founded the Roycroft arts community in East Aurora?",
+    "correct_answer": "Elbert Hubbard",
+    "wrong_answers": [
+      "John D. Larkin",
+      "Gustav Stickley",
+      "Frank Lloyd Wright"
+    ],
+    "explanation": "He died on the Lusitania in 1915.",
+    "source_url": "https://en.wikipedia.org/wiki/Elbert_Hubbard",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The 1825 opening of the Erie Canal was celebrated with what ceremony?",
+    "correct_answer": "The Wedding of the Waters",
+    "wrong_answers": [
+      "The Blessing of the Locks",
+      "The Union of the Lakes",
+      "Canal Day"
+    ],
+    "explanation": "Governor Clinton poured Lake Erie water into the Atlantic.",
+    "source_url": "https://en.wikipedia.org/wiki/Erie_Canal",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "About how long is the Erie Canal?",
+    "correct_answer": "363 miles",
+    "wrong_answers": [
+      "150 miles",
+      "250 miles",
+      "500 miles"
+    ],
+    "explanation": "It runs from Buffalo to Albany.",
+    "source_url": "https://en.wikipedia.org/wiki/Erie_Canal",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Louis Sullivan skyscraper stands on Church Street in downtown Buffalo?",
+    "correct_answer": "The Guaranty Building",
+    "wrong_answers": [
+      "The Rand Building",
+      "The Statler Hotel",
+      "The Liberty Building"
+    ],
+    "explanation": "It is a National Historic Landmark.",
+    "source_url": "https://en.wikipedia.org/wiki/Guaranty_Building",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which architect designed the former state asylum, now the Richardson Olmsted Campus?",
+    "correct_answer": "H. H. Richardson",
+    "wrong_answers": [
+      "Louis Sullivan",
+      "Frank Lloyd Wright",
+      "Eliel Saarinen"
+    ],
+    "explanation": "It was completed in the late 1800s and has twin towers.",
+    "source_url": "https://en.wikipedia.org/wiki/Richardson_Olmsted_Campus",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Cheektowaga mall is the largest indoor mall in Western New York?",
+    "correct_answer": "Walden Galleria",
+    "wrong_answers": [
+      "Boulevard Mall",
+      "Eastern Hills Mall",
+      "McKinley Mall"
+    ],
+    "explanation": "It sits beside the Thruway.",
+    "source_url": "https://en.wikipedia.org/wiki/Walden_Galleria",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Cattaraugus County city sits entirely within the Seneca Nation's Allegany Territory?",
+    "correct_answer": "Salamanca",
+    "wrong_answers": [
+      "Olean",
+      "Jamestown",
+      "Dunkirk"
+    ],
+    "explanation": "It is the only U.S. city located within a reservation.",
+    "source_url": "https://en.wikipedia.org/wiki/Salamanca,_New_York",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "After Buffalo, which city is Western New York's largest?",
+    "correct_answer": "Niagara Falls",
+    "wrong_answers": [
+      "Jamestown",
+      "Lockport",
+      "North Tonawanda"
+    ],
+    "explanation": "It sits beside the falls.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Falls,_New_York",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Passengers on the Maid of the Mist wear what color of poncho?",
+    "correct_answer": "Blue",
+    "wrong_answers": [
+      "Red",
+      "Yellow",
+      "Green"
+    ],
+    "explanation": "The boat sails from the U.S. side.",
+    "source_url": "https://en.wikipedia.org/wiki/Maid_of_the_Mist",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which 520-foot tower on the Canadian side overlooks Niagara Falls?",
+    "correct_answer": "Skylon Tower",
+    "wrong_answers": [
+      "CN Tower",
+      "Space Needle",
+      "Sears Tower"
+    ],
+    "explanation": "It has a revolving restaurant.",
+    "source_url": "https://en.wikipedia.org/wiki/Skylon_Tower",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Niagara Falls is slowly moving in which direction because of erosion?",
+    "correct_answer": "Upstream, toward Lake Erie",
+    "wrong_answers": [
+      "Downstream, toward Lake Ontario",
+      "Toward the American side",
+      "Toward the Canadian side"
+    ],
+    "explanation": "It has retreated miles since the last Ice Age.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Falls",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Great Lake is the largest by surface area?",
+    "correct_answer": "Lake Superior",
+    "wrong_answers": [
+      "Lake Huron",
+      "Lake Michigan",
+      "Lake Erie"
+    ],
+    "explanation": "It is also the deepest.",
+    "source_url": "https://en.wikipedia.org/wiki/Lake_Superior",
+    "source_verified": false,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Great Lake lies entirely within the United States?",
+    "correct_answer": "Lake Michigan",
+    "wrong_answers": [
+      "Lake Huron",
+      "Lake Ontario",
+      "Lake Erie"
+    ],
+    "explanation": "The other four are shared with Canada.",
+    "source_url": "https://en.wikipedia.org/wiki/Lake_Michigan",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo Marathon is run over which holiday weekend?",
+    "correct_answer": "Memorial Day",
+    "wrong_answers": [
+      "Labor Day",
+      "Thanksgiving",
+      "Fourth of July"
+    ],
+    "explanation": "It draws thousands of runners downtown.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Marathon",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Bills lost their first regular-season game, in September 1960, to which team at the Polo Grounds?",
+    "correct_answer": "New York Titans",
+    "wrong_answers": [
+      "Boston Patriots",
+      "Dallas Texans",
+      "Denver Broncos"
+    ],
+    "explanation": "The score was 27 to 3.",
+    "source_url": "https://en.wikipedia.org/wiki/1960_Buffalo_Bills_season",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Who was the Bills' first head coach, in 1960?",
+    "correct_answer": "Buster Ramsey",
+    "wrong_answers": [
+      "Lou Saban",
+      "Joe Collier",
+      "Red Miller"
+    ],
+    "explanation": "The team went 5-8-1 that season.",
+    "source_url": "https://en.wikipedia.org/wiki/1960_Buffalo_Bills_season",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which bruising fullback rushed for 122 yards in the Bills' 1964 AFL Championship Game win?",
+    "correct_answer": "Cookie Gilchrist",
+    "wrong_answers": [
+      "Wray Carlton",
+      "Max Anderson",
+      "Joe Cribbs"
+    ],
+    "explanation": "Buffalo beat San Diego 20 to 7.",
+    "source_url": "https://en.wikipedia.org/wiki/1964_AFL_Championship_Game",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Bills won the 1965 AFL Championship, 23 to 0 over San Diego, in which stadium?",
+    "correct_answer": "Balboa Stadium",
+    "wrong_answers": [
+      "Kezar Stadium",
+      "Candlestick Park",
+      "Jack Murphy Stadium"
+    ],
+    "explanation": "It was the first AFL title game televised in color.",
+    "source_url": "https://en.wikipedia.org/wiki/1965_AFL_Championship_Game",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Who scored the first goal in Sabres history, in their NHL debut at Pittsburgh in 1970?",
+    "correct_answer": "Jim Watson",
+    "wrong_answers": [
+      "Gilbert Perreault",
+      "Rick Martin",
+      "Tracy Pratt"
+    ],
+    "explanation": "Buffalo won 2 to 1; Perreault scored the first power-play goal.",
+    "source_url": "https://en.wikipedia.org/wiki/1970%E2%80%9371_Buffalo_Sabres_season",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How was the first overall pick in the 1970 NHL draft, which became Gilbert Perreault, decided between Buffalo and Vancouver?",
+    "correct_answer": "A spin of a wheel",
+    "wrong_answers": [
+      "A coin flip",
+      "Drawing straws",
+      "A draw of cards"
+    ],
+    "explanation": "The wheel's pointer landed on 11, one of Buffalo's numbers.",
+    "source_url": "https://en.wikipedia.org/wiki/Gilbert_Perreault",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Brett Hull's Cup-winning goal against the Sabres in 1999 came in which overtime of Game 6?",
+    "correct_answer": "The third",
+    "wrong_answers": [
+      "The first",
+      "The second",
+      "The fourth"
+    ],
+    "explanation": "It was the longest Cup-clinching game in Final history.",
+    "source_url": "https://en.wikipedia.org/wiki/1999_Stanley_Cup_Finals",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Who won the 1999 Conn Smythe Trophy as playoff MVP for the champion Dallas Stars?",
+    "correct_answer": "Joe Nieuwendyk",
+    "wrong_answers": [
+      "Mike Modano",
+      "Ed Belfour",
+      "Brett Hull"
+    ],
+    "explanation": "The Stars beat Buffalo in six games.",
+    "source_url": "https://en.wikipedia.org/wiki/1999_Stanley_Cup_Finals",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In 1992 the Bandits became the first expansion team in league history to do what in their debut season?",
+    "correct_answer": "Win a championship",
+    "wrong_answers": [
+      "Go undefeated",
+      "Sell out every game",
+      "Win a division title only"
+    ],
+    "explanation": "They repeated in 1993.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bandits",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bandits"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Hall of Fame pitcher threw both of the 1880s National League Bisons' no-hitters?",
+    "correct_answer": "Pud Galvin",
+    "wrong_answers": [
+      "Old Hoss Radbourn",
+      "Cy Young",
+      "Tim Keefe"
+    ],
+    "explanation": "He won more than 360 games in his career.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bisons_(NL)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Why did the 1958 UB football team turn down an invitation to the Tangerine Bowl?",
+    "correct_answer": "Two of its Black players would not have been allowed to play",
+    "wrong_answers": [
+      "It conflicted with final exams",
+      "Travel costs were too high",
+      "The team was on probation"
+    ],
+    "explanation": "The Bulls did not play in a bowl again until 2009.",
+    "source_url": "https://en.wikipedia.org/wiki/2008_Buffalo_Bulls_football_team",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "UB's first bowl game, in January 2009, was played in which Canadian stadium?",
+    "correct_answer": "Rogers Centre",
+    "wrong_answers": [
+      "BMO Field",
+      "Scotiabank Arena",
+      "Olympic Stadium"
+    ],
+    "explanation": "Connecticut won the International Bowl 38 to 20.",
+    "source_url": "https://en.wikipedia.org/wiki/2009_International_Bowl",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Niagara's Calvin Murphy scored how many points in a December 1968 game against Syracuse?",
+    "correct_answer": "68",
+    "wrong_answers": [
+      "55",
+      "61",
+      "73"
+    ],
+    "explanation": "It still ranks third in NCAA history.",
+    "source_url": "https://en.wikipedia.org/wiki/Calvin_Murphy",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which future Utah Jazz coach coached Calvin Murphy at Niagara?",
+    "correct_answer": "Frank Layden",
+    "wrong_answers": [
+      "Jerry Sloan",
+      "Rick Majerus",
+      "Jack Ramsay"
+    ],
+    "explanation": "He took over the Purple Eagles in 1968.",
+    "source_url": "https://en.wikipedia.org/wiki/Frank_Layden",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Colored Musicians Club, called the oldest continuously operating African American musicians' organization in the U.S., stands on which Buffalo street?",
+    "correct_answer": "Broadway",
+    "wrong_answers": [
+      "Michigan Avenue",
+      "Genesee Street",
+      "Jefferson Avenue"
+    ],
+    "explanation": "The building is at 145 Broadway.",
+    "source_url": "https://en.wikipedia.org/wiki/Colored_Musicians_Club",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Henry Highland Garnet gave his 'Address to the Slaves of the United States' in Buffalo in 1843 at which gathering?",
+    "correct_answer": "The National Convention of Colored Citizens",
+    "wrong_answers": [
+      "The Free Soil Convention",
+      "The Liberty Party Convention",
+      "The National Anti-Slavery Society meeting"
+    ],
+    "explanation": "It met at Park Presbyterian Church.",
+    "source_url": "https://en.wikipedia.org/wiki/1843_National_Convention_of_Colored_Citizens",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which company's generators powered the Adams Power Plant at Niagara Falls, using Tesla's polyphase system?",
+    "correct_answer": "Westinghouse",
+    "wrong_answers": [
+      "General Electric",
+      "Edison Electric",
+      "Siemens"
+    ],
+    "explanation": "Power first reached Buffalo in 1896.",
+    "source_url": "https://en.wikipedia.org/wiki/Adams_Power_Plant",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The 1956 collapse of the Schoellkopf Power Station led to which massive Niagara project?",
+    "correct_answer": "The Robert Moses Niagara Power Plant",
+    "wrong_answers": [
+      "The Kinzua Dam",
+      "The Hoover Dam",
+      "The St. Lawrence Seaway"
+    ],
+    "explanation": "The new plant opened in 1961.",
+    "source_url": "https://en.wikipedia.org/wiki/Schoellkopf_Power_Station",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In 1969 engineers dried up the American Falls for months. Which agency led the project?",
+    "correct_answer": "U.S. Army Corps of Engineers",
+    "wrong_answers": [
+      "Niagara Mohawk",
+      "New York Power Authority",
+      "National Park Service"
+    ],
+    "explanation": "They wanted to study erosion and rockfall.",
+    "source_url": "https://www.history.com/news/niagara-falls-dewatering-1969",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "To dry up the American Falls in 1969, engineers built a cofferdam to divert the river to which falls?",
+    "correct_answer": "Horseshoe Falls",
+    "wrong_answers": [
+      "Bridal Veil Falls",
+      "Genesee Falls",
+      "Rainbow Falls"
+    ],
+    "explanation": "The cofferdam used about 28,000 tons of rock.",
+    "source_url": "https://www.history.com/news/niagara-falls-dewatering-1969",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo theater manager founded Trico, the company that made windshield wipers standard in American cars?",
+    "correct_answer": "John R. Oishei",
+    "wrong_answers": [
+      "John D. Larkin",
+      "Wilson Greatbatch",
+      "Elbert Hubbard"
+    ],
+    "explanation": "The company was based in Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/John_R._Oishei",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which company, founded in Buffalo, was the first to commercialize the windshield wiper widely?",
+    "correct_answer": "Trico",
+    "wrong_answers": [
+      "Delco",
+      "Bosch",
+      "Anco"
+    ],
+    "explanation": "It was incorporated in 1920.",
+    "source_url": "https://en.wikipedia.org/wiki/Trico",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Roughly how much snow did the hardest-hit spots near Buffalo get in the November 2014 storm?",
+    "correct_answer": "About 7 feet",
+    "wrong_answers": [
+      "About 2 feet",
+      "About 4 feet",
+      "About 12 feet"
+    ],
+    "explanation": "Locals called it Snowvember.",
+    "source_url": "https://en.wikipedia.org/wiki/November_13%E2%80%9321,_2014_North_American_winter_storm",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which pioneering structure, financed by Joseph Dart, was designed by Robert Dunbar?",
+    "correct_answer": "The first steam-powered grain elevator",
+    "wrong_answers": [
+      "The Erie Canal's first lock",
+      "The first iron railroad bridge",
+      "The first skyscraper elevator"
+    ],
+    "explanation": "It went up on the Buffalo River around 1842.",
+    "source_url": "https://en.wikipedia.org/wiki/Joseph_Dart",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Dart's pioneering Buffalo grain elevator lifted grain from ships using which kind of power?",
+    "correct_answer": "Steam",
+    "wrong_answers": [
+      "Water",
+      "Horses",
+      "Wind"
+    ],
+    "explanation": "It replaced hand labor.",
+    "source_url": "https://en.wikipedia.org/wiki/Joseph_Dart",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which inventor's company filmed the Electric Tower at the 1901 Pan-American Exposition?",
+    "correct_answer": "Thomas Edison",
+    "wrong_answers": [
+      "George Eastman",
+      "Alexander Graham Bell",
+      "Samuel Morse"
+    ],
+    "explanation": "The tower was lit by Niagara power.",
+    "source_url": "https://en.wikipedia.org/wiki/Pan-American_Exposition",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What does Sagoyewatha, the Seneca name of Red Jacket, mean?",
+    "correct_answer": "Keeper Awake",
+    "wrong_answers": [
+      "Walks With the Wind",
+      "Speaker of the Council",
+      "Red Coat"
+    ],
+    "explanation": "The name referred to his gift for oratory.",
+    "source_url": "https://en.wikipedia.org/wiki/Red_Jacket",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Red Jacket refused to speak English and gave his famous speeches in which language?",
+    "correct_answer": "Seneca",
+    "wrong_answers": [
+      "Mohawk",
+      "French",
+      "Onondaga"
+    ],
+    "explanation": "Translators carried his words across the country.",
+    "source_url": "https://en.wikipedia.org/wiki/Red_Jacket",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Completed in 1965, the Kinzua Dam flooded about a third of which Seneca reservation?",
+    "correct_answer": "The Allegany Reservation",
+    "wrong_answers": [
+      "The Cattaraugus Reservation",
+      "The Tonawanda Reservation",
+      "The Oil Spring Reservation"
+    ],
+    "explanation": "About 600 Seneca were displaced.",
+    "source_url": "https://en.wikipedia.org/wiki/Kinzua_Dam",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Kinzua Dam violated an 1794 treaty with the Six Nations, known by what name?",
+    "correct_answer": "The Treaty of Canandaigua",
+    "wrong_answers": [
+      "The Treaty of Fort Stanwix",
+      "The Treaty of Big Tree",
+      "The Treaty of Buffalo Creek"
+    ],
+    "explanation": "It is also called the Pickering Treaty.",
+    "source_url": "https://en.wikipedia.org/wiki/Treaty_of_Canandaigua",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How many major waterfalls are in Portage Canyon in Letchworth State Park?",
+    "correct_answer": "Three",
+    "wrong_answers": [
+      "Two",
+      "Five",
+      "Seven"
+    ],
+    "explanation": "They are called the Upper, Middle and Lower Falls.",
+    "source_url": "https://en.wikipedia.org/wiki/Letchworth_State_Park",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "William Pryor Letchworth gave New York State which Genesee River gorge estate?",
+    "correct_answer": "Glen Iris",
+    "wrong_answers": [
+      "Zoar Valley",
+      "Portage Estate",
+      "Highland Park"
+    ],
+    "explanation": "He had bought the land in 1859.",
+    "source_url": "https://en.wikipedia.org/wiki/Letchworth_State_Park",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The iron Portage Viaduct, built for the Erie Railroad, crosses which river?",
+    "correct_answer": "The Genesee River",
+    "wrong_answers": [
+      "The Niagara River",
+      "The Allegheny River",
+      "Cattaraugus Creek"
+    ],
+    "explanation": "It stands upstream of the Upper Falls.",
+    "source_url": "https://en.wikipedia.org/wiki/Letchworth_State_Park",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lily Dale, a hamlet in Chautauqua County, is a center of which movement?",
+    "correct_answer": "Spiritualism",
+    "wrong_answers": [
+      "Transcendentalism",
+      "The Shakers",
+      "Mormonism"
+    ],
+    "explanation": "Its mediums must be registered with the assembly.",
+    "source_url": "https://en.wikipedia.org/wiki/Lily_Dale,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Mediums who practice at Lily Dale must complete about how long a vetting before they are registered?",
+    "correct_answer": "Two years",
+    "wrong_answers": [
+      "Six months",
+      "Five years",
+      "One week"
+    ],
+    "explanation": "There are dozens of registered mediums.",
+    "source_url": "https://en.wikipedia.org/wiki/Lily_Dale,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which famed Chicago architect's firm designed the Ellicott Square Building?",
+    "correct_answer": "Daniel Burnham",
+    "wrong_answers": [
+      "Henry Hobson Richardson",
+      "Frank Lloyd Wright",
+      "Louis Sullivan"
+    ],
+    "explanation": "It was the world's largest office building when finished in 1896.",
+    "source_url": "https://en.wikipedia.org/wiki/Ellicott_Square_Building",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which modern comfort did Wright's 1906 Larkin Building have, years ahead of its time?",
+    "correct_answer": "Central air conditioning",
+    "wrong_answers": [
+      "Escalators",
+      "Automatic doors",
+      "Fluorescent lighting"
+    ],
+    "explanation": "It also had built-in steel furniture.",
+    "source_url": "https://en.wikipedia.org/wiki/Larkin_Administration_Building",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which New Deal agency helped pay for building Kleinhans Music Hall?",
+    "correct_answer": "The Public Works Administration",
+    "wrong_answers": [
+      "The Works Progress Administration",
+      "The Civilian Conservation Corps",
+      "The Tennessee Valley Authority"
+    ],
+    "explanation": "The Kleinhans estate gave $1 million.",
+    "source_url": "https://en.wikipedia.org/wiki/Kleinhans_Music_Hall",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Until 2012, the main auditorium of Kleinhans Music Hall was covered wall to wall in what?",
+    "correct_answer": "Carpet",
+    "wrong_answers": [
+      "Hardwood",
+      "Velvet",
+      "Persian rugs"
+    ],
+    "explanation": "The hall opened in 1940.",
+    "source_url": "https://en.wikipedia.org/wiki/Kleinhans_Music_Hall",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo architect designed the Albright Art Gallery, which opened in 1905?",
+    "correct_answer": "Edward B. Green",
+    "wrong_answers": [
+      "Daniel Burnham",
+      "Louis Sullivan",
+      "Frank Lloyd Wright"
+    ],
+    "explanation": "It was meant for the 1901 Pan-American Exposition.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_AKG_Art_Museum",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which abstract expressionist gave the Albright-Knox about 31 paintings in 1964?",
+    "correct_answer": "Clyfford Still",
+    "wrong_answers": [
+      "Jackson Pollock",
+      "Mark Rothko",
+      "Willem de Kooning"
+    ],
+    "explanation": "The museum is known for its modern art.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_AKG_Art_Museum",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which firm designed both Buffalo Central Terminal and Cincinnati Union Terminal?",
+    "correct_answer": "Fellheimer & Wagner",
+    "wrong_answers": [
+      "Dietel & Wade",
+      "Green & Wicks",
+      "Esenwein & Johnson"
+    ],
+    "explanation": "Central Terminal opened in 1929.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Central_Terminal",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In which year did passenger service end at Buffalo's Central Terminal?",
+    "correct_answer": "1979",
+    "wrong_answers": [
+      "1965",
+      "1971",
+      "1989"
+    ],
+    "explanation": "Amtrak moved to a smaller station in Depew.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Central_Terminal",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo City Hall was dedicated in 1932 during which celebration?",
+    "correct_answer": "The city's centennial",
+    "wrong_answers": [
+      "The Erie Canal's centennial",
+      "The Pan-American Exposition anniversary",
+      "The Winter Olympics"
+    ],
+    "explanation": "Buffalo was incorporated as a city in 1832.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_City_Hall",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which firm's architects designed Buffalo City Hall?",
+    "correct_answer": "Dietel, Wade & Jones",
+    "wrong_answers": [
+      "Green & Wicks",
+      "Fellheimer & Wagner",
+      "Esenwein & Johnson"
+    ],
+    "explanation": "John Wade was the chief designer.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_City_Hall",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Olmsted and Vaux began planning Buffalo's park system in which year?",
+    "correct_answer": "1868",
+    "wrong_answers": [
+      "1851",
+      "1880",
+      "1901"
+    ],
+    "explanation": "It was among the first coordinated park systems in the country.",
+    "source_url": "https://en.wikipedia.org/wiki/Delaware_Park%E2%80%93Front_Park_System",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Delaware Park's Meadow is twice the size of which famous meadow in Brooklyn?",
+    "correct_answer": "Prospect Park's Long Meadow",
+    "wrong_answers": [
+      "Central Park's Sheep Meadow",
+      "Central Park's Great Lawn",
+      "Fort Greene's Mall"
+    ],
+    "explanation": "Olmsted designed both.",
+    "source_url": "https://en.wikipedia.org/wiki/Delaware_Park%E2%80%93Front_Park_System",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which waterfront Olmsted park with views of Lake Erie and the Niagara River was known as The Front?",
+    "correct_answer": "Front Park",
+    "wrong_answers": [
+      "Riverside Park",
+      "Cazenovia Park",
+      "Bidwell Park"
+    ],
+    "explanation": "It was designed for civic display.",
+    "source_url": "https://en.wikipedia.org/wiki/Delaware_Park%E2%80%93Front_Park_System",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "According to the Anchor Bar's own account, who first fried and sauced the wings?",
+    "correct_answer": "Teressa Bellissimo",
+    "wrong_answers": [
+      "Frank Bellissimo",
+      "Dominic Bellissimo",
+      "John Young"
+    ],
+    "explanation": "A rival restaurant claims it was first.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchor_Bar",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In one family account, the Anchor Bar's supplier delivered wings by mistake instead of what?",
+    "correct_answer": "Chicken necks",
+    "wrong_answers": [
+      "Chicken thighs",
+      "Pork ribs",
+      "Turkey legs"
+    ],
+    "explanation": "Necks were usually used for spaghetti sauce.",
+    "source_url": "https://en.wikipedia.org/wiki/Anchor_Bar",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Local lore credits which German baker with bringing the kummelweck roll to Buffalo?",
+    "correct_answer": "William Wahr",
+    "wrong_answers": [
+      "Charlie Roesch",
+      "Hans Weck",
+      "Karl Sahlen"
+    ],
+    "explanation": "The origin is disputed.",
+    "source_url": "https://en.wikipedia.org/wiki/Beef_on_weck",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "food",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Braves started in 1970 as one of three NBA expansion teams, with Cleveland and which other?",
+    "correct_answer": "The Portland Trail Blazers",
+    "wrong_answers": [
+      "The Phoenix Suns",
+      "The Seattle SuperSonics",
+      "The Milwaukee Bucks"
+    ],
+    "explanation": "Buffalo won its first game against the Cavaliers.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Braves guard Randy Smith, a local legend, played college ball at which Buffalo school?",
+    "correct_answer": "Buffalo State",
+    "wrong_answers": [
+      "Canisius",
+      "Niagara",
+      "St. Bonaventure"
+    ],
+    "explanation": "He is the franchise's career scoring leader.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Hall of Fame coach led the Braves from 1972 to 1976?",
+    "correct_answer": "Jack Ramsay",
+    "wrong_answers": [
+      "Red Holzman",
+      "Larry Brown",
+      "Bill Fitch"
+    ],
+    "explanation": "He later coached Portland to a title.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What did the Buffalo Braves become in 1978?",
+    "correct_answer": "The San Diego Clippers",
+    "wrong_answers": [
+      "The Utah Jazz",
+      "The Houston Rockets",
+      "The Kansas City Kings"
+    ],
+    "explanation": "They are now the Los Angeles Clippers.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which rapper's Shady Records signed the Buffalo label Griselda in 2017?",
+    "correct_answer": "Eminem",
+    "wrong_answers": [
+      "Jay-Z",
+      "Dr. Dre",
+      "50 Cent"
+    ],
+    "explanation": "The deal was struck in March 2017.",
+    "source_url": "https://en.wikipedia.org/wiki/Griselda_Records",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Benny the Butcher is the cousin of which two Griselda rappers?",
+    "correct_answer": "Westside Gunn and Conway the Machine",
+    "wrong_answers": [
+      "Mach-Hommy and Daringer",
+      "Royce da 5'9\" and Joell Ortiz",
+      "Action Bronson and Roc Marciano"
+    ],
+    "explanation": "Gunn and Conway are half-brothers.",
+    "source_url": "https://en.wikipedia.org/wiki/Griselda_Records",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Ani DiFranco converted a former Buffalo church into which arts complex, which opened in 2007?",
+    "correct_answer": "Babeville",
+    "wrong_answers": [
+      "Asbury Hall Annex",
+      "The Town Ballroom",
+      "Studio Arena"
+    ],
+    "explanation": "It houses a concert hall and her record label.",
+    "source_url": "https://en.wikipedia.org/wiki/Righteous_Babe_Records",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Ani DiFranco's label began as 'Righteous Records' until a gospel label had the name. What word did she add?",
+    "correct_answer": "Babe",
+    "wrong_answers": [
+      "Girl",
+      "Sister",
+      "Soul"
+    ],
+    "explanation": "Righteous Babe is still based in Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Righteous_Babe_Records",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo hot dog company, founded in 1869, gave its name to the Bisons' ballpark?",
+    "correct_answer": "Sahlen's",
+    "wrong_answers": [
+      "Zweigle's",
+      "Wardynski's",
+      "Oscar Mayer"
+    ],
+    "explanation": "Joseph Sahlen founded it in Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Sahlen%27s",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball",
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Josh Allen passed which Hall of Fame quarterback as the Bills' all-time leader in total touchdowns?",
+    "correct_answer": "Jim Kelly",
+    "wrong_answers": [
+      "Joe Ferguson",
+      "Doug Flutie",
+      "Drew Bledsoe"
+    ],
+    "explanation": "Kelly had 244; Allen passed him with 245.",
+    "source_url": "https://www.buffalobills.com/news/qb-josh-allen-sets-buffalo-bills-franchise-record-for-total-touchdowns",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Josh Allen passed which Hall of Fame running back as the Bills' career rushing touchdowns leader?",
+    "correct_answer": "Thurman Thomas",
+    "wrong_answers": [
+      "O.J. Simpson",
+      "Cookie Gilchrist",
+      "Fred Jackson"
+    ],
+    "explanation": "Thomas had 65; Allen's 66th broke the record.",
+    "source_url": "https://www.nbcsports.com/nfl/profootballtalk/rumor-mill/news/josh-allen-becomes-bills-all-time-leader-in-rushing-touchdowns",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "To draft Josh Allen seventh overall in 2018, the Bills traded up with which team?",
+    "correct_answer": "Tampa Bay Buccaneers",
+    "wrong_answers": [
+      "Denver Broncos",
+      "Chicago Bears",
+      "Indianapolis Colts"
+    ],
+    "explanation": "Buffalo moved up from 12th.",
+    "source_url": "https://www.espn.com/nfl/draft2018/story/_/id/23329290/buffalo-bills-select-josh-allen-getting-seventh-pick-tampa-bay-buccaneers",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Bills' 1993 comeback against the Oilers erased a deficit of how many points?",
+    "correct_answer": "32",
+    "wrong_answers": [
+      "24",
+      "28",
+      "21"
+    ],
+    "explanation": "They trailed 35 to 3 in the third quarter.",
+    "source_url": "https://en.wikipedia.org/wiki/The_Comeback_(American_football)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which team broke the Bills' NFL record for largest comeback, in 2022?",
+    "correct_answer": "Minnesota Vikings",
+    "wrong_answers": [
+      "Kansas City Chiefs",
+      "Dallas Cowboys",
+      "Green Bay Packers"
+    ],
+    "explanation": "The Bills' mark had stood since 1993.",
+    "source_url": "https://en.wikipedia.org/wiki/The_Comeback_(American_football)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Bills receiver was inducted into the Pro Football Hall of Fame in 2014?",
+    "correct_answer": "Andre Reed",
+    "wrong_answers": [
+      "Eric Moulds",
+      "Lee Evans",
+      "Stevie Johnson"
+    ],
+    "explanation": "He holds team records for catches, yards and touchdowns.",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_Buffalo_Bills_in_the_Pro_Football_Hall_of_Fame",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Sabres goalie won the Hart Trophy as NHL MVP in both 1997 and 1998?",
+    "correct_answer": "Dominik Hasek",
+    "wrong_answers": [
+      "Ryan Miller",
+      "Tom Barrasso",
+      "Martin Biron"
+    ],
+    "explanation": "He is the only goalie to win it twice in a row.",
+    "source_url": "https://en.wikipedia.org/wiki/Dominik_Ha%C5%A1ek",
+    "source_verified": false,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Sabres goalie won the Vezina Trophy in 2010, the year of his Olympic heroics?",
+    "correct_answer": "Ryan Miller",
+    "wrong_answers": [
+      "Dominik Hasek",
+      "Martin Biron",
+      "Robin Lehner"
+    ],
+    "explanation": "His number 30 was retired in January 2023.",
+    "source_url": "https://en.wikipedia.org/wiki/Ryan_Miller_(ice_hockey)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Whose number 11 was the first retired by the Sabres, in 1990?",
+    "correct_answer": "Gilbert Perreault",
+    "wrong_answers": [
+      "Rick Martin",
+      "Rene Robert",
+      "Craig Ramsay"
+    ],
+    "explanation": "He scored 512 goals and 1,326 points as a Sabre.",
+    "source_url": "https://en.wikipedia.org/wiki/Gilbert_Perreault",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Rick Jeanneret deferred the title 'Voice of the Sabres' to which late broadcaster?",
+    "correct_answer": "Ted Darling",
+    "wrong_answers": [
+      "Van Miller",
+      "Pete Weber",
+      "Kevin Sylvester"
+    ],
+    "explanation": "Darling died in 1996.",
+    "source_url": "https://en.wikipedia.org/wiki/Rick_Jeanneret",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo-born big man led St. Bonaventure to the 1970 Final Four?",
+    "correct_answer": "Bob Lanier",
+    "wrong_answers": [
+      "Calvin Murphy",
+      "Randy Smith",
+      "Bob Cousy"
+    ],
+    "explanation": "The Reilly Center court is named for him.",
+    "source_url": "https://en.wikipedia.org/wiki/Bob_Lanier",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Bob Lanier missed the 1970 Final Four after injuring his knee against which team?",
+    "correct_answer": "Villanova",
+    "wrong_answers": [
+      "Davidson",
+      "Penn",
+      "Duke"
+    ],
+    "explanation": "It was the East Regional final.",
+    "source_url": "https://en.wikipedia.org/wiki/1969%E2%80%9370_St._Bonaventure_Brown_Indians_men%27s_basketball_team",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo high school did Bob Lanier attend?",
+    "correct_answer": "Bennett High School",
+    "wrong_answers": [
+      "Lafayette High School",
+      "McKinley High School",
+      "Hutchinson Central"
+    ],
+    "explanation": "He later became a Hall of Famer with the Pistons.",
+    "source_url": "https://en.wikipedia.org/wiki/Bob_Lanier",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo Zoo began with a gift of what animals to the city?",
+    "correct_answer": "A pair of deer",
+    "wrong_answers": [
+      "Two bison",
+      "A pair of bears",
+      "A pair of swans"
+    ],
+    "explanation": "It is in Delaware Park.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Zoo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo furrier gave the deer that started the Buffalo Zoo?",
+    "correct_answer": "Jacob Bergtold",
+    "wrong_answers": [
+      "Jacob Schoellkopf",
+      "Joseph Sahlen",
+      "Henry Altman"
+    ],
+    "explanation": "The zoo was officially established in 1875.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Zoo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Chautauqua Institution was founded in which year?",
+    "correct_answer": "1874",
+    "wrong_answers": [
+      "1851",
+      "1892",
+      "1905"
+    ],
+    "explanation": "It began as a Sunday school teachers' summer program.",
+    "source_url": "https://en.wikipedia.org/wiki/Chautauqua_Institution",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Ohio inventor, father-in-law of Thomas Edison, co-founded Chautauqua in 1874?",
+    "correct_answer": "Lewis Miller",
+    "wrong_answers": [
+      "Harvey Firestone",
+      "Henry Ford",
+      "George Westinghouse"
+    ],
+    "explanation": "Edison married his daughter Mina.",
+    "source_url": "https://en.wikipedia.org/wiki/Chautauqua_Institution",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Chautauqua's Literary and Scientific Circle, begun in 1878, was America's first what?",
+    "correct_answer": "Adult reading program",
+    "wrong_answers": [
+      "Public library",
+      "Correspondence college",
+      "Book-of-the-month club"
+    ],
+    "explanation": "John Heyl Vincent founded it.",
+    "source_url": "https://en.wikipedia.org/wiki/Chautauqua_Institution",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Lackawanna basilica, a national shrine, was consecrated in 1926?",
+    "correct_answer": "Our Lady of Victory Basilica",
+    "wrong_answers": [
+      "St. Joseph Cathedral",
+      "St. Louis Church",
+      "Blessed Trinity"
+    ],
+    "explanation": "Father Baker built it.",
+    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Victory_Basilica_(Lackawanna,_New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which pope declared Father Nelson Baker venerable in 2011?",
+    "correct_answer": "Benedict XVI",
+    "wrong_answers": [
+      "John Paul II",
+      "Francis",
+      "Paul VI"
+    ],
+    "explanation": "It is a step toward sainthood.",
+    "source_url": "https://en.wikipedia.org/wiki/Nelson_Baker",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Sheridan Drive tavern, opened in 1946 by Louise Duffney, added wings in 1969?",
+    "correct_answer": "Duff's",
+    "wrong_answers": [
+      "Gabriel's Gate",
+      "Anchor Bar",
+      "Nick Charlap's"
+    ],
+    "explanation": "Duff's is still a wing institution.",
+    "source_url": "https://buffalohistory.org/who-served-buffalos-first-wings/",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "A kummelweck roll is topped with caraway seeds and what?",
+    "correct_answer": "Coarse salt",
+    "wrong_answers": [
+      "Poppy seeds",
+      "Sesame seeds",
+      "Garlic"
+    ],
+    "explanation": "It is the bun in beef on weck.",
+    "source_url": "https://en.wikipedia.org/wiki/Beef_on_weck",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Sahlen Field hosted the first-ever Triple-A All-Star Game in which year?",
+    "correct_answer": "1988",
+    "wrong_answers": [
+      "1979",
+      "1993",
+      "2008"
+    ],
+    "explanation": "The park opened that year.",
+    "source_url": "https://en.wikipedia.org/wiki/Sahlen_Field",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How far is dead center field at Sahlen Field?",
+    "correct_answer": "404 feet",
+    "wrong_answers": [
+      "390 feet",
+      "415 feet",
+      "380 feet"
+    ],
+    "explanation": "The foul poles are 325 feet away.",
+    "source_url": "https://en.wikipedia.org/wiki/Sahlen_Field",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Rochester team's 2012 to 2014 run is the only other NLL three-peat besides the Bandits'?",
+    "correct_answer": "Knighthawks",
+    "wrong_answers": [
+      "Rattlers",
+      "Rush",
+      "Wings"
+    ],
+    "explanation": "Buffalo won three straight titles in 2023 to 2025.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bandits",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "bandits"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In which year did the Bills play their first season in the new Highmark Stadium in Orchard Park?",
+    "correct_answer": "2026",
+    "wrong_answers": [
+      "2024",
+      "2025",
+      "2027"
+    ],
+    "explanation": "Construction began in June 2023.",
+    "source_url": "https://www.espn.com/nfl/story/_/id/49156845/buffalo-bills-highmark-stadium-ribbon-cutting-ceremony",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Bills' previous Orchard Park stadium opened in 1973 under what name?",
+    "correct_answer": "Rich Stadium",
+    "wrong_answers": [
+      "Ralph Wilson Stadium",
+      "New Era Field",
+      "War Memorial"
+    ],
+    "explanation": "It was later Ralph Wilson Stadium.",
+    "source_url": "https://en.wikipedia.org/wiki/Highmark_Stadium_(New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Gato-class submarine docked at Buffalo's naval park sank 11 enemy ships in World War II?",
+    "correct_answer": "USS Croaker",
+    "wrong_answers": [
+      "USS Nautilus",
+      "USS Pampanito",
+      "USS Cod"
+    ],
+    "explanation": "It has been in Buffalo since 1988.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_and_Erie_County_Naval_%26_Military_Park",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "About how many people attended the 1901 Pan-American Exposition in Buffalo?",
+    "correct_answer": "8 million",
+    "wrong_answers": [
+      "2 million",
+      "5 million",
+      "12 million"
+    ],
+    "explanation": "About 5.3 million were paid admissions.",
+    "source_url": "https://en.wikipedia.org/wiki/Pan-American_Exposition",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo grain elevator, built 1915 to 1917, was the world's largest transfer elevator?",
+    "correct_answer": "Concrete-Central",
+    "wrong_answers": [
+      "Dart's Elevator",
+      "Connecting Terminal",
+      "Marine A"
+    ],
+    "explanation": "It was abandoned in 1975.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_grain_elevators",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
   }
 ]
