@@ -22406,5 +22406,1315 @@
     "topics": [
       "landmarks"
     ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How long did Buffalo's complete driving ban last during the December 2022 blizzard?",
+    "correct_answer": "About five and a half days",
+    "wrong_answers": [
+      "About 12 hours",
+      "About 2 days",
+      "About 10 days"
+    ],
+    "explanation": "Buffalo's airport was shut down for five days.",
+    "source_url": "https://en.wikipedia.org/wiki/December_2022_North_American_winter_storm",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How many deaths in the Buffalo area were tied to the December 2022 storm?",
+    "correct_answer": "41",
+    "wrong_answers": [
+      "12",
+      "27",
+      "73"
+    ],
+    "explanation": "Lake-effect snow topped 56 inches in five days.",
+    "source_url": "https://en.wikipedia.org/wiki/December_2022_North_American_winter_storm",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo Niagara International Airport was shut down for how many days during the December 2022 storm?",
+    "correct_answer": "Five",
+    "wrong_answers": [
+      "One",
+      "Two",
+      "Ten"
+    ],
+    "explanation": "It was the most severely affected airport.",
+    "source_url": "https://en.wikipedia.org/wiki/December_2022_North_American_winter_storm",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The December 2022 storm was sometimes dubbed what, referring to its scale?",
+    "correct_answer": "The Blizzard of the Century",
+    "wrong_answers": [
+      "The White Hurricane",
+      "The Great Buffalo Freeze",
+      "The Snow Bomb"
+    ],
+    "explanation": "It hit Buffalo on Christmas weekend.",
+    "source_url": "https://en.wikipedia.org/wiki/December_2022_North_American_winter_storm",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which 2006 storm, known as the 'October Surprise,' crippled Buffalo because trees still had their leaves?",
+    "correct_answer": "The October 2006 lake-effect snowstorm",
+    "wrong_answers": [
+      "The Blizzard of 1977",
+      "Snowvember",
+      "The Great Storm of 1913"
+    ],
+    "explanation": "Wet snow loaded the foliage.",
+    "source_url": "https://en.wikipedia.org/wiki/Lake_Storm_Aphid",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In the 2006 October Surprise, the maximum Lake Erie snowfall of 24 inches hit which two places?",
+    "correct_answer": "Depew and Alden",
+    "wrong_answers": [
+      "Orchard Park and Hamburg",
+      "Amherst and Clarence",
+      "Kenmore and Tonawanda"
+    ],
+    "explanation": "Over 22 inches fell on Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Lake_Storm_Aphid",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Some customers waited up to how many days for power after the 2006 October storm?",
+    "correct_answer": "13",
+    "wrong_answers": [
+      "2",
+      "5",
+      "30"
+    ],
+    "explanation": "Most of the region lost power for five days.",
+    "source_url": "https://en.wikipedia.org/wiki/Lake_Storm_Aphid",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Damage from the 2006 October storm was estimated at roughly how much?",
+    "correct_answer": "$500 million",
+    "wrong_answers": [
+      "$5 million",
+      "$50 million",
+      "$5 billion"
+    ],
+    "explanation": "It was one of the costliest storms to hit the region.",
+    "source_url": "https://en.wikipedia.org/wiki/Lake_Storm_Aphid",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What code name did local governments use for the November 2014 storm?",
+    "correct_answer": "Knife",
+    "wrong_answers": [
+      "Blade",
+      "Hatchet",
+      "Dagger"
+    ],
+    "explanation": "It was a lake-effect storm.",
+    "source_url": "https://en.wikipedia.org/wiki/Snowvember",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The National Weather Service's top total for Snowvember was 65 inches in which suburb?",
+    "correct_answer": "South Cheektowaga",
+    "wrong_answers": [
+      "Orchard Park",
+      "Lancaster",
+      "Hamburg"
+    ],
+    "explanation": "Some places in the South Towns got over 7 feet.",
+    "source_url": "https://en.wikipedia.org/wiki/Snowvember",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "During Snowvember, a long stretch of which highway was closed and cars were stranded?",
+    "correct_answer": "The New York State Thruway",
+    "wrong_answers": [
+      "Route 5",
+      "The Kensington Expressway",
+      "The Skyway"
+    ],
+    "explanation": "A 100-mile section closed.",
+    "source_url": "https://en.wikipedia.org/wiki/Snowvember",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "On what date did Colgan Air Flight 3407 crash in Clarence Center?",
+    "correct_answer": "February 12, 2009",
+    "wrong_answers": [
+      "December 21, 2008",
+      "January 15, 2009",
+      "March 3, 2010"
+    ],
+    "explanation": "It happened at 10:17 p.m.",
+    "source_url": "https://en.wikipedia.org/wiki/Colgan_Air_Flight_3407",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Colgan Air Flight 3407 was flying from Newark to Buffalo and operated as which airline's regional service?",
+    "correct_answer": "Continental Connection",
+    "wrong_answers": [
+      "Delta Connection",
+      "US Airways Express",
+      "American Eagle"
+    ],
+    "explanation": "Colgan operated it under Continental's brand.",
+    "source_url": "https://en.wikipedia.org/wiki/Colgan_Air_Flight_3407",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What type of aircraft was Flight 3407?",
+    "correct_answer": "A Bombardier Q400",
+    "wrong_answers": [
+      "A Boeing 737",
+      "An Embraer 175",
+      "A CRJ-200"
+    ],
+    "explanation": "It crashed into a house on Long Street.",
+    "source_url": "https://en.wikipedia.org/wiki/Colgan_Air_Flight_3407",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "On Flight 3407, how many people died, including one on the ground?",
+    "correct_answer": "50",
+    "wrong_answers": [
+      "29",
+      "49 passengers only",
+      "112"
+    ],
+    "explanation": "All 49 aboard and one in the house were killed.",
+    "source_url": "https://en.wikipedia.org/wiki/Colgan_Air_Flight_3407",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The NTSB blamed Flight 3407's crash on the pilots' response to what?",
+    "correct_answer": "Stall warnings",
+    "wrong_answers": [
+      "Engine failure",
+      "Bird strike",
+      "Fuel exhaustion"
+    ],
+    "explanation": "The final report came out February 2, 2010.",
+    "source_url": "https://en.wikipedia.org/wiki/Colgan_Air_Flight_3407",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "After Flight 3407, victims' families lobbied Congress for tougher rules on which kind of carriers?",
+    "correct_answer": "Regional carriers",
+    "wrong_answers": [
+      "Cargo carriers",
+      "Charter flights",
+      "Low-cost carriers"
+    ],
+    "explanation": "Congress later raised pilot standards.",
+    "source_url": "https://en.wikipedia.org/wiki/Colgan_Air_Flight_3407",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Schoellkopf Power Station was built on the American side of the Niagara River below which landmark?",
+    "correct_answer": "Niagara Falls",
+    "wrong_answers": [
+      "The Peace Bridge",
+      "Grand Island",
+      "Whirlpool Rapids"
+    ],
+    "explanation": "It failed in 1956.",
+    "source_url": "https://en.wikipedia.org/wiki/Schoellkopf_Power_Station",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which inventor partnered with Jacob Schoellkopf in 1882 and used 16 carbon arc lights on Niagara Falls' streets?",
+    "correct_answer": "Charles Brush",
+    "wrong_answers": [
+      "Thomas Edison",
+      "Nikola Tesla",
+      "George Westinghouse"
+    ],
+    "explanation": "It was an early use of electric street lighting.",
+    "source_url": "https://en.wikipedia.org/wiki/Schoellkopf_Power_Station",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Jacob Schoellkopf bought the land for his hydraulic canal in 1877 for how much?",
+    "correct_answer": "$71,000",
+    "wrong_answers": [
+      "$7,000",
+      "$250,000",
+      "$1 million"
+    ],
+    "explanation": "The land was above the Niagara Gorge.",
+    "source_url": "https://en.wikipedia.org/wiki/Schoellkopf_Power_Station",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Attica Prison riot began on which date in 1971?",
+    "correct_answer": "September 9",
+    "wrong_answers": [
+      "March 4",
+      "June 12",
+      "December 1"
+    ],
+    "explanation": "It ended September 13.",
+    "source_url": "https://en.wikipedia.org/wiki/Attica_Prison_riot",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How many staff members did Attica inmates take hostage in 1971?",
+    "correct_answer": "42",
+    "wrong_answers": [
+      "12",
+      "75",
+      "150"
+    ],
+    "explanation": "They also made 28 demands.",
+    "source_url": "https://en.wikipedia.org/wiki/Attica_Prison_riot",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How many demands did Attica inmates present to officials in 1971?",
+    "correct_answer": "28",
+    "wrong_answers": [
+      "5",
+      "12",
+      "64"
+    ],
+    "explanation": "Authorities agreed to most but not amnesty.",
+    "source_url": "https://en.wikipedia.org/wiki/Attica_Prison_riot",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which New York governor ordered the retaking of Attica in 1971?",
+    "correct_answer": "Nelson Rockefeller",
+    "wrong_answers": [
+      "Hugh Carey",
+      "Mario Cuomo",
+      "Malcolm Wilson"
+    ],
+    "explanation": "He consulted President Nixon.",
+    "source_url": "https://en.wikipedia.org/wiki/Attica_Prison_riot",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which New York Times editor was an observer during the Attica negotiations?",
+    "correct_answer": "Tom Wicker",
+    "wrong_answers": [
+      "Max Frankel",
+      "Abe Rosenthal",
+      "Russell Baker"
+    ],
+    "explanation": "Civil rights lawyer William Kunstler was another.",
+    "source_url": "https://en.wikipedia.org/wiki/Attica_Prison_riot",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Who was New York's Commissioner of Corrections during the Attica riot?",
+    "correct_answer": "Russell Oswald",
+    "wrong_answers": [
+      "Tom Coughlin",
+      "Robert Kennedy",
+      "John Dunne"
+    ],
+    "explanation": "He received the inmates' demands.",
+    "source_url": "https://en.wikipedia.org/wiki/Attica_Prison_riot",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What was the total death toll from the Attica prison riot, the deadliest in U.S. history?",
+    "correct_answer": "43",
+    "wrong_answers": [
+      "13",
+      "27",
+      "65"
+    ],
+    "explanation": "It included 33 inmates and 10 staff.",
+    "source_url": "https://en.wikipedia.org/wiki/Attica_Prison_riot",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Attica is in which county?",
+    "correct_answer": "Wyoming County",
+    "wrong_answers": [
+      "Genesee County",
+      "Erie County",
+      "Cattaraugus County"
+    ],
+    "explanation": "It is east of Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Attica_Prison_riot",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In February 1912, the Niagara Falls ice bridge broke and killed how many people?",
+    "correct_answer": "Three",
+    "wrong_answers": [
+      "One",
+      "Seven",
+      "Twelve"
+    ],
+    "explanation": "Walking on it was banned afterward.",
+    "source_url": "https://www.discoverniagara.org/the-ice-bridge-disaster-of-1912",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which 17-year-old from Cleveland tried to rescue people on the 1912 ice bridge?",
+    "correct_answer": "Burrell Hecock",
+    "wrong_answers": [
+      "Eldridge Stanton",
+      "Harry Houdini",
+      "Clifton Bell"
+    ],
+    "explanation": "He was among the victims.",
+    "source_url": "https://exhibits.library.brocku.ca/s/niagara-in-winter/page/ice-bridge",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In the Great Lakes Storm of 1913, waves topped what height on the lakes?",
+    "correct_answer": "35 feet",
+    "wrong_answers": [
+      "10 feet",
+      "20 feet",
+      "65 feet"
+    ],
+    "explanation": "Hurricane-force winds hit four lakes.",
+    "source_url": "https://en.wikipedia.org/wiki/Great_Lakes_Storm_of_1913",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Kinzua Dam displaced more than 600 members of which nation?",
+    "correct_answer": "The Seneca",
+    "wrong_answers": [
+      "The Mohawk",
+      "The Oneida",
+      "The Onondaga"
+    ],
+    "explanation": "Its reservoir reaches nearly to Salamanca.",
+    "source_url": "https://en.wikipedia.org/wiki/Kinzua_Dam",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What do the Seneca call the Allegheny Reservoir created by the Kinzua Dam?",
+    "correct_answer": "Lake Perfidy",
+    "wrong_answers": [
+      "Lake Promise",
+      "Lake Sorrow",
+      "Lake Broken"
+    ],
+    "explanation": "They lost about 10,000 acres.",
+    "source_url": "https://en.wikipedia.org/wiki/Kinzua_Dam",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Crystal Beach amusement park, across Lake Erie from Buffalo, closed in which year?",
+    "correct_answer": "1989",
+    "wrong_answers": [
+      "1952",
+      "1975",
+      "2001"
+    ],
+    "explanation": "It opened in 1888.",
+    "source_url": "https://en.wikipedia.org/wiki/Crystal_Beach,_Ontario",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Bethlehem Steel, which ran a plant in Lackawanna, closed in which year?",
+    "correct_answer": "2003",
+    "wrong_answers": [
+      "1983",
+      "1995",
+      "2011"
+    ],
+    "explanation": "It was headquartered in Bethlehem, Pennsylvania.",
+    "source_url": "https://en.wikipedia.org/wiki/Bethlehem_Steel",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How many neighborhoods does the city of Buffalo officially have, grouped into five sectors?",
+    "correct_answer": "35",
+    "wrong_answers": [
+      "12",
+      "20",
+      "50"
+    ],
+    "explanation": "The city covers 52 square miles.",
+    "source_url": "https://en.wikipedia.org/wiki/Neighborhoods_of_Buffalo,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In 2017 Buffalo's Common Council adopted what, its first zoning overhaul since 1953?",
+    "correct_answer": "The Green Code",
+    "wrong_answers": [
+      "The Blue Plan",
+      "The Queen City Code",
+      "The Ellicott Plan"
+    ],
+    "explanation": "It promotes pedestrian safety and mixed use.",
+    "source_url": "https://en.wikipedia.org/wiki/Neighborhoods_of_Buffalo,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The 2002 redevelopment of which building led to the creation of the Larkin District?",
+    "correct_answer": "The Larkin Terminal Warehouse",
+    "wrong_answers": [
+      "The Statler",
+      "The Central Terminal",
+      "The Pierce-Arrow Factory"
+    ],
+    "explanation": "It is now anchored by corporate offices.",
+    "source_url": "https://en.wikipedia.org/wiki/Neighborhoods_of_Buffalo,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lewis F. Allen, for whom Allentown is named, was married to the aunt of which future president?",
+    "correct_answer": "Grover Cleveland",
+    "wrong_answers": [
+      "Millard Fillmore",
+      "William McKinley",
+      "Theodore Roosevelt"
+    ],
+    "explanation": "Allen's wife, Margaret Cleveland Allen, was Cleveland's aunt.",
+    "source_url": "https://en.wikipedia.org/wiki/Allentown,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lewis Allen was a founder of which Buffalo cemetery, where he is buried?",
+    "correct_answer": "Forest Lawn",
+    "wrong_answers": [
+      "Mount Calvary",
+      "Holy Cross",
+      "Elmlawn"
+    ],
+    "explanation": "He also helped found the Buffalo Historical Society.",
+    "source_url": "https://en.wikipedia.org/wiki/Allentown,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Day's Park in Allentown is named for which man who donated his land to the city?",
+    "correct_answer": "Thomas Day",
+    "wrong_answers": [
+      "Joseph Day",
+      "Lewis Allen",
+      "Samuel Wilkeson"
+    ],
+    "explanation": "He was Allen's neighbor.",
+    "source_url": "https://en.wikipedia.org/wiki/Allentown,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Allentown music hall sits inside its historic district?",
+    "correct_answer": "Kleinhans Music Hall",
+    "wrong_answers": [
+      "Shea's",
+      "Town Ballroom",
+      "The Tralf"
+    ],
+    "explanation": "It is a National Historic Landmark.",
+    "source_url": "https://en.wikipedia.org/wiki/Allentown,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Black Rock was named for a large outcropping of what rock along the Niagara River?",
+    "correct_answer": "Black limestone",
+    "wrong_answers": [
+      "Black granite",
+      "Black slate",
+      "Coal"
+    ],
+    "explanation": "It was blasted away in the early 1820s.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Rock,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Black Rock lost the competition to be the terminus of what to Buffalo?",
+    "correct_answer": "The Erie Canal",
+    "wrong_answers": [
+      "The Peace Bridge",
+      "The Niagara Thruway",
+      "The Skyway"
+    ],
+    "explanation": "Buffalo had a larger harbor.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Rock,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Black Rock Ferry to Fort Erie operated until which year?",
+    "correct_answer": "1951",
+    "wrong_answers": [
+      "1827",
+      "1913",
+      "1976"
+    ],
+    "explanation": "It began around 1795.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Rock,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo annexed the town of Black Rock in which year?",
+    "correct_answer": "1853",
+    "wrong_answers": [
+      "1832",
+      "1901",
+      "1927"
+    ],
+    "explanation": "It had been incorporated as a town in 1839.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Rock,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Black Rock's International Railway Bridge, built in the 1870s, crosses which river?",
+    "correct_answer": "The Niagara River",
+    "wrong_answers": [
+      "The Buffalo River",
+      "The Genesee River",
+      "Tonawanda Creek"
+    ],
+    "explanation": "It links Black Rock with Fort Erie.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Rock,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Black Rock was an important crossing for people escaping slavery on which network?",
+    "correct_answer": "The Underground Railroad",
+    "wrong_answers": [
+      "The Freedom Trail",
+      "The Great Western Road",
+      "The Abolition Line"
+    ],
+    "explanation": "Freedom Park on Unity Island marks it.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Rock,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Riverside's boom began after the 1888 passage of which law allowing sewer construction?",
+    "correct_answer": "The Hertel Avenue Sewer Bill",
+    "wrong_answers": [
+      "The Riverside Drainage Act",
+      "The Black Rock Sewer Bill",
+      "The Erie Waters Act"
+    ],
+    "explanation": "Real estate development began in 1890.",
+    "source_url": "https://en.wikipedia.org/wiki/Riverside,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Riverside's Roblin Brothers built hundreds of homes using lumber from the dismantled buildings of which event?",
+    "correct_answer": "The Pan-American Exposition",
+    "wrong_answers": [
+      "The 1893 World's Fair",
+      "The 1913 Fair",
+      "The Erie Fair"
+    ],
+    "explanation": "They built near Ontario and Tonawanda streets.",
+    "source_url": "https://en.wikipedia.org/wiki/Riverside,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The 1950s construction of which route cut Riverside off from the Niagara River?",
+    "correct_answer": "The Niagara Thruway extension",
+    "wrong_answers": [
+      "The Skyway",
+      "The Kensington Expressway",
+      "The Scajaquada"
+    ],
+    "explanation": "It cut off access to Riverside Park.",
+    "source_url": "https://en.wikipedia.org/wiki/Riverside,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Irish counties sent the largest numbers of immigrants to South Buffalo?",
+    "correct_answer": "Clare, Cork, Mayo and Wexford",
+    "wrong_answers": [
+      "Dublin and Belfast",
+      "Kerry and Galway",
+      "Donegal and Derry"
+    ],
+    "explanation": "South Buffalo has one of the highest concentrations of Irish Americans west of the Hudson.",
+    "source_url": "https://en.wikipedia.org/wiki/South_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Interstate split South Buffalo in the 1950s?",
+    "correct_answer": "Interstate 190",
+    "wrong_answers": [
+      "Interstate 90",
+      "Interstate 290",
+      "Interstate 390"
+    ],
+    "explanation": "It cut through the neighborhood.",
+    "source_url": "https://en.wikipedia.org/wiki/South_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which South Buffalo street is also New York State Route 16?",
+    "correct_answer": "Seneca Street",
+    "wrong_answers": [
+      "Abbott Road",
+      "South Park Avenue",
+      "Cazenovia Street"
+    ],
+    "explanation": "Abbott Road and South Park are also major streets.",
+    "source_url": "https://en.wikipedia.org/wiki/South_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which public high school is South Buffalo's only one?",
+    "correct_answer": "South Park High School",
+    "wrong_answers": [
+      "Lafayette High",
+      "Riverside High",
+      "Bennett High"
+    ],
+    "explanation": "Catholic options are Bishop Timon-St. Jude and Mount Mercy.",
+    "source_url": "https://en.wikipedia.org/wiki/South_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Trocaire College's main South Buffalo campus is on which road?",
+    "correct_answer": "Abbott Road",
+    "wrong_answers": [
+      "Seneca Street",
+      "South Park Avenue",
+      "Cazenovia Street"
+    ],
+    "explanation": "It also has a Seneca Street campus.",
+    "source_url": "https://en.wikipedia.org/wiki/South_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Elmwood Village's Bidwell Parkway is how wide?",
+    "correct_answer": "200 feet",
+    "wrong_answers": [
+      "50 feet",
+      "100 feet",
+      "400 feet"
+    ],
+    "explanation": "It's part of the Olmsted and Vaux parkway system.",
+    "source_url": "https://en.wikipedia.org/wiki/Elmwood_Village,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Bidwell Parkway runs diagonally between Colonial Circle and which other circle?",
+    "correct_answer": "Soldiers Circle",
+    "wrong_answers": [
+      "Gates Circle",
+      "Symphony Circle",
+      "Cumberland Circle"
+    ],
+    "explanation": "It's named for Daniel Davidson Bidwell.",
+    "source_url": "https://en.wikipedia.org/wiki/Elmwood_Village,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "St. Catherine's Court in Elmwood Village is considered one of the first modern what in America?",
+    "correct_answer": "Cul-de-sacs",
+    "wrong_answers": [
+      "Pedestrian malls",
+      "Gated streets",
+      "Roundabouts"
+    ],
+    "explanation": "It was built in 1922.",
+    "source_url": "https://en.wikipedia.org/wiki/Elmwood_Village,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Goo Goo Dolls frontman John Rzeznik grew up in which Buffalo neighborhood, inspiring a hit song?",
+    "correct_answer": "Broadway-Fillmore",
+    "wrong_answers": [
+      "South Buffalo",
+      "Black Rock",
+      "Parkside"
+    ],
+    "explanation": "The song is 'Broadway.'",
+    "source_url": "https://en.wikipedia.org/wiki/Broadway-Fillmore",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lafayette Square was named for the Revolutionary War hero who visited Buffalo in which year?",
+    "correct_answer": "1825",
+    "wrong_answers": [
+      "1804",
+      "1832",
+      "1850"
+    ],
+    "explanation": "It was formerly Court House Park.",
+    "source_url": "https://en.wikipedia.org/wiki/Lafayette_Square_(Buffalo)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former president accepted the Free Soil Party nomination at Lafayette Square in 1848?",
+    "correct_answer": "Martin Van Buren",
+    "wrong_answers": [
+      "Millard Fillmore",
+      "Andrew Jackson",
+      "John Tyler"
+    ],
+    "explanation": "Lincoln also spoke there as president-elect.",
+    "source_url": "https://en.wikipedia.org/wiki/Lafayette_Square_(Buffalo)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which architect designed the 300-room Lafayette Hotel on the south side of the square in 1904?",
+    "correct_answer": "Louise Blanchard Bethune",
+    "wrong_answers": [
+      "Louis Sullivan",
+      "Frank Lloyd Wright",
+      "Stanford White"
+    ],
+    "explanation": "She was America's first professional woman architect.",
+    "source_url": "https://en.wikipedia.org/wiki/Lafayette_Square_(Buffalo)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lafayette Square's Soldiers and Sailors monument was conceived by the wife of which New York governor?",
+    "correct_answer": "Horatio Seymour",
+    "wrong_answers": [
+      "Grover Cleveland",
+      "DeWitt Clinton",
+      "Nelson Rockefeller"
+    ],
+    "explanation": "Grover Cleveland attended the dedication.",
+    "source_url": "https://en.wikipedia.org/wiki/Lafayette_Square_(Buffalo)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In 2003 Lafayette Square became the site of the first of what kind of hotspot in the U.S.?",
+    "correct_answer": "Free municipal wifi",
+    "wrong_answers": [
+      "Electric charging",
+      "Food truck park",
+      "Public library branch"
+    ],
+    "explanation": "It was a notable early tech first.",
+    "source_url": "https://en.wikipedia.org/wiki/Lafayette_Square_(Buffalo)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Hertel Avenue is named for John Stephen Hertel, a co-founder of what company?",
+    "correct_answer": "The Black Rock Land Company",
+    "wrong_answers": [
+      "The Larkin Company",
+      "The Erie Canal Company",
+      "The Hydraulics Association"
+    ],
+    "explanation": "It was previously Cornelius Creek Road.",
+    "source_url": "https://buffalostreets.com/2013/08/29/hertel/",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Hertel Avenue was once called what, after a nearby creek?",
+    "correct_answer": "Cornelius Creek Road",
+    "wrong_answers": [
+      "Scajaquada Road",
+      "Black Rock Road",
+      "Niagara Trail"
+    ],
+    "explanation": "A creek ran near it.",
+    "source_url": "https://buffalostreets.com/2013/08/29/hertel/",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Tupper Street is named for a surveyor who arrived in Western New York in which year?",
+    "correct_answer": "1789",
+    "wrong_answers": [
+      "1760",
+      "1804",
+      "1825"
+    ],
+    "explanation": "Samuel Tupper bought a lot north of Chippewa in 1808.",
+    "source_url": "https://wbuf.com/the-history-behind-some-of-buffalos-streets/",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Bailey Avenue is named for a family whose farm had what kind of quarry?",
+    "correct_answer": "A limestone quarry",
+    "wrong_answers": [
+      "A salt quarry",
+      "A sand pit",
+      "A coal mine"
+    ],
+    "explanation": "Many railroad bridges used its rock.",
+    "source_url": "https://wbuf.com/the-history-behind-some-of-buffalos-streets/",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In Ellicott's original Buffalo plan, which later street name was Schimmelpenninck Avenue?",
+    "correct_answer": "Niagara Street",
+    "wrong_answers": [
+      "Delaware Avenue",
+      "Main Street",
+      "Genesee Street"
+    ],
+    "explanation": "It was one of the eight radial streets.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Square",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In Ellicott's plan, Busti Avenue became which modern street?",
+    "correct_answer": "Genesee Street",
+    "wrong_answers": [
+      "Court Street",
+      "Niagara Street",
+      "Delaware Avenue"
+    ],
+    "explanation": "Paul Busti was the Holland Land Company's agent.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Square",
+    "source_verified": false,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
   }
 ]
