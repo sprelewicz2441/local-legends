@@ -13212,5 +13212,968 @@
       "history",
       "landmarks"
     ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which two Allen Street bars in Allentown were destroyed by fires in 2024 and 2025?",
+    "correct_answer": "The Old Pink and Mulligan's Brick Bar",
+    "wrong_answers": [
+      "Nietzsche's and the Anchor Bar",
+      "Cole's and Gabriel's Gate",
+      "The Old Pink and Nietzsche's"
+    ],
+    "explanation": "The Old Pink burned in June 2024 and the Brick Bar in January 2025.",
+    "source_url": "https://spectrumlocalnews.com/nys/buffalo/public-safety/2024/06/17/emergency-demolition-ordered-after-fire-rips-through-bar-known-as-the-old-pink",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Allen Street dive bar, famous for its steak sandwich, was destroyed by fire in June 2024?",
+    "correct_answer": "The Old Pink",
+    "wrong_answers": [
+      "Nietzsche's",
+      "Mulligan's Brick Bar",
+      "Cole's"
+    ],
+    "explanation": "The city ordered an emergency demolition.",
+    "source_url": "https://spectrumlocalnews.com/nys/buffalo/public-safety/2024/06/17/emergency-demolition-ordered-after-fire-rips-through-bar-known-as-the-old-pink",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Allentown bar, in a building dating to 1897, was gutted by fire in January 2025?",
+    "correct_answer": "Mulligan's Brick Bar",
+    "wrong_answers": [
+      "The Old Pink",
+      "Nietzsche's",
+      "Gabriel's Gate"
+    ],
+    "explanation": "It stood next door to the Old Pink's site.",
+    "source_url": "https://www.wkbw.com/news/local-news/this-hurts-fire-destroys-mulligans-brick-bar-in-buffalos-allentown-neighborhood",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Allentown is named for which 19th-century Buffalonian, who ran an orchard and cattle farm there?",
+    "correct_answer": "Lewis Falley Allen",
+    "wrong_answers": [
+      "Joseph Ellicott",
+      "Samuel Wilkeson",
+      "Thomas Day"
+    ],
+    "explanation": "He also helped found Forest Lawn Cemetery.",
+    "source_url": "https://en.wikipedia.org/wiki/Allentown,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "According to local tradition, Lewis Allen's cattle path to pasture became which Allentown street?",
+    "correct_answer": "Allen Street",
+    "wrong_answers": [
+      "Elmwood Avenue",
+      "Franklin Street",
+      "Delaware Avenue"
+    ],
+    "explanation": "The street was officially named for him in 1888.",
+    "source_url": "https://en.wikipedia.org/wiki/Allentown,_Buffalo",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What was the Allentown Art Festival called when it began?",
+    "correct_answer": "The Buffalo Art Festival",
+    "wrong_answers": [
+      "The Allen Street Art Fair",
+      "The Queen City Art Show",
+      "The Delaware Art Walk"
+    ],
+    "explanation": "It took its current name in 1966.",
+    "source_url": "https://wbuf.com/its-allentown-art-festival-weekend/",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In which year was the Allentown Historic District listed on the National Register of Historic Places?",
+    "correct_answer": "1980",
+    "wrong_answers": [
+      "1965",
+      "1992",
+      "2004"
+    ],
+    "explanation": "It was expanded in 2012 and includes more than 700 buildings.",
+    "source_url": "https://en.wikipedia.org/wiki/Allentown,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which small Allentown park was donated to the city by Thomas Day in 1854?",
+    "correct_answer": "Days Park",
+    "wrong_answers": [
+      "Symphony Circle",
+      "Lafayette Square",
+      "Niagara Square"
+    ],
+    "explanation": "It sits at the heart of the neighborhood.",
+    "source_url": "https://en.wikipedia.org/wiki/Allentown,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Allentown borders which neighborhood to its north, centered on Elmwood Avenue?",
+    "correct_answer": "Elmwood Village",
+    "wrong_answers": [
+      "North Buffalo",
+      "Black Rock",
+      "Parkside"
+    ],
+    "explanation": "The Elmwood Historic District has more than 2,400 contributing buildings.",
+    "source_url": "https://en.wikipedia.org/wiki/Elmwood_Village,_Buffalo",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which town is Buffalo's most populous suburb, with about 130,000 residents in 2020?",
+    "correct_answer": "Amherst",
+    "wrong_answers": [
+      "Cheektowaga",
+      "Tonawanda",
+      "Hamburg"
+    ],
+    "explanation": "It is also the second-largest suburb by area.",
+    "source_url": "https://en.wikipedia.org/wiki/Amherst,_New_York",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lackawanna was carved out of which town when it became a city in 1909?",
+    "correct_answer": "West Seneca",
+    "wrong_answers": [
+      "Hamburg",
+      "Cheektowaga",
+      "Orchard Park"
+    ],
+    "explanation": "The city was home to a giant steel plant.",
+    "source_url": "https://en.wikipedia.org/wiki/Lackawanna,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which village was incorporated in 1899 from part of the Town of Tonawanda?",
+    "correct_answer": "Kenmore",
+    "wrong_answers": [
+      "Williamsville",
+      "Depew",
+      "Lancaster"
+    ],
+    "explanation": "It is just north of Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Kenmore,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Clarence was named for the Duke of Clarence, a son of which British king?",
+    "correct_answer": "George III",
+    "wrong_answers": [
+      "George II",
+      "Charles II",
+      "Henry VIII"
+    ],
+    "explanation": "The town's founders' reasons for choosing the name are unclear.",
+    "source_url": "https://www4.erie.gov/clarence/about-our-town",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Erie County town has five hamlets, including The Hollow, but no incorporated villages?",
+    "correct_answer": "Clarence",
+    "wrong_answers": [
+      "Lancaster",
+      "Amherst",
+      "Orchard Park"
+    ],
+    "explanation": "The Hollow dates to 1799.",
+    "source_url": "https://www4.erie.gov/clarence/about-our-town",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The village of Depew lies in which two towns?",
+    "correct_answer": "Cheektowaga and Lancaster",
+    "wrong_answers": [
+      "Amherst and Clarence",
+      "Hamburg and Orchard Park",
+      "Tonawanda and Amherst"
+    ],
+    "explanation": "The town line splits the village.",
+    "source_url": "https://en.wikipedia.org/wiki/Lancaster,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which village was home to Amherst's first public school, established in 1817?",
+    "correct_answer": "Williamsville",
+    "wrong_answers": [
+      "Snyder",
+      "Eggertsville",
+      "East Amherst"
+    ],
+    "explanation": "A trolley once linked it with Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Amherst,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Tonawanda, the name of a creek and several suburbs, comes from an Iroquoian word meaning roughly what?",
+    "correct_answer": "Swift water",
+    "wrong_answers": [
+      "Big river",
+      "Falls place",
+      "Cold spring"
+    ],
+    "explanation": "Sources differ on whether it is Seneca or Tuscarora.",
+    "source_url": "https://en.wikipedia.org/wiki/Tonawanda_Creek",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Hamburg event has been held on its current fairgrounds since 1868?",
+    "correct_answer": "The Erie County Fair",
+    "wrong_answers": [
+      "The Hamburg Mile",
+      "The Taste of Buffalo",
+      "The Buffalo Garlic Festival"
+    ],
+    "explanation": "It is among the largest county fairs in the country.",
+    "source_url": "https://en.wikipedia.org/wiki/Erie_County_Fair",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In 1868 a vote of 18 to 17 moved the Erie County Fair to Hamburg from which town?",
+    "correct_answer": "Springville",
+    "wrong_answers": [
+      "Orchard Park",
+      "Eden",
+      "Boston"
+    ],
+    "explanation": "The fair has run in most years since 1841.",
+    "source_url": "https://en.wikipedia.org/wiki/Erie_County_Fair",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which pair of brothers claims to have created the hamburger at the 1885 Erie County Fair?",
+    "correct_answer": "The Menches brothers",
+    "wrong_answers": [
+      "The Bellissimo brothers",
+      "The Sahlen brothers",
+      "The Duffney brothers"
+    ],
+    "explanation": "The claim is disputed.",
+    "source_url": "https://en.wikipedia.org/wiki/Hamburger",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "food",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Arts and Crafts community, founded in East Aurora in 1895 by Elbert Hubbard, is a national landmark?",
+    "correct_answer": "The Roycroft",
+    "wrong_answers": [
+      "Chautauqua",
+      "Lily Dale",
+      "Artpark"
+    ],
+    "explanation": "Its craftspeople made furniture, books and metalwork.",
+    "source_url": "https://en.wikipedia.org/wiki/Roycroft",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which toy company was born in East Aurora and is headquartered there?",
+    "correct_answer": "Fisher-Price",
+    "wrong_answers": [
+      "Hasbro",
+      "Mattel",
+      "LEGO"
+    ],
+    "explanation": "It started around 1930.",
+    "source_url": "https://en.wikipedia.org/wiki/East_Aurora,_New_York",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which future president built his own home in East Aurora in 1826?",
+    "correct_answer": "Millard Fillmore",
+    "wrong_answers": [
+      "Grover Cleveland",
+      "Martin Van Buren",
+      "Chester Arthur"
+    ],
+    "explanation": "The house is now a museum.",
+    "source_url": "https://en.wikipedia.org/wiki/Fillmore_House",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo airport gained the name Buffalo Niagara International when its new terminal opened in which year?",
+    "correct_answer": "1997",
+    "wrong_answers": [
+      "1985",
+      "1959",
+      "2005"
+    ],
+    "explanation": "It had been Greater Buffalo International since 1959.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Niagara_International_Airport",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In which year did Walden Galleria open in Cheektowaga?",
+    "correct_answer": "1989",
+    "wrong_answers": [
+      "1972",
+      "1979",
+      "1996"
+    ],
+    "explanation": "It is next to Thruway exit 52.",
+    "source_url": "https://en.wikipedia.org/wiki/Walden_Galleria",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Black Rock got its name from what feature, blasted away in the 1820s to make room for the Erie Canal?",
+    "correct_answer": "A limestone outcropping in the Niagara River",
+    "wrong_answers": [
+      "A black granite boulder in Lake Erie",
+      "A coal pile on the harbor",
+      "A slate quarry on Scajaquada Creek"
+    ],
+    "explanation": "Black Rock and Buffalo competed to be the canal's western end.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Rock,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Black Rock politician and soldier argued for his village as the Erie Canal's western terminus?",
+    "correct_answer": "Peter B. Porter",
+    "wrong_answers": [
+      "DeWitt Clinton",
+      "Millard Fillmore",
+      "Joseph Ellicott"
+    ],
+    "explanation": "Buffalo won the vote anyway.",
+    "source_url": "https://www.buffaloah.com/h/porter/porter.html",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which judge won the Erie Canal's western terminus for Buffalo by building a bigger harbor than Black Rock's?",
+    "correct_answer": "Samuel Wilkeson",
+    "wrong_answers": [
+      "Joseph Ellicott",
+      "Millard Fillmore",
+      "Joseph Dart"
+    ],
+    "explanation": "The canal opened in 1825.",
+    "source_url": "https://eriecanalmuseum.org/western-terminus-erie-canal-buffalo-black-rock/",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which pioneering steamship, the first on the Great Lakes, was built at Black Rock?",
+    "correct_answer": "Walk in the Water",
+    "wrong_answers": [
+      "Griffon",
+      "Maid of the Mist",
+      "Edmund Fitzgerald"
+    ],
+    "explanation": "Peter Porter backed the project.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Rock,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Commodore Perry's fleet for the Battle of Put-in-Bay was outfitted at the mouth of which Buffalo creek?",
+    "correct_answer": "Scajaquada Creek",
+    "wrong_answers": [
+      "Cazenovia Creek",
+      "Cayuga Creek",
+      "Buffalo Creek"
+    ],
+    "explanation": "The shipyard was in Black Rock.",
+    "source_url": "https://en.wikipedia.org/wiki/Black_Rock,_Buffalo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Many Irish men in Buffalo's First Ward worked at the grain elevators as what?",
+    "correct_answer": "Grain scoopers",
+    "wrong_answers": [
+      "Brewers",
+      "Steelworkers",
+      "Ship caulkers"
+    ],
+    "explanation": "They unloaded grain from lake ships.",
+    "source_url": "https://buffaloah.com/h/irish/",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo neighborhood, centered on Seneca Street, became the heart of Irish-American life after 1900?",
+    "correct_answer": "South Buffalo",
+    "wrong_answers": [
+      "Kaisertown",
+      "Black Rock",
+      "The Fruit Belt"
+    ],
+    "explanation": "Families moved there from the Old First Ward.",
+    "source_url": "https://buffaloah.com/h/sbflo/",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Before settlement, much of South Buffalo was part of a reservation for which Native nation?",
+    "correct_answer": "The Seneca Nation",
+    "wrong_answers": [
+      "The Mohawk Nation",
+      "The Onondaga Nation",
+      "The Cayuga Nation"
+    ],
+    "explanation": "It was the Buffalo Creek Reservation.",
+    "source_url": "https://buffaloah.com/h/sbflo/",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo's East Side was once the nation's second-largest community of which ethnic group?",
+    "correct_answer": "Polish Americans",
+    "wrong_answers": [
+      "Italian Americans",
+      "German Americans",
+      "Irish Americans"
+    ],
+    "explanation": "Broadway-Fillmore was its heart.",
+    "source_url": "https://en.wikipedia.org/wiki/East_Side,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which East Side neighborhood, centered on Broadway and Fillmore Avenue, was the core of Polish Buffalo?",
+    "correct_answer": "Broadway-Fillmore",
+    "wrong_answers": [
+      "The Fruit Belt",
+      "Parkside",
+      "Riverside"
+    ],
+    "explanation": "Central Terminal stands nearby.",
+    "source_url": "https://en.wikipedia.org/wiki/Broadway-Fillmore,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which East Side neighborhood, once Buffalo's longest-standing German community, is named for its settlers' fruit trees?",
+    "correct_answer": "The Fruit Belt",
+    "wrong_answers": [
+      "Masten Park",
+      "Hamlin Park",
+      "Genesee-Moselle"
+    ],
+    "explanation": "Fruit trees filled the yards.",
+    "source_url": "https://en.wikipedia.org/wiki/Fruit_Belt,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which expressway cut the Fruit Belt off from the rest of the East Side?",
+    "correct_answer": "The Kensington Expressway",
+    "wrong_answers": [
+      "The Scajaquada Expressway",
+      "The Skyway",
+      "The Niagara Thruway"
+    ],
+    "explanation": "The disruption pushed many German families out.",
+    "source_url": "https://en.wikipedia.org/wiki/Fruit_Belt,_Buffalo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which East Side historic district was listed on the National Register of Historic Places in 2013?",
+    "correct_answer": "Hamlin Park",
+    "wrong_answers": [
+      "Masten Park",
+      "Parkside",
+      "Allentown"
+    ],
+    "explanation": "Hamlin Park is a historic neighborhood on the East Side.",
+    "source_url": "https://ftp.nyheritage.org/node/18124",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which religious group settled the village of Orchard Park in 1803?",
+    "correct_answer": "Quakers",
+    "wrong_answers": [
+      "Shakers",
+      "Mennonites",
+      "Mormons"
+    ],
+    "explanation": "The village was later called Potters Corners.",
+    "source_url": "https://en.wikipedia.org/wiki/Orchard_Park_(village),_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Orchard Park's village was formerly known by what name?",
+    "correct_answer": "Potters Corners",
+    "wrong_answers": [
+      "Quaker Hill",
+      "Stadium Corners",
+      "Ellicott Junction"
+    ],
+    "explanation": "It was incorporated as a village in 1921.",
+    "source_url": "https://en.wikipedia.org/wiki/Orchard_Park_(village),_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Orchard Park was part of which county until Erie County was created in 1821?",
+    "correct_answer": "Niagara County",
+    "wrong_answers": [
+      "Genesee County",
+      "Chautauqua County",
+      "Cattaraugus County"
+    ],
+    "explanation": "The town was formed in 1812.",
+    "source_url": "https://en.wikipedia.org/wiki/Orchard_Park,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Frank Lloyd Wright designed the house at 125 Jewett Parkway for which Larkin Company executive?",
+    "correct_answer": "Darwin D. Martin",
+    "wrong_answers": [
+      "John D. Larkin",
+      "Elbert Hubbard",
+      "William Hengerer"
+    ],
+    "explanation": "The two became lifelong friends.",
+    "source_url": "https://en.wikipedia.org/wiki/Darwin_D._Martin_House",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Lake Erie summer estate in Derby did Frank Lloyd Wright design for the Martin family?",
+    "correct_answer": "Graycliff",
+    "wrong_answers": [
+      "Glen Iris",
+      "Wilcox Mansion",
+      "Clifton Hall"
+    ],
+    "explanation": "It was built between 1926 and 1931.",
+    "source_url": "https://en.wikipedia.org/wiki/Graycliff",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What is the largest island in the Niagara River?",
+    "correct_answer": "Grand Island",
+    "wrong_answers": [
+      "Goat Island",
+      "Navy Island",
+      "Strawberry Island"
+    ],
+    "explanation": "It is a town in Erie County.",
+    "source_url": "https://en.wikipedia.org/wiki/Grand_Island,_New_York",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which New York politician founded 'Ararat,' a planned Jewish refuge on Grand Island, in 1825?",
+    "correct_answer": "Mordecai Noah",
+    "wrong_answers": [
+      "DeWitt Clinton",
+      "Peter Porter",
+      "Martin Van Buren"
+    ],
+    "explanation": "The colony never took hold.",
+    "source_url": "https://en.wikipedia.org/wiki/Ararat,_City_of_Refuge",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Niagara County city on the Erie Canal is nicknamed The Lumber City?",
+    "correct_answer": "North Tonawanda",
+    "wrong_answers": [
+      "Lockport",
+      "Lewiston",
+      "Niagara Falls"
+    ],
+    "explanation": "It was once the Great Lakes' busiest lumber port.",
+    "source_url": "https://en.wikipedia.org/wiki/North_Tonawanda,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which North Tonawanda company was America's largest maker of carousels until it closed in 1970?",
+    "correct_answer": "The Allan Herschell Company",
+    "wrong_answers": [
+      "The Philadelphia Toboggan Company",
+      "Dentzel Carousel Company",
+      "Mattel"
+    ],
+    "explanation": "The museum now occupies its factory.",
+    "source_url": "https://en.wikipedia.org/wiki/Herschell_Carrousel_Factory_Museum",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which musical instrument maker took over a North Tonawanda plant in 1909?",
+    "correct_answer": "Wurlitzer",
+    "wrong_answers": [
+      "Steinway",
+      "Baldwin",
+      "Gibson"
+    ],
+    "explanation": "It became one of the world's largest instrument plants.",
+    "source_url": "https://en.wikipedia.org/wiki/North_Tonawanda,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which North Buffalo avenue is known as the city's Little Italy?",
+    "correct_answer": "Hertel Avenue",
+    "wrong_answers": [
+      "Elmwood Avenue",
+      "Grant Street",
+      "Genesee Street"
+    ],
+    "explanation": "The Italian Heritage Festival moved there in 1988.",
+    "source_url": "https://en.wikipedia.org/wiki/North_Buffalo,_Buffalo",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Larkin District plaza hosts Food Truck Tuesdays?",
+    "correct_answer": "Larkin Square",
+    "wrong_answers": [
+      "Canalside",
+      "Lafayette Square",
+      "Niagara Square"
+    ],
+    "explanation": "It grew out of the old Larkin Soap complex.",
+    "source_url": "https://en.wikipedia.org/wiki/Larkinville",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "food"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which neighborhood, also called Larkinville, is named for an 1827 waterpower company?",
+    "correct_answer": "Hydraulics",
+    "wrong_answers": [
+      "The Cobblestone District",
+      "The Valley",
+      "Lovejoy"
+    ],
+    "explanation": "It is Buffalo's oldest industrial neighborhood.",
+    "source_url": "https://www.preservationready.org/ShortDescription/Hydraulics",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which South Buffalo district is known for revived bars, restaurants and a casino?",
+    "correct_answer": "The Cobblestone District",
+    "wrong_answers": [
+      "Larkinville",
+      "Elmwood Village",
+      "The Fruit Belt"
+    ],
+    "explanation": "It covers the innermost blocks of South Buffalo.",
+    "source_url": "https://www.wikipedia.com/wiki/Grant-Amherst",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "landmarks"
+    ]
   }
 ]
