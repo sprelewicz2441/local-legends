@@ -14175,5 +14175,838 @@
       "culture",
       "landmarks"
     ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Orchard Park High School's teams, with a mascot named Opie, are called what?",
+    "correct_answer": "The Quakers",
+    "wrong_answers": [
+      "The Pilgrims",
+      "The Puritans",
+      "The Shakers"
+    ],
+    "explanation": "Opie the Quaker wears maroon and white.",
+    "source_url": "https://en.wikipedia.org/wiki/Orchard_Park_High_School",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Kenmore West High School's teams are known as what?",
+    "correct_answer": "The Blue Devils",
+    "wrong_answers": [
+      "The Bulldogs",
+      "The Red Devils",
+      "The Tigers"
+    ],
+    "explanation": "The colors are royal blue and white.",
+    "source_url": "https://en.wikipedia.org/wiki/Kenmore_West_High_School",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Williamsville North High School's boys' teams are called what?",
+    "correct_answer": "The Spartans",
+    "wrong_answers": [
+      "The Trojans",
+      "The Titans",
+      "The Warriors"
+    ],
+    "explanation": "The girls' teams are the Lady Spartans.",
+    "source_url": "https://en.wikipedia.org/wiki/Williamsville_North_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In 2015 Lancaster schools picked which new team name after retiring their old one?",
+    "correct_answer": "The Legends",
+    "wrong_answers": [
+      "The Lancers",
+      "The Lions",
+      "The Lightning"
+    ],
+    "explanation": "The winning name got 1,106 of 3,072 votes.",
+    "source_url": "https://en.wikipedia.org/wiki/Lancaster_High_School_(New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo's Bennett High School teams are known as what?",
+    "correct_answer": "The Tigers",
+    "wrong_answers": [
+      "The Panthers",
+      "The Lions",
+      "The Wildcats"
+    ],
+    "explanation": "The school is now Lewis J. Bennett High School of Innovative Technology.",
+    "source_url": "https://en.wikipedia.org/wiki/Bennett_High_School_(Buffalo,_New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Hutchinson Central Technical High School, known as Hutch Tech, fields teams called what?",
+    "correct_answer": "The Engineers",
+    "wrong_answers": [
+      "The Builders",
+      "The Inventors",
+      "The Rams"
+    ],
+    "explanation": "The colors are maroon and white.",
+    "source_url": "https://en.wikipedia.org/wiki/Hutchinson_Central_Technical_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "City Honors School in Buffalo fields teams called what?",
+    "correct_answer": "The Centaurs",
+    "wrong_answers": [
+      "The Lions",
+      "The Titans",
+      "The Minotaurs"
+    ],
+    "explanation": "MaxPreps lists the mascot as Centaurs.",
+    "source_url": "https://www.maxpreps.com/ny/buffalo/city-honors-centaurs",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Canisius High School's teams are known as what?",
+    "correct_answer": "The Crusaders",
+    "wrong_answers": [
+      "The Griffins",
+      "The Jesuits",
+      "The Saints"
+    ],
+    "explanation": "The Jesuit boys' school was founded in 1870.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Bishop Timon-St. Jude High School's teams are known as what?",
+    "correct_answer": "The Tigers",
+    "wrong_answers": [
+      "The Bulldogs",
+      "The Hawks",
+      "The Marauders"
+    ],
+    "explanation": "The school was founded in 1946.",
+    "source_url": "https://en.wikipedia.org/wiki/Catholic_High_School_Athletic_Association",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Cardinal O'Hara High School in Tonawanda fields teams called what?",
+    "correct_answer": "The Hawks",
+    "wrong_answers": [
+      "The Eagles",
+      "The Falcons",
+      "The Ravens"
+    ],
+    "explanation": "The school opened in 1961.",
+    "source_url": "https://en.wikipedia.org/wiki/Catholic_High_School_Athletic_Association",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "St. Joseph's Collegiate Institute in the Town of Tonawanda has which team name?",
+    "correct_answer": "The Marauders",
+    "wrong_answers": [
+      "The Pirates",
+      "The Raiders",
+      "The Buccaneers"
+    ],
+    "explanation": "Its mascot is the Masked Marauder.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Joseph%27s_Collegiate_Institute",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Chautauqua County high school's teams are called the Hillbillies, one of the NFHS's unusual nicknames?",
+    "correct_answer": "Fredonia",
+    "wrong_answers": [
+      "Dunkirk",
+      "Jamestown",
+      "Westfield"
+    ],
+    "explanation": "The nickname is a long-running local tradition.",
+    "source_url": "https://nfhs.org/stories/unusual-nicknames-fredonia-hillbillies",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Iroquois Central School District replaced its old nickname with which new mascot?",
+    "correct_answer": "The Red Hawks",
+    "wrong_answers": [
+      "The Eagles",
+      "The Warriors",
+      "The Thunderbirds"
+    ],
+    "explanation": "The district changed mascots around 2024.",
+    "source_url": "https://www.yahoo.com/news/iroquois-school-district-announces-mascot-215743760.html",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which NBA player graduated from Buffalo's Nichols School in 1988?",
+    "correct_answer": "Christian Laettner",
+    "wrong_answers": [
+      "Bob Lanier",
+      "Calvin Murphy",
+      "Randy Smith"
+    ],
+    "explanation": "Nichols is a private school in North Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Nichols_School",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Nichols School alumnus, class of 1998, became an NHL defenseman and Olympic silver medalist?",
+    "correct_answer": "Brooks Orpik",
+    "wrong_answers": [
+      "Pat LaFontaine",
+      "Tom Barrasso",
+      "Rob Niedermayer"
+    ],
+    "explanation": "Nichols has produced many NHL players.",
+    "source_url": "https://en.wikipedia.org/wiki/Nichols_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which private North Buffalo school counts NHL players Brooks Orpik and Chris Mueller among its alumni?",
+    "correct_answer": "Nichols School",
+    "wrong_answers": [
+      "Canisius High School",
+      "Bishop Timon-St. Jude",
+      "St. Joseph's Collegiate Institute"
+    ],
+    "explanation": "It was founded in 1892.",
+    "source_url": "https://en.wikipedia.org/wiki/Nichols_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Nichols School graduate won an Olympic gold medal in rowing?",
+    "correct_answer": "Emily Regan",
+    "wrong_answers": [
+      "Emily Pfalzer",
+      "Hayley Scamurra",
+      "Katy Knoll"
+    ],
+    "explanation": "She graduated in 2006.",
+    "source_url": "https://en.wikipedia.org/wiki/Nichols_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former U.S. Secretary of Labor graduated from Canisius High School in 1979?",
+    "correct_answer": "Thomas Perez",
+    "wrong_answers": [
+      "Robert Reich",
+      "Elaine Chao",
+      "Hilda Solis"
+    ],
+    "explanation": "He later chaired the Democratic National Committee.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Canisius High graduate left the NFL to become a math professor at MIT?",
+    "correct_answer": "John Urschel",
+    "wrong_answers": [
+      "Myron Rolle",
+      "Chris Borland",
+      "Ryan Fitzpatrick"
+    ],
+    "explanation": "He played for the Baltimore Ravens.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Canisius High graduate was the TV writer and producer behind Oz and Homicide: Life on the Street?",
+    "correct_answer": "Tom Fontana",
+    "wrong_answers": [
+      "David Chase",
+      "David Simon",
+      "Aaron Sorkin"
+    ],
+    "explanation": "He graduated in 1969.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former New York Giants receiver graduated from Canisius High School in 1975?",
+    "correct_answer": "Phil McConkey",
+    "wrong_answers": [
+      "Lionel Manuel",
+      "Stephen Baker",
+      "Mark Ingram"
+    ],
+    "explanation": "He was a Giants special-teams standout.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Bennett High School graduate was the first Black cover model for Vogue?",
+    "correct_answer": "Beverly Johnson",
+    "wrong_answers": [
+      "Naomi Campbell",
+      "Iman",
+      "Tyra Banks"
+    ],
+    "explanation": "She graduated in 1969 or earlier.",
+    "source_url": "https://en.wikipedia.org/wiki/Bennett_High_School_(Buffalo,_New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Bennett High School graduate played Boss Hogg on The Dukes of Hazzard?",
+    "correct_answer": "Sorrell Booke",
+    "wrong_answers": [
+      "Denver Pyle",
+      "James Best",
+      "Ben Jones"
+    ],
+    "explanation": "He graduated in 1948.",
+    "source_url": "https://en.wikipedia.org/wiki/Bennett_High_School_(Buffalo,_New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Griselda rapper attended Bennett High School?",
+    "correct_answer": "Westside Gunn",
+    "wrong_answers": [
+      "Action Bronson",
+      "Roc Marciano",
+      "Freddie Gibbs"
+    ],
+    "explanation": "He was born in 1982.",
+    "source_url": "https://en.wikipedia.org/wiki/Bennett_High_School_(Buffalo,_New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Bennett High graduate dropped the surname DiFiglia and went on to Broadway fame with A Chorus Line?",
+    "correct_answer": "Michael Bennett",
+    "wrong_answers": [
+      "Bob Fosse",
+      "Jerome Robbins",
+      "Gower Champion"
+    ],
+    "explanation": "He lived from 1943 to 1987.",
+    "source_url": "https://en.wikipedia.org/wiki/Bennett_High_School_(Buffalo,_New_York)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which astronomer and cybersecurity figure graduated from Hutch Tech in 1968?",
+    "correct_answer": "Clifford Stoll",
+    "wrong_answers": [
+      "Carl Sagan",
+      "Neil deGrasse Tyson",
+      "Bruce Schneier"
+    ],
+    "explanation": "He spoke at the Hutch Tech alumni association's 2025 launch.",
+    "source_url": "https://en.wikipedia.org/wiki/Hutchinson_Central_Technical_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which AEW pro wrestler graduated from Hutch Tech in 2016?",
+    "correct_answer": "Daniel Garcia",
+    "wrong_answers": [
+      "Kenny Omega",
+      "MJF",
+      "Darby Allin"
+    ],
+    "explanation": "He also spoke at the alumni association's premiere event.",
+    "source_url": "https://en.wikipedia.org/wiki/Hutchinson_Central_Technical_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which City Honors graduate hosted the 1950s children's show Howdy Doody?",
+    "correct_answer": "Buffalo Bob Smith",
+    "wrong_answers": [
+      "Captain Kangaroo",
+      "Soupy Sales",
+      "Fred Rogers"
+    ],
+    "explanation": "He graduated in 1933.",
+    "source_url": "https://en.wikipedia.org/wiki/City_Honors_School",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which City Honors graduate won four-man bobsled gold at the 2010 Olympics?",
+    "correct_answer": "Steve Mesler",
+    "wrong_answers": [
+      "Johnny Quinn",
+      "Todd Hays",
+      "Garrett Hines"
+    ],
+    "explanation": "He graduated in 1996.",
+    "source_url": "https://en.wikipedia.org/wiki/City_Honors_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Lafayette High School graduate created the radio serial The Lone Ranger?",
+    "correct_answer": "Fran Striker",
+    "wrong_answers": [
+      "Gene Autry",
+      "Roy Rogers",
+      "Zane Grey"
+    ],
+    "explanation": "He graduated in 1922.",
+    "source_url": "https://en.wikipedia.org/wiki/Lafayette_High_School_(Buffalo)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Bishop Timon graduate is listed as the third-tallest verified human in recorded history?",
+    "correct_answer": "John F. Carroll",
+    "wrong_answers": [
+      "Robert Wadlow",
+      "Sultan Kosen",
+      "Zeng Jinlian"
+    ],
+    "explanation": "Timon is a Catholic school in South Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Timon_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which St. Joe's graduate, known as 'Wild Bill,' founded the OSS, the forerunner of the CIA?",
+    "correct_answer": "William J. Donovan",
+    "wrong_answers": [
+      "Allen Dulles",
+      "J. Edgar Hoover",
+      "George Marshall"
+    ],
+    "explanation": "He also won the Medal of Honor.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Joseph%27s_Collegiate_Institute",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which St. Joe's graduate became a CBS football commentator and Pro Football Hall of Fame honoree?",
+    "correct_answer": "Don Criqui",
+    "wrong_answers": [
+      "Jim Nantz",
+      "Pat Summerall",
+      "Verne Lundquist"
+    ],
+    "explanation": "The school is in the Town of Tonawanda.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Joseph%27s_Collegiate_Institute",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former New York Giants head coach graduated from Saint Francis High School in Athol Springs?",
+    "correct_answer": "Brian Daboll",
+    "wrong_answers": [
+      "Joe Judge",
+      "Pat Shurmur",
+      "Ben McAdoo"
+    ],
+    "explanation": "The school is in Hamburg.",
+    "source_url": "https://en.wikipedia.org/wiki/Saint_Francis_High_School_(Athol_Springs)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills",
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Saint Francis High School graduate won the Stanley Cup with Colorado in 1996?",
+    "correct_answer": "Aaron Miller",
+    "wrong_answers": [
+      "Patrick Kaleta",
+      "Todd Krygier",
+      "Lee Stempniak"
+    ],
+    "explanation": "He also played in three Olympics.",
+    "source_url": "https://en.wikipedia.org/wiki/Saint_Francis_High_School_(Athol_Springs)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture",
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Amherst Central graduate played Livia Soprano on The Sopranos?",
+    "correct_answer": "Nancy Marchand",
+    "wrong_answers": [
+      "Edie Falco",
+      "Dominic Chianese",
+      "Lorraine Bracco"
+    ],
+    "explanation": "She also starred in Lou Grant.",
+    "source_url": "https://en.wikipedia.org/wiki/Amherst_Central_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Amherst Central graduate played Brooks in The Shawshank Redemption?",
+    "correct_answer": "James Whitmore",
+    "wrong_answers": [
+      "Morgan Freeman",
+      "Clancy Brown",
+      "Gil Bellows"
+    ],
+    "explanation": "He was a veteran film actor.",
+    "source_url": "https://en.wikipedia.org/wiki/Amherst_Central_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Amherst Central graduate owns the Boston Bruins and chairs Delaware North?",
+    "correct_answer": "Jeremy Jacobs",
+    "wrong_answers": [
+      "Terry Pegula",
+      "Robert Kraft",
+      "Jerry Jones"
+    ],
+    "explanation": "Delaware North is a Buffalo-based hospitality firm.",
+    "source_url": "https://en.wikipedia.org/wiki/Amherst_Central_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Amherst Central graduate became a big-league catcher for the Texas Rangers?",
+    "correct_answer": "Jonah Heim",
+    "wrong_answers": [
+      "Mitch Garver",
+      "Salvador Perez",
+      "Willson Contreras"
+    ],
+    "explanation": "He also played for the Oakland Athletics.",
+    "source_url": "https://en.wikipedia.org/wiki/Amherst_Central_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball",
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Amherst Central graduate went on to play for the Milwaukee Bucks?",
+    "correct_answer": "Jordan Nwora",
+    "wrong_answers": [
+      "Bobby Portis",
+      "Grayson Allen",
+      "Pat Connaughton"
+    ],
+    "explanation": "He is a professional basketball player.",
+    "source_url": "https://en.wikipedia.org/wiki/Amherst_Central_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which CNN anchor graduated from Kenmore West High School?",
+    "correct_answer": "Wolf Blitzer",
+    "wrong_answers": [
+      "Anderson Cooper",
+      "Jake Tapper",
+      "Brian Williams"
+    ],
+    "explanation": "He spoke to students there in 2010.",
+    "source_url": "https://en.wikipedia.org/wiki/Kenmore_West_High_School",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Kenmore West graduate flew on NASA's Skylab?",
+    "correct_answer": "Edward Gibson",
+    "wrong_answers": [
+      "Gene Cernan",
+      "Alan Shepard",
+      "Neil Armstrong"
+    ],
+    "explanation": "He spoke to the student body at a homecoming rally.",
+    "source_url": "https://en.wikipedia.org/wiki/Kenmore_West_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which pro wrestler born Larry Pfohl is an Orchard Park High School graduate?",
+    "correct_answer": "Lex Luger",
+    "wrong_answers": [
+      "Hulk Hogan",
+      "Ric Flair",
+      "Sting"
+    ],
+    "explanation": "He wrestled under the name Lex Luger.",
+    "source_url": "https://en.wikipedia.org/wiki/Orchard_Park_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which two NFL brothers are Orchard Park High School alumni?",
+    "correct_answer": "Ron and Craig Wolfley",
+    "wrong_answers": [
+      "Rob and Rex Ryan",
+      "Tiki and Ronde Barber",
+      "Jim and John Harbaugh"
+    ],
+    "explanation": "Ron played linebacker; Craig, offensive line.",
+    "source_url": "https://en.wikipedia.org/wiki/Orchard_Park_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which legendary Orchard Park football coach hit a half-court shot in the 2008 faculty basketball game?",
+    "correct_answer": "Gene Tundo",
+    "wrong_answers": [
+      "Art Serotte",
+      "Rex Ryan",
+      "Doug Marrone"
+    ],
+    "explanation": "His freshmen team upset the seniors.",
+    "source_url": "https://en.wikipedia.org/wiki/Orchard_Park_High_School",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Stacey Schroeder-Watt won a 1991 New York state public high school title in which event?",
+    "correct_answer": "The shot put",
+    "wrong_answers": [
+      "The discus",
+      "The javelin",
+      "The high jump"
+    ],
+    "explanation": "She is in the Greater Buffalo Sports Hall of Fame.",
+    "source_url": "https://www.buffalosportshallfame.com/?p=4362",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
   }
 ]
