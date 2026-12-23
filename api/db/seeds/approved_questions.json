@@ -23716,5 +23716,676 @@
     "topics": [
       "history"
     ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which two other NBA teams began play in 1970, the same season as the Buffalo Braves?",
+    "correct_answer": "Portland Trail Blazers and Cleveland Cavaliers",
+    "wrong_answers": [
+      "Seattle SuperSonics and Houston Rockets",
+      "Milwaukee Bucks and Phoenix Suns",
+      "Denver Nuggets and New Orleans Jazz"
+    ],
+    "explanation": "All three were expansion teams.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which frozen-food company did Braves owner Paul Snyder cash in on before buying the team?",
+    "correct_answer": "Freezer Queen",
+    "wrong_answers": [
+      "Birds Eye",
+      "Mrs. Paul's",
+      "Stouffer's"
+    ],
+    "explanation": "He bought the franchise for $4 million.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Braves played 16 home games in Toronto at which arena between 1971 and 1975?",
+    "correct_answer": "Maple Leaf Gardens",
+    "wrong_answers": [
+      "Exhibition Stadium",
+      "Varsity Arena",
+      "Copps Coliseum"
+    ],
+    "explanation": "They hoped to grow a fan base in Greater Toronto.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In 1978 Braves owner John Y. Brown Jr. swapped franchises with the owner of which team?",
+    "correct_answer": "The Boston Celtics",
+    "wrong_answers": [
+      "The New York Knicks",
+      "The Philadelphia 76ers",
+      "The Detroit Pistons"
+    ],
+    "explanation": "Irv Levin then moved the Braves to San Diego.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which team did the Buffalo Braves eventually become after moves to San Diego and Los Angeles?",
+    "correct_answer": "The Clippers",
+    "wrong_answers": [
+      "The Lakers",
+      "The Kings",
+      "The Warriors"
+    ],
+    "explanation": "They were the San Diego Clippers from 1978.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which center did Portland take first in the 1972 NBA draft, one pick before Buffalo took Bob McAdoo?",
+    "correct_answer": "LaRue Martin",
+    "wrong_answers": [
+      "Bill Walton",
+      "Dan Issel",
+      "Sidney Wicks"
+    ],
+    "explanation": "McAdoo was the number two pick.",
+    "source_url": "https://en.wikipedia.org/wiki/Bob_McAdoo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Bob McAdoo won how many consecutive NBA scoring titles with Buffalo?",
+    "correct_answer": "Three",
+    "wrong_answers": [
+      "One",
+      "Two",
+      "Five"
+    ],
+    "explanation": "He was also MVP in 1975.",
+    "source_url": "https://en.wikipedia.org/wiki/Bob_McAdoo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Bob McAdoo was NBA Most Valuable Player in which season?",
+    "correct_answer": "1974-75",
+    "wrong_answers": [
+      "1972-73",
+      "1976-77",
+      "1980-81"
+    ],
+    "explanation": "He averaged 34.5 points that season.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which college did Bob McAdoo attend before the Braves drafted him?",
+    "correct_answer": "North Carolina",
+    "wrong_answers": [
+      "Duke",
+      "Syracuse",
+      "Georgetown"
+    ],
+    "explanation": "He left early under the hardship clause.",
+    "source_url": "https://en.wikipedia.org/wiki/Bob_McAdoo",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Braves rookie guard won the NBA Rookie of the Year Award in 1973-74?",
+    "correct_answer": "Ernie DiGregorio",
+    "wrong_answers": [
+      "Randy Smith",
+      "Jim McMillian",
+      "Gar Heard"
+    ],
+    "explanation": "McAdoo led the league in scoring that year.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Braves",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Braves guard Randy Smith set an NBA record for what, playing 906 games from 1972 to 1982?",
+    "correct_answer": "Consecutive games played",
+    "wrong_answers": [
+      "Steals in a season",
+      "Free throws made",
+      "Minutes in a career"
+    ],
+    "explanation": "A.C. Green later broke it.",
+    "source_url": "https://en.wikipedia.org/wiki/Randy_Smith_(basketball)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Randy Smith was MVP of which game in 1978 after scoring 27 off the bench?",
+    "correct_answer": "The NBA All-Star Game",
+    "wrong_answers": [
+      "The NBA Finals",
+      "The Slam Dunk contest",
+      "The Rookie Challenge"
+    ],
+    "explanation": "He led all scorers.",
+    "source_url": "https://en.wikipedia.org/wiki/Randy_Smith_(basketball)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Randy Smith earned All-American honors in basketball, track and which third sport at Buffalo State?",
+    "correct_answer": "Soccer",
+    "wrong_answers": [
+      "Baseball",
+      "Football",
+      "Swimming"
+    ],
+    "explanation": "He also took Buffalo State to the 1970 D-II Final Four.",
+    "source_url": "https://en.wikipedia.org/wiki/Randy_Smith_(basketball)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Hall of Fame Portuguese forward played his last professional season with the Buffalo Stallions?",
+    "correct_answer": "Eusebio",
+    "wrong_answers": [
+      "Pele",
+      "Cruyff",
+      "Beckenbauer"
+    ],
+    "explanation": "The Stallions played in the Major Indoor Soccer League.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Stallions",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo Stallions' first-season radio voice, Van Miller, was better known for calling which team?",
+    "correct_answer": "The Buffalo Bills",
+    "wrong_answers": [
+      "The Buffalo Sabres",
+      "The Buffalo Bisons",
+      "The Buffalo Braves"
+    ],
+    "explanation": "He called the Stallions on 104.1 FM.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Stallions",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which indoor soccer league did the Buffalo Blizzard play in from 1992 to 2001?",
+    "correct_answer": "The National Professional Soccer League",
+    "wrong_answers": [
+      "The North American Soccer League",
+      "Major League Soccer",
+      "The American Soccer League"
+    ],
+    "explanation": "They never won a playoff series.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Blizzard",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which brothers were the Blizzard's major stars?",
+    "correct_answer": "The Pikuzinski brothers",
+    "wrong_answers": [
+      "The Pikuzinski cousins",
+      "The Bellanti brothers",
+      "The Knox brothers"
+    ],
+    "explanation": "They were Rudy and Randy.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Blizzard",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo Blizzard's mascot, Spyke, was what animal?",
+    "correct_answer": "A dog",
+    "wrong_answers": [
+      "A bear",
+      "A buffalo",
+      "A wolf"
+    ],
+    "explanation": "He rode a four-wheeler.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Blizzard",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which family, who also owned the Sabres, was an original owner of the Buffalo Blizzard?",
+    "correct_answer": "The Knox brothers",
+    "wrong_answers": [
+      "The Pegulas",
+      "The Rich family",
+      "The Jacobs family"
+    ],
+    "explanation": "The Riches, who owned the Bisons, co-owned it too.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Blizzard",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo Destroyers played in which league starting in 1999?",
+    "correct_answer": "The Arena Football League",
+    "wrong_answers": [
+      "The XFL",
+      "The CFL",
+      "The Indoor Football League"
+    ],
+    "explanation": "They moved to Columbus in 2004.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Destroyers",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Destroyers' name alluded to a naval ship parked outside which arena?",
+    "correct_answer": "HSBC Arena (now KeyBank Center)",
+    "wrong_answers": [
+      "Memorial Auditorium",
+      "Rich Stadium",
+      "Harborcenter"
+    ],
+    "explanation": "One sits at the Naval and Serviceman's Park.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Destroyers",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Buffalo-area businessman owned the Destroyers?",
+    "correct_answer": "Mark Hamister",
+    "wrong_answers": [
+      "Terry Pegula",
+      "Robert Rich Jr.",
+      "Tom Golisano"
+    ],
+    "explanation": "The team came from a naming contest.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Destroyers",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo Beauts won which women's hockey championship cup in 2016-17?",
+    "correct_answer": "The Isobel Cup",
+    "wrong_answers": [
+      "The Clarkson Cup",
+      "The Walter Cup",
+      "The Calder Cup"
+    ],
+    "explanation": "It was their first title.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Beauts",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Beauts' 2016-17 title was Buffalo's first pro hockey championship since which team's 1970 Calder Cup?",
+    "correct_answer": "The Buffalo Bisons",
+    "wrong_answers": [
+      "The Buffalo Sabres",
+      "The Buffalo Stallions",
+      "The Buffalo Majors"
+    ],
+    "explanation": "That was the AHL Bisons' last season.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Beauts",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which league did the Beauts help found in 2015 before it rebranded as the PHF in 2021?",
+    "correct_answer": "The National Women's Hockey League",
+    "wrong_answers": [
+      "The Canadian Women's Hockey League",
+      "The Western Women's Hockey League",
+      "The Women's Professional Hockey League"
+    ],
+    "explanation": "They folded in 2023.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Beauts",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Where did the Beauts play after leaving Harborcenter?",
+    "correct_answer": "Northtown Center in Amherst",
+    "wrong_answers": [
+      "KeyBank Center",
+      "Riverbend",
+      "Alumni Arena"
+    ],
+    "explanation": "They'd played four seasons downtown.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Beauts",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The original Buffalo Bisons hockey team played home games at which arena across the border?",
+    "correct_answer": "Peace Bridge Arena in Fort Erie",
+    "wrong_answers": [
+      "Maple Leaf Gardens",
+      "Memorial Auditorium",
+      "Niagara Falls Arena"
+    ],
+    "explanation": "It held 5,000.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bisons_(IHL)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What caused the Bisons' Fort Erie arena to collapse on March 17, 1936?",
+    "correct_answer": "Thirteen inches of wet snow",
+    "wrong_answers": [
+      "A fire",
+      "A windstorm",
+      "A flood"
+    ],
+    "explanation": "Its Lamella Trussless roof failed.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bisons_(IHL)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The AHL Bisons won how many Calder Cups, including their final season in 1970?",
+    "correct_answer": "Five",
+    "wrong_answers": [
+      "Two",
+      "Three",
+      "Eight"
+    ],
+    "explanation": "They won in 1943, 1944, 1946, 1963 and 1970.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bisons_(AHL)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The AHL Bisons' globe logo came from which soft drink company's owner buying the team in 1956?",
+    "correct_answer": "Pepsi-Cola",
+    "wrong_answers": [
+      "Coca-Cola",
+      "Dr Pepper",
+      "Genesee"
+    ],
+    "explanation": "Ruby Pastor changed the colors and sweater logo.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bisons_(AHL)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which future Sabres broadcaster called games in the AHL Bisons' final season?",
+    "correct_answer": "Rick Jeanneret",
+    "wrong_answers": [
+      "Van Miller",
+      "Ted Darling",
+      "Brian Blessing"
+    ],
+    "explanation": "The Bisons folded when the Sabres arrived.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bisons_(AHL)",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The original Buffalo Bisons baseball team played in the National League between which years?",
+    "correct_answer": "1879 to 1885",
+    "wrong_answers": [
+      "1901 to 1910",
+      "1850 to 1860",
+      "1915 to 1920"
+    ],
+    "explanation": "They then joined the International League.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bisons_(NL)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The 1884 Bisons' 18-0 victory is still the largest margin in what kind of game?",
+    "correct_answer": "A no-hitter",
+    "wrong_answers": [
+      "An Opening Day game",
+      "A shutout of a visiting team",
+      "A World Series game"
+    ],
+    "explanation": "Pud Galvin pitched it on August 4.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bisons_(NL)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "baseball"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo Germans basketball team formed in 1895 at which Buffalo institution?",
+    "correct_answer": "A YMCA on the East Side",
+    "wrong_answers": [
+      "Canisius High School",
+      "A Polish church",
+      "Buffalo State Normal School"
+    ],
+    "explanation": "They won 111 straight games from 1908 to 1910.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Germans",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo Germans were elected as a team to the Basketball Hall of Fame in which year?",
+    "correct_answer": "1961",
+    "wrong_answers": [
+      "1936",
+      "1985",
+      "2001"
+    ],
+    "explanation": "Only twelve teams have been.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Germans",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Fort Erie Race Track, 'the border oval,' opened in which year?",
+    "correct_answer": "1897",
+    "wrong_answers": [
+      "1851",
+      "1925",
+      "1952"
+    ],
+    "explanation": "The Prince of Wales Stakes runs there.",
+    "source_url": "https://en.wikipedia.org/wiki/Fort_Erie_Race_Track",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Prince of Wales Stakes at Fort Erie is which leg of the Canadian Triple Crown?",
+    "correct_answer": "The second",
+    "wrong_answers": [
+      "The first",
+      "The third",
+      "It is not part of it"
+    ],
+    "explanation": "It is a Thoroughbred stakes race.",
+    "source_url": "https://en.wikipedia.org/wiki/Fort_Erie_Race_Track",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
   }
 ]
