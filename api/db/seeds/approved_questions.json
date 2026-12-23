@@ -24387,5 +24387,644 @@
     "topics": [
       "history"
     ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which UB football coach in 1899 was likely the first American Indian head coach in college football?",
+    "correct_answer": "Bemus Pierce",
+    "wrong_answers": [
+      "Jim Thorpe",
+      "Pop Warner",
+      "Frank Mount Pleasant"
+    ],
+    "explanation": "He led UB to a 6-0 record.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_football",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "UB teams were called the Bisons until the university changed its mascot in which year?",
+    "correct_answer": "1931",
+    "wrong_answers": [
+      "1899",
+      "1946",
+      "1977"
+    ],
+    "explanation": "It wanted to be distinguished from pro teams.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_football",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Why was UB's football program suspended in 1970?",
+    "correct_answer": "Students voted to stop funding it",
+    "wrong_answers": [
+      "A stadium collapse",
+      "A recruiting scandal",
+      "A war-time shortage of players"
+    ],
+    "explanation": "It returned in 1977 at the Division III level.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_football",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "UB football moved up to the top division, then called Division I-A, in which year?",
+    "correct_answer": "1999",
+    "wrong_answers": [
+      "1977",
+      "1985",
+      "2008"
+    ],
+    "explanation": "They'd been Division I-AA from 1993.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_football",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "UB's football team plays at Broadview Stadium, which seats about how many?",
+    "correct_answer": "25,013",
+    "wrong_answers": [
+      "10,000",
+      "40,000",
+      "60,000"
+    ],
+    "explanation": "It's on the north campus.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_football",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Former Nebraska quarterback Turner Gill coached UB football from 2006 to 2009 after leaving which NFL team's staff?",
+    "correct_answer": "The Green Bay Packers",
+    "wrong_answers": [
+      "The Buffalo Bills",
+      "The New York Jets",
+      "The Chicago Bears"
+    ],
+    "explanation": "He led a turnaround.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_football",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Where was Khalil Mack drafted in the 2014 NFL draft?",
+    "correct_answer": "Fifth overall",
+    "wrong_answers": [
+      "First overall",
+      "Twelfth overall",
+      "Second round"
+    ],
+    "explanation": "The highest any Bull has ever gone.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_football",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which team drafted Khalil Mack in 2014?",
+    "correct_answer": "The Oakland Raiders",
+    "wrong_answers": [
+      "The Buffalo Bills",
+      "The Cleveland Browns",
+      "The Jacksonville Jaguars"
+    ],
+    "explanation": "He later was traded to the Chicago Bears.",
+    "source_url": "https://en.wikipedia.org/wiki/Khalil_Mack",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills",
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Khalil Mack set the all-time NCAA record for which statistic at Buffalo?",
+    "correct_answer": "Forced fumbles",
+    "wrong_answers": [
+      "Sacks in a season",
+      "Interceptions",
+      "Tackles in a game"
+    ],
+    "explanation": "He also tied the career tackles-for-loss record.",
+    "source_url": "https://en.wikipedia.org/wiki/Khalil_Mack",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which UB running back broke James Starks's school rushing record while Mack was there?",
+    "correct_answer": "Branden Oliver",
+    "wrong_answers": [
+      "Anthony Johnson",
+      "Jordan Johnson",
+      "Willie Parker"
+    ],
+    "explanation": "He signed as an undrafted free agent.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_football",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "UB men's basketball began official play in which year?",
+    "correct_answer": "1915",
+    "wrong_answers": [
+      "1895",
+      "1931",
+      "1952"
+    ],
+    "explanation": "The same year football was revived.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "UB basketball joined the Mid-American Conference in which year?",
+    "correct_answer": "1998",
+    "wrong_answers": [
+      "1976",
+      "1985",
+      "2009"
+    ],
+    "explanation": "It had been in the Mid-Continent Conference.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "UB won its first MAC Tournament title and made its first NCAA tournament in which year?",
+    "correct_answer": "2015",
+    "wrong_answers": [
+      "1998",
+      "2005",
+      "2019"
+    ],
+    "explanation": "It also won its first outright MAC regular-season title.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which UB men's basketball coach won MAC Coach of the Year in 2004?",
+    "correct_answer": "Reggie Witherspoon",
+    "wrong_answers": [
+      "Nate Oats",
+      "Jim Whitesell",
+      "George Halcovage"
+    ],
+    "explanation": "He led the Bulls for years before Oats.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Who was named MAC Player of the Year for UB in 2012?",
+    "correct_answer": "Mitchell Watt",
+    "wrong_answers": [
+      "Javon McCrea",
+      "Justin Moss",
+      "Turner Battle"
+    ],
+    "explanation": "He later played pro in Europe.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In 2023 UB hired which Villanova associate head coach as its men's basketball coach?",
+    "correct_answer": "George Halcovage",
+    "wrong_answers": [
+      "Jay Wright",
+      "Kyle Neptune",
+      "Baker Dunleavy"
+    ],
+    "explanation": "Hired March 30, 2023.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Bulls_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Canisius has appeared in the NCAA tournament four times, most recently in which year?",
+    "correct_answer": "1996",
+    "wrong_answers": [
+      "1956",
+      "1978",
+      "2004"
+    ],
+    "explanation": "They play at the Koessler Center.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_Golden_Griffins_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Canisius player later served three terms as mayor of Buffalo?",
+    "correct_answer": "Anthony Masiello",
+    "wrong_answers": [
+      "Jimmy Griffin",
+      "Byron Brown",
+      "Frank Sedita"
+    ],
+    "explanation": "He was drafted by the Indiana Pacers.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_Golden_Griffins_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Canisius alumnus played for the 1963-64 Boston Celtics champions and had a playoff-debut triple-double?",
+    "correct_answer": "Johnny McCarthy",
+    "wrong_answers": [
+      "Mike Macaluso",
+      "Mike Smrek",
+      "Larry Fogle"
+    ],
+    "explanation": "Only four players have done it.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_Golden_Griffins_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which former Canisius player won two titles with the 1980s Lakers?",
+    "correct_answer": "Mike Smrek",
+    "wrong_answers": [
+      "Mike Macaluso",
+      "Herm Hedderick",
+      "Charles Jordan"
+    ],
+    "explanation": "He played for the 1986-87 and 1987-88 champions.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_Golden_Griffins_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Canisius player appeared for the Buffalo Braves in 1973-74?",
+    "correct_answer": "Mike Macaluso",
+    "wrong_answers": [
+      "Mike Smrek",
+      "Anthony Masiello",
+      "Larry Fogle"
+    ],
+    "explanation": "He is on the ABA/NBA alumni list.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_Golden_Griffins_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Canisius is named after which saint, and was founded in 1870 by Jesuits from which country?",
+    "correct_answer": "Peter Canisius, Germany",
+    "wrong_answers": [
+      "Ignatius of Loyola, Spain",
+      "Francis Xavier, Portugal",
+      "Thomas More, England"
+    ],
+    "explanation": "It's a Jesuit university in Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_University",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "St. Bonaventure's men's basketball team were formerly known as the Brown what?",
+    "correct_answer": "Brown Indians",
+    "wrong_answers": [
+      "Brown Bears",
+      "Brown Friars",
+      "Brown Bulls"
+    ],
+    "explanation": "They're now the Bonnies.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Bonaventure_Bonnies_men's_basketball",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "St. Bonaventure won how many consecutive home games at the Olean Armory before the streak ended in 1961?",
+    "correct_answer": "99",
+    "wrong_answers": [
+      "25",
+      "50",
+      "150"
+    ],
+    "explanation": "They played there for 20 seasons after WWII.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Bonaventure_Bonnies_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "St. Bonaventure's 1970 Final Four team lost which All-American to a torn ligament?",
+    "correct_answer": "Bob Lanier",
+    "wrong_answers": [
+      "Calvin Murphy",
+      "Elvin Hayes",
+      "Pete Maravich"
+    ],
+    "explanation": "He was hurt in the Villanova win.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Bonaventure_Bonnies_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which St. Bonaventure coach left in 1961 to coach the New York Knicks?",
+    "correct_answer": "Edward Donovan",
+    "wrong_answers": [
+      "Larry Weise",
+      "Ed Milkovich",
+      "Anslem Kreiger"
+    ],
+    "explanation": "The Brown Indians were in the NIT every year 1957 to 1960.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Bonaventure_Bonnies_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "St. Bonaventure plays its home games at which arena?",
+    "correct_answer": "The Reilly Center",
+    "wrong_answers": [
+      "The Koessler Center",
+      "Alumni Arena",
+      "Dwyer Arena"
+    ],
+    "explanation": "It's in the Atlantic 10.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Bonaventure_Bonnies_men's_basketball",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "St. Bonaventure University sits in which town, next to the city of Olean?",
+    "correct_answer": "Allegany",
+    "wrong_answers": [
+      "Salamanca",
+      "Ellicottville",
+      "Portville"
+    ],
+    "explanation": "It has its own post office.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Bonaventure_University",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "St. Bonaventure's first class graduated in which year?",
+    "correct_answer": "1858",
+    "wrong_answers": [
+      "1827",
+      "1895",
+      "1920"
+    ],
+    "explanation": "Franciscans arrived in 1855.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Bonaventure_University",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which financier from Utica founded St. Bonaventure?",
+    "correct_answer": "Nicholas Devereux",
+    "wrong_answers": [
+      "John Timon",
+      "Joseph Ellicott",
+      "Louis Jacobs"
+    ],
+    "explanation": "Devereux Hall is named for him.",
+    "source_url": "https://en.wikipedia.org/wiki/St._Bonaventure_University",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Niagara men's basketball reached the NIT championship game in 1972 and lost to which team?",
+    "correct_answer": "Maryland",
+    "wrong_answers": [
+      "Kentucky",
+      "Notre Dame",
+      "Syracuse"
+    ],
+    "explanation": "They've been in 14 NITs.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Purple_Eagles_men's_basketball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Niagara's hockey goaltender Greg Gardner set an NCAA record for how many shutouts in 1999-2000?",
+    "correct_answer": "12",
+    "wrong_answers": [
+      "5",
+      "8",
+      "20"
+    ],
+    "explanation": "Niagara won 30 games that season.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Purple_Eagles_men's_ice_hockey",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Niagara hockey reached the Elite Eight in 2000 after upsetting which team?",
+    "correct_answer": "New Hampshire",
+    "wrong_answers": [
+      "Boston College",
+      "Michigan",
+      "Maine"
+    ],
+    "explanation": "It lost to North Dakota.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Purple_Eagles_men's_ice_hockey",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Niagara and RIT tied 2-2 in 2013 in an outdoor game called what?",
+    "correct_answer": "Frozen Frontier",
+    "wrong_answers": [
+      "Winter Classic",
+      "Ice Bowl",
+      "Hockey on the Falls"
+    ],
+    "explanation": "It was held in Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Niagara_Purple_Eagles_men's_ice_hockey",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "sabres"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Canisius hockey plays at which downtown Buffalo rink across from KeyBank Center?",
+    "correct_answer": "LECOM Harborcenter",
+    "wrong_answers": [
+      "Northtown Center",
+      "Riverbend",
+      "Pegula Ice Arena"
+    ],
+    "explanation": "The team started as the Ice Griffs in 1971.",
+    "source_url": "https://en.wikipedia.org/wiki/Canisius_Golden_Griffins_men's_ice_hockey",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "college",
+      "sabres"
+    ]
   }
 ]
