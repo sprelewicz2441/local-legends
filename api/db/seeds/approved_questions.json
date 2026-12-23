@@ -26811,5 +26811,926 @@
     "topics": [
       "history"
     ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo City Hall's architects were George Dietel and which other man?",
+    "correct_answer": "John Wade",
+    "wrong_answers": [
+      "Louis Sullivan",
+      "Stanford White",
+      "Edward Green"
+    ],
+    "explanation": "The firm was Dietel, Wade & Jones.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_City_Hall",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which sculptor executed the sculpture on Buffalo City Hall?",
+    "correct_answer": "Rene Paul Chambellan",
+    "wrong_answers": [
+      "Albert Stewart",
+      "Richard Bock",
+      "William Ehrich"
+    ],
+    "explanation": "Albert Stewart sculpted the friezes.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_City_Hall",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo City Hall was built at Niagara Square, one of the central parts of whose 1804 plan?",
+    "correct_answer": "Joseph Ellicott's",
+    "wrong_answers": [
+      "Frederick Law Olmsted's",
+      "Louis Sullivan's",
+      "Mayor Roesch's"
+    ],
+    "explanation": "It was dedicated on July 1, 1932.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_City_Hall",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The 1871-75 Old County Hall in Buffalo was designed by which Rochester architect?",
+    "correct_answer": "Andrew Jackson Warner",
+    "wrong_answers": [
+      "Richard Upjohn",
+      "H.H. Richardson",
+      "Edward Green"
+    ],
+    "explanation": "It has a seven-story clock tower.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_City_Hall",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo City Hall honors which mayor with a bronze tablet in its foyer?",
+    "correct_answer": "Charles E. Roesch",
+    "wrong_answers": [
+      "Grover Cleveland",
+      "Frank Sedita",
+      "Jimmy Griffin"
+    ],
+    "explanation": "The tablet was created in 1937.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_City_Hall",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Frank Lloyd Wright's Larkin Administration Building was his first design of what type?",
+    "correct_answer": "Commercial",
+    "wrong_answers": [
+      "Church",
+      "House",
+      "Museum"
+    ],
+    "explanation": "It was finished in 1906.",
+    "source_url": "https://en.wikipedia.org/wiki/Larkin_Administration_Building",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Larkin Administration Building stood at which Buffalo street?",
+    "correct_answer": "Seneca Street",
+    "wrong_answers": [
+      "Delaware Avenue",
+      "Elmwood Avenue",
+      "Main Street"
+    ],
+    "explanation": "It was at 680 Seneca Street.",
+    "source_url": "https://en.wikipedia.org/wiki/Larkin_Administration_Building",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which sculptor created the ornamentation on the Larkin Administration Building?",
+    "correct_answer": "Richard Bock",
+    "wrong_answers": [
+      "Albert Stewart",
+      "Leo Lentelli",
+      "Louis Comfort Tiffany"
+    ],
+    "explanation": "Wright designed the building.",
+    "source_url": "https://en.wikipedia.org/wiki/Larkin_Administration_Building",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which two Larkin executives helped convince John D. Larkin to hire Frank Lloyd Wright?",
+    "correct_answer": "Darwin D. Martin and William R. Heath",
+    "wrong_answers": [
+      "Elbert Hubbard and John Larkin",
+      "George Barton and Darwin Martin",
+      "William Heath and Edward Green"
+    ],
+    "explanation": "Wright drew plans between 1903 and 1904.",
+    "source_url": "https://en.wikipedia.org/wiki/Larkin_Administration_Building",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which university bought the Martin House estate in 1967?",
+    "correct_answer": "The University at Buffalo",
+    "wrong_answers": [
+      "Canisius College",
+      "Buffalo State",
+      "Niagara University"
+    ],
+    "explanation": "It later began restoration in the 1990s.",
+    "source_url": "https://en.wikipedia.org/wiki/Darwin_D._Martin_House",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Martin House was built between which years?",
+    "correct_answer": "1903 and 1907",
+    "wrong_answers": [
+      "1880 and 1884",
+      "1912 and 1916",
+      "1925 and 1929"
+    ],
+    "explanation": "Darwin Martin hired Wright in 1902.",
+    "source_url": "https://en.wikipedia.org/wiki/Darwin_D._Martin_House",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo Central Terminal is in which district of the city?",
+    "correct_answer": "Broadway-Fillmore",
+    "wrong_answers": [
+      "Allentown",
+      "Black Rock",
+      "Larkinville"
+    ],
+    "explanation": "It's 2.5 miles east of downtown.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Central_Terminal",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo Central Terminal and City Hall both employ which kind of decorative motifs?",
+    "correct_answer": "Indigenous American motifs",
+    "wrong_answers": [
+      "Gothic motifs",
+      "Roman motifs",
+      "Egyptian motifs"
+    ],
+    "explanation": "Both are Art Deco landmarks.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Central_Terminal",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo Central Terminal was designed to handle about how many daily train trips?",
+    "correct_answer": "400",
+    "wrong_answers": [
+      "40",
+      "4,000",
+      "40,000"
+    ],
+    "explanation": "It never reached its ridership projections.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Central_Terminal",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Peace Bridge, opened to the public June 1, 1927, commemorates how many years of peace between the U.S. and Canada?",
+    "correct_answer": "100",
+    "wrong_answers": [
+      "50",
+      "75",
+      "150"
+    ],
+    "explanation": "The ceremony was August 7, 1927.",
+    "source_url": "https://en.wikipedia.org/wiki/Peace_Bridge",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Who was the Peace Bridge's chief engineer, who drove the first car across it?",
+    "correct_answer": "Edward Lupfer",
+    "wrong_answers": [
+      "Ralph Modjeski",
+      "John Roebling",
+      "Othmar Ammann"
+    ],
+    "explanation": "He did it on March 13, 1927.",
+    "source_url": "https://en.wikipedia.org/wiki/Peace_Bridge",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Peace Bridge has how many arched spans over the Niagara River?",
+    "correct_answer": "Five",
+    "wrong_answers": [
+      "Three",
+      "Seven",
+      "Ten"
+    ],
+    "explanation": "A truss span crosses the Black Rock Canal.",
+    "source_url": "https://en.wikipedia.org/wiki/Peace_Bridge",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which British prince attended the Peace Bridge dedication, the future Edward VIII?",
+    "correct_answer": "The Prince of Wales",
+    "wrong_answers": [
+      "Prince Henry",
+      "Prince Albert",
+      "Prince Arthur"
+    ],
+    "explanation": "Prime Minister Baldwin also attended.",
+    "source_url": "https://en.wikipedia.org/wiki/Peace_Bridge",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Peace Bridge has an archaeological site that was a quarry for which material, important to ancient peoples?",
+    "correct_answer": "Onondaga chert",
+    "wrong_answers": [
+      "Obsidian",
+      "Jade",
+      "Copper"
+    ],
+    "explanation": "The site is on the Fort Erie side.",
+    "source_url": "https://en.wikipedia.org/wiki/Peace_Bridge",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which U.S. Vice President attended the Peace Bridge dedication?",
+    "correct_answer": "Charles Dawes",
+    "wrong_answers": [
+      "Calvin Coolidge",
+      "Charles Curtis",
+      "Thomas Marshall"
+    ],
+    "explanation": "The ceremony drew 20,000 people.",
+    "source_url": "https://en.wikipedia.org/wiki/Peace_Bridge",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Scajaquada Expressway is named for what?",
+    "correct_answer": "Scajaquada Creek",
+    "wrong_answers": [
+      "A Seneca chief",
+      "A Buffalo mayor",
+      "A lake"
+    ],
+    "explanation": "It covers the creek across north Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Scajaquada_Expressway",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which park does the Scajaquada Expressway run through?",
+    "correct_answer": "Delaware Park",
+    "wrong_answers": [
+      "Cazenovia Park",
+      "Martin Luther King Jr. Park",
+      "Riverside Park"
+    ],
+    "explanation": "It passes Hoyt Lake.",
+    "source_url": "https://en.wikipedia.org/wiki/Scajaquada_Expressway",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Scajaquada Expressway is which numbered New York route?",
+    "correct_answer": "NY 198",
+    "wrong_answers": [
+      "NY 33",
+      "NY 5",
+      "NY 384"
+    ],
+    "explanation": "It connects I-190 to the Kensington Expressway.",
+    "source_url": "https://en.wikipedia.org/wiki/Scajaquada_Expressway",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which numbered New York route does the Kensington Expressway carry?",
+    "correct_answer": "NY 33",
+    "wrong_answers": [
+      "NY 198",
+      "NY 5",
+      "NY 384"
+    ],
+    "explanation": "It's a main route to the airport.",
+    "source_url": "https://en.wikipedia.org/wiki/Kensington_Expressway",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo's Metro Rail is how long?",
+    "correct_answer": "6.4 miles",
+    "wrong_answers": [
+      "2 miles",
+      "12 miles",
+      "20 miles"
+    ],
+    "explanation": "It runs along Main Street.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Metro_Rail",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo's Metro Rail first opened in which month and year?",
+    "correct_answer": "October 1984",
+    "wrong_answers": [
+      "June 1976",
+      "May 1990",
+      "December 2005"
+    ],
+    "explanation": "It was the state's only rail transit outside New York City.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Metro_Rail",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo's Metro Rail system's southern terminus is the new station in which district?",
+    "correct_answer": "Canalside",
+    "wrong_answers": [
+      "Larkinville",
+      "Allentown",
+      "Black Rock"
+    ],
+    "explanation": "The north end is the UB South Campus.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Metro_Rail",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Pierce-Arrow, a luxury carmaker in Buffalo, was active from 1901 to which year?",
+    "correct_answer": "1938",
+    "wrong_answers": [
+      "1915",
+      "1929",
+      "1955"
+    ],
+    "explanation": "It also made trucks and fire trucks.",
+    "source_url": "https://en.wikipedia.org/wiki/Pierce-Arrow",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Pierce-Arrow car won the 1905 Glidden Tour endurance run?",
+    "correct_answer": "The Great Arrow",
+    "wrong_answers": [
+      "The Silver Arrow",
+      "The Motorette",
+      "The Eight"
+    ],
+    "explanation": "Percy Pierce drove it.",
+    "source_url": "https://en.wikipedia.org/wiki/Pierce-Arrow",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Bell Aircraft is most famous for building the first aircraft to do what?",
+    "correct_answer": "Fly supersonic",
+    "wrong_answers": [
+      "Cross the Atlantic",
+      "Carry passengers",
+      "Fly solo"
+    ],
+    "explanation": "It was the Bell X-1.",
+    "source_url": "https://en.wikipedia.org/wiki/Bell_Aircraft_Corporation",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Larry Bell worked at which Buffalo aircraft company before founding Bell Aircraft?",
+    "correct_answer": "Consolidated Aircraft",
+    "wrong_answers": [
+      "Curtiss",
+      "Martin",
+      "Grumman"
+    ],
+    "explanation": "He was hired in 1928.",
+    "source_url": "https://en.wikipedia.org/wiki/Bell_Aircraft_Corporation",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Bell Aircraft was purchased in 1960 by which company?",
+    "correct_answer": "Textron",
+    "wrong_answers": [
+      "Boeing",
+      "General Dynamics",
+      "Lockheed"
+    ],
+    "explanation": "It lives on as Bell Textron.",
+    "source_url": "https://en.wikipedia.org/wiki/Bell_Aircraft_Corporation",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Curtiss Aeroplane and Motor Company moved its headquarters to Buffalo from which place?",
+    "correct_answer": "Hammondsport",
+    "wrong_answers": [
+      "Rochester",
+      "Syracuse",
+      "Bath"
+    ],
+    "explanation": "It was founded by Glenn Curtiss.",
+    "source_url": "https://en.wikipedia.org/wiki/Curtiss_Aeroplane_and_Motor_Company",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Curtiss's famous JN-4 trainer was nicknamed what?",
+    "correct_answer": "The Jenny",
+    "wrong_answers": [
+      "The Canuck",
+      "The Arrow",
+      "The Eagle"
+    ],
+    "explanation": "Canadian-built ones were Canucks.",
+    "source_url": "https://en.wikipedia.org/wiki/Curtiss_Aeroplane_and_Motor_Company",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which department store chain's Chicago store supplied furnishings for Shea's Buffalo?",
+    "correct_answer": "Marshall Field's",
+    "wrong_answers": [
+      "Macy's",
+      "Sears",
+      "Hengerer's"
+    ],
+    "explanation": "Louis Comfort Tiffany designed the interior.",
+    "source_url": "https://en.wikipedia.org/wiki/Shea's_Performing_Arts_Center",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How many seats does Shea's Performing Arts Center now have?",
+    "correct_answer": "3,019",
+    "wrong_answers": [
+      "1,500",
+      "2,200",
+      "4,000"
+    ],
+    "explanation": "Hundreds were removed in the 1930s.",
+    "source_url": "https://en.wikipedia.org/wiki/Shea's_Performing_Arts_Center",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Shea's was designed by which Chicago architecture firm?",
+    "correct_answer": "Rapp and Rapp",
+    "wrong_answers": [
+      "Skidmore, Owings and Merrill",
+      "Burnham and Root",
+      "Holabird and Roche"
+    ],
+    "explanation": "It echoes European palaces.",
+    "source_url": "https://en.wikipedia.org/wiki/Shea's_Performing_Arts_Center",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo AKG Art Museum was originally intended as the Fine Arts Pavilion of which event?",
+    "correct_answer": "The Pan-American Exposition",
+    "wrong_answers": [
+      "The 1893 World's Fair",
+      "The Erie Canal Bicentennial",
+      "The 1913 Exhibition"
+    ],
+    "explanation": "It opened in 1905.",
+    "source_url": "https://en.wikipedia.org/wiki/Albright–Knox_Art_Gallery",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Who designed the Albright-Knox Art Gallery's original building?",
+    "correct_answer": "Edward Brodhead Green",
+    "wrong_answers": [
+      "Gordon Bunshaft",
+      "Louis Sullivan",
+      "Rapp and Rapp"
+    ],
+    "explanation": "Gordon Bunshaft designed the addition.",
+    "source_url": "https://en.wikipedia.org/wiki/Albright–Knox_Art_Gallery",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo AKG museum is named for John Albright, Seymour Knox II, and which third donor?",
+    "correct_answer": "Jeffrey Gundlach",
+    "wrong_answers": [
+      "Clifton Hall",
+      "Paul Snyder",
+      "Rich Products' Robert Rich"
+    ],
+    "explanation": "The renaming happened after a big gift.",
+    "source_url": "https://en.wikipedia.org/wiki/Albright–Knox_Art_Gallery",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which architecture firm produced the Albright-Knox's 2012 master plan for expansion?",
+    "correct_answer": "Snohetta",
+    "wrong_answers": [
+      "OMA",
+      "Skidmore, Owings and Merrill",
+      "Toshiko Mori"
+    ],
+    "explanation": "Gordon Bunshaft designed the 1962 addition.",
+    "source_url": "https://en.wikipedia.org/wiki/Albright–Knox_Art_Gallery",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Rand Building was the tallest in Buffalo in 1929 at how many feet?",
+    "correct_answer": "405",
+    "wrong_answers": [
+      "250",
+      "325",
+      "520"
+    ],
+    "explanation": "It may have inspired the Empire State Building.",
+    "source_url": "https://en.wikipedia.org/wiki/Rand_Building",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Rand Building is named for the former chairman of which bank?",
+    "correct_answer": "Marine Midland Bank",
+    "wrong_answers": [
+      "M&T Bank",
+      "First Niagara",
+      "HSBC"
+    ],
+    "explanation": "George F. Rand died in a plane crash.",
+    "source_url": "https://en.wikipedia.org/wiki/Rand_Building",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Liberty Building's roof is topped by replicas of which monument?",
+    "correct_answer": "The Statue of Liberty",
+    "wrong_answers": [
+      "The Lincoln Memorial",
+      "The Washington Monument",
+      "Lady Justice"
+    ],
+    "explanation": "Leo Lentelli sculpted them in 1925.",
+    "source_url": "https://en.wikipedia.org/wiki/Liberty_Building_(Buffalo,_New_York)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Liberty Building was built for which bank, formerly called German American Bank?",
+    "correct_answer": "Liberty National Bank",
+    "wrong_answers": [
+      "Marine Midland",
+      "Buffalo Savings Bank",
+      "Manufacturers and Traders"
+    ],
+    "explanation": "The name changed after World War I.",
+    "source_url": "https://en.wikipedia.org/wiki/Liberty_Building_(Buffalo,_New_York)",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which surgeon founded what became Roswell Park in 1898?",
+    "correct_answer": "Roswell Park",
+    "wrong_answers": [
+      "Charles Mayo",
+      "William Halsted",
+      "Harvey Cushing"
+    ],
+    "explanation": "The center bears his name.",
+    "source_url": "https://en.wikipedia.org/wiki/Roswell_Park_Comprehensive_Cancer_Center",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Buffalo Zoo, founded in 1875, is the how-many-th oldest zoo in the U.S.?",
+    "correct_answer": "Seventh",
+    "wrong_answers": [
+      "First",
+      "Third",
+      "Twelfth"
+    ],
+    "explanation": "It's in Delaware Park.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Zoo",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The airport's 1939 terminal was built by which Depression-era program?",
+    "correct_answer": "The WPA",
+    "wrong_answers": [
+      "The CCC",
+      "The TVA",
+      "The NRA"
+    ],
+    "explanation": "It was Art Deco.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Niagara_International_Airport",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Buffalo's airport started passenger and mail service in December 1927 with service to which city?",
+    "correct_answer": "Cleveland",
+    "wrong_answers": [
+      "Toronto",
+      "New York",
+      "Chicago"
+    ],
+    "explanation": "It's one of the country's oldest public airports.",
+    "source_url": "https://en.wikipedia.org/wiki/Buffalo_Niagara_International_Airport",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
   }
 ]
