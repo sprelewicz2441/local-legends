@@ -1,0 +1,16 @@
+# Render's free plan spins the app down after ~15 minutes without traffic, and the next visitor waits ~50s for it to boot.
+# This pings the health check every 10 minutes so it stays warm. GitHub runs schedules on a best-effort basis (they can
+# be delayed) and pauses them on repos with no activity for 60 days; a push or the manual "Run workflow" button revives it.
+name: Keep awake
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Ping /up
+        run: curl --fail --silent --show-error --retry 3 --retry-delay 20 --max-time 90 https://locallegends.fun/up
