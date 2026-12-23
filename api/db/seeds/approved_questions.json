@@ -25026,5 +25026,943 @@
       "college",
       "sabres"
     ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Jamestown company began making the crescent wrench in 1907?",
+    "correct_answer": "Crescent Tool Company",
+    "wrong_answers": [
+      "Blackstone Corporation",
+      "Automatic Voting Machine Company",
+      "Dahlstrom Metallic Door"
+    ],
+    "explanation": "It was founded by Karl Peterson.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamestown,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Jamestown's Automatic Voting Machine Company dominated which kind of machine until bankruptcy in 1983?",
+    "correct_answer": "The lever voting machine",
+    "wrong_answers": [
+      "The punch-card ballot",
+      "The cash register",
+      "The vending machine"
+    ],
+    "explanation": "It was on Jones and Gifford Avenue.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamestown,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Jamestown was once called the 'Furniture Capital' of what?",
+    "correct_answer": "The World",
+    "wrong_answers": [
+      "The Nation",
+      "The Southern Tier",
+      "The Great Lakes"
+    ],
+    "explanation": "The Furniture Mart building still stands.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamestown,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Jamestown company, led by Reginald Lenna, was the city's largest employer for most of the 20th century?",
+    "correct_answer": "Blackstone Corporation",
+    "wrong_answers": [
+      "Crescent Tool",
+      "Art Metal",
+      "Cummins"
+    ],
+    "explanation": "It made washing machines.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamestown,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Jamestown is named for which early Chautauqua County settler?",
+    "correct_answer": "James Prendergast",
+    "wrong_answers": [
+      "James Hanover",
+      "James Ellicott",
+      "James Wadsworth"
+    ],
+    "explanation": "He was an early county settler.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamestown,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "At what address in Jamestown was Lucille Ball born in 1911?",
+    "correct_answer": "69 Stewart Avenue",
+    "wrong_answers": [
+      "12 Main Street",
+      "200 Lucy Lane",
+      "59 West 8th Street"
+    ],
+    "explanation": "She was raised in Celoron.",
+    "source_url": "https://en.wikipedia.org/wiki/Lucille_Ball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lucille Ball's grandparents helped raise her in which Chautauqua Lake resort village?",
+    "correct_answer": "Celoron",
+    "wrong_answers": [
+      "Bemus Point",
+      "Mayville",
+      "Lakewood"
+    ],
+    "explanation": "Her street was later renamed Lucy Lane.",
+    "source_url": "https://en.wikipedia.org/wiki/Lucille_Ball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What did Lucille Ball's father do for a living?",
+    "correct_answer": "He was a lineman for Bell Telephone",
+    "wrong_answers": [
+      "He was a farmer",
+      "He was a steelworker",
+      "He was a furniture maker"
+    ],
+    "explanation": "Her name was Henry Durrell 'Had' Ball.",
+    "source_url": "https://en.wikipedia.org/wiki/Lucille_Ball",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Jamestown National Comedy Center earned its official national designation from whom after opening in 2018?",
+    "correct_answer": "Congress",
+    "wrong_answers": [
+      "The Smithsonian",
+      "The governor of New York",
+      "The Library of Congress"
+    ],
+    "explanation": "It opened August 1, 2018.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamestown,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Supreme Court justice and Nuremberg chief prosecutor is from Jamestown?",
+    "correct_answer": "Robert H. Jackson",
+    "wrong_answers": [
+      "Earl Warren",
+      "Felix Frankfurter",
+      "Hugo Black"
+    ],
+    "explanation": "He's one of the city's notable natives.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamestown,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which NFL commissioner is from Jamestown?",
+    "correct_answer": "Roger Goodell",
+    "wrong_answers": [
+      "Pete Rozelle",
+      "Paul Tagliabue",
+      "Bert Bell"
+    ],
+    "explanation": "Nick Sirianni is also from there.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamestown,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "bills",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Philadelphia Eagles head coach is from Jamestown?",
+    "correct_answer": "Nick Sirianni",
+    "wrong_answers": [
+      "Andy Reid",
+      "Doug Pederson",
+      "Sean McDermott"
+    ],
+    "explanation": "Roger Goodell is also from there.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamestown,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which singer, formerly of 10,000 Maniacs, is from Jamestown?",
+    "correct_answer": "Natalie Merchant",
+    "wrong_answers": [
+      "Ani DiFranco",
+      "Patti Smith",
+      "Sarah McLachlan"
+    ],
+    "explanation": "She is one of the city's notable natives.",
+    "source_url": "https://en.wikipedia.org/wiki/Jamestown,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "music"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Chautauqua Institution was founded in 1874 as a teaching camp for which group?",
+    "correct_answer": "Sunday-school teachers",
+    "wrong_answers": [
+      "Union soldiers",
+      "Farmers",
+      "Painters"
+    ],
+    "explanation": "Founded by Lewis Miller and John Heyl Vincent.",
+    "source_url": "https://en.wikipedia.org/wiki/Chautauqua_Institution",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Chautauqua's early students landed by steamboat at which park, used to teach the geography of the Holy Land?",
+    "correct_answer": "Palestine Park",
+    "wrong_answers": [
+      "Miller Park",
+      "Bestor Plaza",
+      "Athenaeum Park"
+    ],
+    "explanation": "The Bible-study course began there.",
+    "source_url": "https://en.wikipedia.org/wiki/Chautauqua_Institution",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Chautauqua Institution covers how many acres?",
+    "correct_answer": "2,070",
+    "wrong_answers": [
+      "200",
+      "700",
+      "10,000"
+    ],
+    "explanation": "It's 17 miles northwest of Jamestown.",
+    "source_url": "https://en.wikipedia.org/wiki/Chautauqua_Institution",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Chautauqua Institution is a National Historic what?",
+    "correct_answer": "Landmark",
+    "wrong_answers": [
+      "Park",
+      "Trail",
+      "Battlefield"
+    ],
+    "explanation": "The district is on the National Register.",
+    "source_url": "https://en.wikipedia.org/wiki/Chautauqua_Institution",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Where are Chautauqua's operas performed, in English?",
+    "correct_answer": "Norton Hall",
+    "wrong_answers": [
+      "The Amphitheater",
+      "Smith Wilkes Hall",
+      "Fletcher Music Hall"
+    ],
+    "explanation": "It's a 1930s art-deco structure.",
+    "source_url": "https://en.wikipedia.org/wiki/Chautauqua_Institution",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Dunkirk, the westernmost city in New York, is named for a city in which country?",
+    "correct_answer": "France",
+    "wrong_answers": [
+      "England",
+      "Belgium",
+      "Ireland"
+    ],
+    "explanation": "It sits on Lake Erie.",
+    "source_url": "https://en.wikipedia.org/wiki/Dunkirk,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Dunkirk's Brooks Locomotive Works, founded in 1869, built nearly how many steam locomotives?",
+    "correct_answer": "4,000",
+    "wrong_answers": [
+      "400",
+      "40,000",
+      "100"
+    ],
+    "explanation": "It merged into the American Locomotive Company in 1901.",
+    "source_url": "https://en.wikipedia.org/wiki/Dunkirk,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which lighthouse in Dunkirk stands at Point Gratiot?",
+    "correct_answer": "The Dunkirk Lighthouse",
+    "wrong_answers": [
+      "Barcelona Lighthouse",
+      "Buffalo Main Light",
+      "Erie Land Light"
+    ],
+    "explanation": "It was built soon after 1826.",
+    "source_url": "https://en.wikipedia.org/wiki/Dunkirk,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Fredonia man dug the first well specifically to produce natural gas in the U.S. in 1821?",
+    "correct_answer": "William Hart",
+    "wrong_answers": [
+      "Edwin Drake",
+      "George Westinghouse",
+      "John D. Rockefeller"
+    ],
+    "explanation": "It was on Canadaway Creek.",
+    "source_url": "https://en.wikipedia.org/wiki/Fredonia,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What does 'Canadaway,' Fredonia's original name, mean in Seneca?",
+    "correct_answer": "Among the hemlocks",
+    "wrong_answers": [
+      "By the water",
+      "Place of the pines",
+      "Falling stream"
+    ],
+    "explanation": "The Seneca word is Ganadawao.",
+    "source_url": "https://en.wikipedia.org/wiki/Fredonia,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which SUNY campus is in the village of Fredonia?",
+    "correct_answer": "SUNY Fredonia",
+    "wrong_answers": [
+      "SUNY Brockport",
+      "SUNY Geneseo",
+      "SUNY Cortland"
+    ],
+    "explanation": "It's in the northwest part of the village.",
+    "source_url": "https://en.wikipedia.org/wiki/Fredonia,_New_York",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "college"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Barcelona Lighthouse in Westfield was the first lighthouse in the world powered by what?",
+    "correct_answer": "Natural gas",
+    "wrong_answers": [
+      "Electricity",
+      "Whale oil",
+      "Solar power"
+    ],
+    "explanation": "It was built in 1829 and deactivated in 1859.",
+    "source_url": "https://en.wikipedia.org/wiki/Westfield,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "In 1897, which grape juice founder moved his company to Westfield from New Jersey?",
+    "correct_answer": "Charles E. Welch",
+    "wrong_answers": [
+      "Henry Heinz",
+      "Milton Hershey",
+      "J.M. Smucker"
+    ],
+    "explanation": "He wanted the climate for Concord grapes.",
+    "source_url": "https://en.wikipedia.org/wiki/Westfield,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "food",
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Chautauqua County village is the county seat?",
+    "correct_answer": "Mayville",
+    "wrong_answers": [
+      "Jamestown",
+      "Dunkirk",
+      "Westfield"
+    ],
+    "explanation": "Jamestown is the largest city.",
+    "source_url": "https://en.wikipedia.org/wiki/Chautauqua_County,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Chautauqua's name is believed to be the last surviving remnant of which lost language?",
+    "correct_answer": "Erie",
+    "wrong_answers": [
+      "Mohawk",
+      "Wenro",
+      "Seneca"
+    ],
+    "explanation": "Its meaning is unknown.",
+    "source_url": "https://en.wikipedia.org/wiki/Chautauqua_County,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "A head-on collision in 1886 near Silver Creek killed at least how many people?",
+    "correct_answer": "16",
+    "wrong_answers": [
+      "4",
+      "40",
+      "100"
+    ],
+    "explanation": "An excursion train hit a freight train on the Nickel Plate Railroad.",
+    "source_url": "https://en.wikipedia.org/wiki/Silver_Creek,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Silver Creek's village takes its name from what?",
+    "correct_answer": "A small creek",
+    "wrong_answers": [
+      "A silver mine",
+      "A silversmith",
+      "A lake"
+    ],
+    "explanation": "It's on Lake Erie.",
+    "source_url": "https://en.wikipedia.org/wiki/Silver_Creek,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which Cattaraugus County city is the county's largest?",
+    "correct_answer": "Olean",
+    "wrong_answers": [
+      "Salamanca",
+      "Ellicottville",
+      "Little Valley"
+    ],
+    "explanation": "It's a Southern Tier city.",
+    "source_url": "https://en.wikipedia.org/wiki/Olean,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Ellicottville is named for which Holland Land Company agent?",
+    "correct_answer": "Joseph Ellicott",
+    "wrong_answers": [
+      "Paul Busti",
+      "Theophilus Cazenove",
+      "Robert Morris"
+    ],
+    "explanation": "The same man planned Buffalo.",
+    "source_url": "https://en.wikipedia.org/wiki/Ellicottville,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Salamanca is unusual because it sits inside what?",
+    "correct_answer": "The Allegany Indian Reservation",
+    "wrong_answers": [
+      "A national forest",
+      "A state park",
+      "An Amish settlement"
+    ],
+    "explanation": "It's governed by the Seneca Nation.",
+    "source_url": "https://en.wikipedia.org/wiki/Salamanca,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Salamanca is named after a Spanish nobleman who invested in which kind of business?",
+    "correct_answer": "Railroads",
+    "wrong_answers": [
+      "Shipping",
+      "Oil",
+      "Lumber"
+    ],
+    "explanation": "José de Salamanca backed the Atlantic and Great Western.",
+    "source_url": "https://en.wikipedia.org/wiki/Salamanca,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Seneca Nation's two occupied reservations are Allegany and which other?",
+    "correct_answer": "Cattaraugus",
+    "wrong_answers": [
+      "Tonawanda",
+      "Tuscarora",
+      "Oil Springs"
+    ],
+    "explanation": "It has alternating capitals.",
+    "source_url": "https://en.wikipedia.org/wiki/Seneca_Nation_of_Indians",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Allegany State Park began in which year, with a $25,000 state appropriation?",
+    "correct_answer": "1921",
+    "wrong_answers": [
+      "1885",
+      "1950",
+      "1976"
+    ],
+    "explanation": "It is 64,800 acres.",
+    "source_url": "https://en.wikipedia.org/wiki/Allegany_State_Park",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Allegany State Park's two sections are Red House and which other?",
+    "correct_answer": "Quaker Run",
+    "wrong_answers": [
+      "Bear Caves",
+      "Stone Tower",
+      "Science Lake"
+    ],
+    "explanation": "Quaker Lake is in the Quaker area.",
+    "source_url": "https://en.wikipedia.org/wiki/Allegany_State_Park",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Lockport is named for the locks it has on which waterway?",
+    "correct_answer": "The Erie Canal",
+    "wrong_answers": [
+      "The Niagara River",
+      "The Barge Canal bypass",
+      "The Welland Canal"
+    ],
+    "explanation": "They climb the Niagara Escarpment.",
+    "source_url": "https://en.wikipedia.org/wiki/Lockport,_New_York",
+    "source_verified": true,
+    "difficulty": 1,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "How tall is the natural drop of the Niagara Escarpment at Lockport that the locks overcome?",
+    "correct_answer": "Sixty feet",
+    "wrong_answers": [
+      "Ten feet",
+      "One hundred feet",
+      "Two hundred feet"
+    ],
+    "explanation": "Locks 34 and 35 replaced the old Flight of Five.",
+    "source_url": "https://en.wikipedia.org/wiki/Lockport,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which French explorer reached what is now Lewiston in 1615, the first European settlement in WNY?",
+    "correct_answer": "Etienne Brule",
+    "wrong_answers": [
+      "Samuel de Champlain",
+      "Robert La Salle",
+      "Jacques Cartier"
+    ],
+    "explanation": "Lewiston is at the Niagara Portage.",
+    "source_url": "https://en.wikipedia.org/wiki/Lewiston,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which French explorer built a small fort near present-day Youngstown in 1670?",
+    "correct_answer": "La Salle",
+    "wrong_answers": [
+      "Marquette",
+      "Joliet",
+      "Champlain"
+    ],
+    "explanation": "The 'Castle' at Old Fort Niagara followed in 1727.",
+    "source_url": "https://en.wikipedia.org/wiki/Youngstown,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Youngstown was destroyed by which army in 1813?",
+    "correct_answer": "The British",
+    "wrong_answers": [
+      "The French",
+      "The Mohawk",
+      "The Spanish"
+    ],
+    "explanation": "It happened in the War of 1812.",
+    "source_url": "https://en.wikipedia.org/wiki/Youngstown,_New_York",
+    "source_verified": true,
+    "difficulty": 2,
+    "generated_by": "claude_code",
+    "topics": [
+      "history",
+      "landmarks"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Darien Lake was excavated and filled in which year?",
+    "correct_answer": "1954",
+    "wrong_answers": [
+      "1927",
+      "1976",
+      "1992"
+    ],
+    "explanation": "It was a popular swimming spot already.",
+    "source_url": "https://en.wikipedia.org/wiki/Darien_Lake",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Darien Lake's first major roller coaster was which ride?",
+    "correct_answer": "Viper",
+    "wrong_answers": [
+      "Predator",
+      "Ride of Steel",
+      "Boomerang"
+    ],
+    "explanation": "Snyder added it.",
+    "source_url": "https://en.wikipedia.org/wiki/Darien_Lake",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "The Perry area's 1855 sea serpent sighting is linked to which lake?",
+    "correct_answer": "Silver Lake",
+    "wrong_answers": [
+      "Conesus Lake",
+      "Honeoye Lake",
+      "Canandaigua Lake"
+    ],
+    "explanation": "It's celebrated with an artificial serpent.",
+    "source_url": "https://en.wikipedia.org/wiki/Perry,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which U.S. president spent part of his childhood in Perry?",
+    "correct_answer": "Chester A. Arthur",
+    "wrong_answers": [
+      "Millard Fillmore",
+      "Grover Cleveland",
+      "James Garfield"
+    ],
+    "explanation": "He was born in Vermont.",
+    "source_url": "https://en.wikipedia.org/wiki/Perry,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Which party was formed in 1839 at a Presbyterian church in Warsaw?",
+    "correct_answer": "The Liberty Party",
+    "wrong_answers": [
+      "The Free Soil Party",
+      "The Know Nothing Party",
+      "The Whig Party"
+    ],
+    "explanation": "It was anti-slavery.",
+    "source_url": "https://en.wikipedia.org/wiki/Warsaw,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Wyoming County has more of what than people?",
+    "correct_answer": "Cattle",
+    "wrong_answers": [
+      "Horses",
+      "Sheep",
+      "Barns"
+    ],
+    "explanation": "About 47,500 dairy cows.",
+    "source_url": "https://en.wikipedia.org/wiki/Wyoming_County,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "Hornell is nicknamed what?",
+    "correct_answer": "The Maple City",
+    "wrong_answers": [
+      "The Silk City",
+      "The Glass City",
+      "The Lilac City"
+    ],
+    "explanation": "It's famous for its St. Patrick's Day parade.",
+    "source_url": "https://en.wikipedia.org/wiki/Hornell,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "culture"
+    ]
+  },
+  {
+    "city": "buffalo",
+    "prompt": "What bird once filled the skies around Wellsville, according to local records?",
+    "correct_answer": "The passenger pigeon",
+    "wrong_answers": [
+      "The bald eagle",
+      "The wild turkey",
+      "The Canada goose"
+    ],
+    "explanation": "Seneca held festivals there.",
+    "source_url": "https://en.wikipedia.org/wiki/Wellsville,_New_York",
+    "source_verified": true,
+    "difficulty": 3,
+    "generated_by": "claude_code",
+    "topics": [
+      "history"
+    ]
   }
 ]
